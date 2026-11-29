@@ -116,7 +116,8 @@ footer b{color:#fff}.cv-creci{font-size:.8em;opacity:.8;letter-spacing:.02em}foo
 .cover a:focus-visible,.cover button:focus-visible{outline:2px solid #c79a5b;outline-offset:3px}
 @media (max-width:860px){.cv-grid{grid-template-columns:1fr;gap:28px;padding-top:32px}.cv-photo{order:-1;justify-self:start;width:110px}.cv-photo::before{top:-5px;left:-5px;width:calc(100% + 10px)}.cv-photo figcaption{text-align:left}.cv-name span+span{padding-left:.5em}.cv-wa span{display:none}.cover{padding-bottom:44px}}
 @media (prefers-reduced-motion:reduce){.reef path{animation:none;stroke-dashoffset:0}}
-.tag.bf{background:#111;color:#ff7a00;left:auto;right:8px;font-weight:700}.pr s.de{color:#9aa3a6;font-weight:400;font-size:.8em;margin-right:4px}</style>
+.tag.bf{background:#111;color:#ff7a00;left:auto;right:8px;font-weight:700}.pr s.de{color:#9aa3a6;font-weight:400;font-size:.8em;margin-right:4px}.lochint{margin:14px 0 0;font-size:14px;color:#55626b}.lochint a{color:inherit;font-weight:600;text-decoration:underline}
+</style>
 </head>
 <body>
 <header class="cover"><div class="cover-in">
@@ -152,6 +153,7 @@ footer b{color:#fff}.cv-creci{font-size:.8em;opacity:.8;letter-spacing:.02em}foo
  <div class="mb">
   <div><div class="loc" id="ml"></div><h2 id="mn"></h2><div class="facts" id="mf"></div>
    <h3>Descrição</h3><div class="desc" id="md2"></div>
+   <p class="lochint">📍 Nome do condomínio e localização exata: <a id="mloc" target="_blank" rel="noopener">peça pelo WhatsApp</a>.</p>
    <div id="amw"><h3>Características</h3><div class="chips" id="am"></div></div></div>
   <aside class="side"><div class="loc" id="mpl"></div><div class="big" id="mp"></div>
    <table id="mt"></table>
@@ -211,6 +213,7 @@ function open_(k){const d=D.find(x=>x.k===k);if(!d)return;cur=d;gi=0;
  const rows=[];if(d.cd)rows.push(['Condomínio',brl(d.cd)+'/mês']);if(d.ip)rows.push(['IPTU',brl(d.ip)+'/ano']);if(d.v&&d.ar)rows.push(['Valor por m²',brl(Math.round(d.v/d.ar))]);if(d.neg)rows.push(['Situação','Em negociação']);if(d.bf&&d.bfo)rows.push(['Oferta',d.bfo]);
  $('mt').innerHTML=rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
  $('mco').textContent='Código do imóvel: '+d.k;
+ $('mloc').href='https://wa.me/'+WA+'?text='+encodeURIComponent(`Olá Fernando! Gostaria de saber a localização do imóvel código ${d.k} (${d.b}).`);
  $('mw').href='https://wa.me/'+WA+'?text='+encodeURIComponent(`Olá Fernando! Tenho interesse no imóvel ${name(d)} (${d.b}), código ${d.k}.`);
  $('mfo').textContent=d.np>5?`Pedir todas as ${d.np} fotos no WhatsApp`:'Pedir mais fotos no WhatsApp';
  $('mfo').href='https://wa.me/'+WA+'?text='+encodeURIComponent(`Olá Fernando! Pode me mandar todas as fotos do imóvel ${d.k} (${name(d)}, ${d.b})?`);
@@ -230,7 +233,7 @@ const setMode=m=>{mode=m;$('tc').classList.toggle('on',m==='v');$('ta').classLis
 $('tc').onclick=()=>setMode('v');$('ta').onclick=()=>setMode('a');
 const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h==='alugar'){if(mode!=='a')setMode('a');return}if(h==='comprar'){if(mode!=='v')setMode('v');return}const d=D.find(x=>x.k===h);if(d){const m=d.v?'v':'a';if(m!==mode)setMode(m);if(!cur||cur.k!==h)open_(h)}else if($('md').classList.contains('on'))close_()};
 window.addEventListener('hashchange',fromHash);
-fetch('data.json').then(r=>r.json()).then(j=>{D=j.l;$('upd').textContent='Atualizado em '+j.u+'.';fillSel();render();fromHash()});
+fetch('data.json?v=2911b').then(r=>r.json()).then(j=>{D=j.l;$('upd').textContent='Atualizado em '+j.u+'.';fillSel();render();fromHash()});
 }
 </script>
 </body>
