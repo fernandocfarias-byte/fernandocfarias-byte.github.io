@@ -35,7 +35,7 @@ header{background:var(--navy);color:#fff;padding:28px 20px 46px}
 .wa:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .hero{margin-top:26px}.hero h1{font-size:clamp(28px,4.4vw,44px);margin:0 0 8px;line-height:1.1;text-wrap:balance}.hero p{margin:0;color:#b9c8c2;font-size:16px;max-width:70ch}
 .filters{background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(14,27,48,.12);padding:14px;margin:-26px auto 0;display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:10px;position:relative}
-.filters.lf{grid-template-columns:2.2fr repeat(4,minmax(0,1fr))}
+.filters.lf{grid-template-columns:2fr repeat(5,minmax(0,1fr))}
 .fase{display:flex;gap:0;margin:18px 0 0;border:1px solid var(--navy);border-radius:999px;overflow:hidden;width:max-content;max-width:100%}.fase button{font:inherit;font-size:15px;font-weight:600;padding:10px 18px;border:0;background:#fff;color:var(--navy);cursor:pointer;min-height:44px}.fase button.on{background:var(--navy);color:#fff}
 .interp{margin:10px 2px 0;font-size:14px;color:var(--navy)}.interp b{font-weight:600}
 .lnote2{font-size:13px;color:var(--mut);margin:12px 2px 0}
@@ -207,6 +207,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <select id="lqt" aria-label="Quartos"><option value="">Quartos</option><option value="0">Studio</option><option value="1">1 quarto</option><option value="2">2 quartos</option><option value="3">3 quartos</option><option value="4">4 ou mais</option></select>
   <select id="lar" aria-label="Tamanho"><option value="">Tamanho</option><option value="0-35">Até 35 m²</option><option value="35-60">35 a 60 m²</option><option value="60-100">60 a 100 m²</option><option value="100-200">100 a 200 m²</option><option value="200-99999">Acima de 200 m²</option></select>
   <select id="lpr" aria-label="Preço"><option value="">Qualquer preço</option><option value="0-300000">Até R$ 300 mil</option><option value="300000-500000">R$ 300 a 500 mil</option><option value="500000-1000000">R$ 500 mil a 1 mi</option><option value="1000000-2000000">R$ 1 a 2 mi</option><option value="2000000-999999999">Acima de R$ 2 mi</option></select>
+  <select id="lord" aria-label="Ordenar"><option value="">Ordenar</option><option value="pa">Menor preço</option><option value="pd">Maior preço</option></select>
   <select id="lreg" aria-label="Região" hidden><option value=""></option></select><select id="lcat" hidden><option value=""></option></select>
  </div>
  <div class="fase" id="fase" hidden><button data-f="planta" class="on">Na planta e em obras</button><button data-f="pronto">Prontos e entregues</button></div>
@@ -286,6 +287,7 @@ function render(){
    if(P.flat&&!isFlat(d))return false;if(P.sala&&!isSala(d))return false;if(P.lote&&!d.cats.includes('Lote'))return false;if(P.lit&&isRec(d))return false;if(P.rec&&!isRec(d))return false;
    if(P.words.length){const hay=norm(d.nm+' '+d.co+' '+d.loc+' '+d.lc+' '+d.reg+' '+d.cats.join(' ')+' '+d.f.join(' '));if(!P.words.every(w=>hay.includes(w)))return false}
    return true});
+  const lo=$('lord').value;if(lo){const big=lo==='pa'?Infinity:-Infinity;X.sort((a,b)=>{const x=a.pn||big,y=b.pn||big;return lo==='pa'?x-y:y-x})}
   const it=[];if(P.q!==undefined)it.push(P.q===0?'studio':P.q+' quartos');if(P.flat)it.push('flat/studio');if(P.sala)it.push('sala comercial');if(P.lote)it.push('lote');if(P.lit)it.push('litoral');if(P.rec)it.push('Recife e região (fora do litoral)');if(P.fase)it.push(P.fase==='pronto'?'prontos':'na planta');if(P.pmin)it.push('a partir de '+brl(P.pmin));if(P.pmax)it.push('até '+brl(P.pmax));if(P.area)it.push('cerca de '+P.area+' m²');if(P.words.length)it.push('“'+P.words.join(' ')+'”');
   $('interp').hidden=!it.length;$('interp').innerHTML=it.length?'Buscando: <b>'+esc(it.join(' • '))+'</b>':'';
   $('cnt').textContent=pl(X.length,'lançamento','lançamentos')+(P.fase?'':(fase==='pronto'?' prontos e entregues':' na planta e em obras'));$('grid').innerHTML=X.length?X.map(d=>`<button class="card" data-k="${esc(d.k)}"><div class="ph"><img loading="lazy" src="${esc(d.cv)}" alt=""><span class="tag">${esc(d.st)}</span>${d.ph?'':`<span class="cnt">${d.n} ${d.n>1?'imagens':'imagem'}</span>`}</div><div class="bd"><div class="loc">${esc(d.loc)}</div><div class="nm">${esc(d.nm)}</div><div class="sp">${esc(d.f.join(' • '))}</div><div class="co">${esc(d.co)}</div><div class="pr t">${esc(d.pt)}</div></div></button>`).join(''):'<div class="empty">Nenhum lançamento com esses filtros. Fale comigo no WhatsApp que eu procuro para você.</div>';return}
@@ -328,7 +330,7 @@ let st;$('tr').addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=
 $('cp').onclick=async()=>{const u=location.href.split('#')[0]+'#'+cur.k;try{await navigator.clipboard.writeText(u);$('cp').textContent='Link copiado!'}catch(e){$('cp').textContent=u}setTimeout(()=>$('cp').textContent=cur&&cur.nm?'Copiar link deste lançamento':'Copiar link deste imóvel',2500)};
 document.addEventListener('keydown',e=>{if(!$('md').classList.contains('on'))return;if(e.key==='Escape')close_();if(e.key==='ArrowRight')go(gi+1);if(e.key==='ArrowLeft')go(gi-1)});
 $('grid').onclick=e=>{const c=e.target.closest('.card');if(c)open_(c.dataset.k)};
-['q','reg','tipo','qt','pr','ord','lq','llc','lqt','lpr','lar'].forEach(id=>$(id).addEventListener('input',render));
+['q','reg','tipo','qt','pr','ord','lq','llc','lqt','lpr','lar','lord'].forEach(id=>$(id).addEventListener('input',render));
 const fillLc=()=>{const r='',cur=$('llc').value;const o=[...new Set(LA.map(d=>d.lc))].sort((a,b)=>a.localeCompare(b,'pt'));$('llc').innerHTML='<option value="">Praia ou bairro</option>'+o.map(x=>`<option${x===cur?' selected':''}>${esc(x)}</option>`).join('')};$('lreg').addEventListener('input',()=>{fillLc();render()});
 const setMode=m=>{mode=m;$('tp').classList.toggle('on',m==='p');$('tl').classList.toggle('on',m==='l');$('tp').setAttribute('aria-selected',m==='p');$('tl').setAttribute('aria-selected',m==='l');$('flt').hidden=m==='l';$('lf').hidden=m!=='l';$('ln').hidden=m!=='l';$('sub').hidden=m!=='l';$('fase').hidden=m!=='l';$('ord').style.display=m==='l'?'none':'';render()};
 $('fase').onclick=e=>{const b=e.target.closest('button[data-f]');if(!b)return;fase=b.dataset.f;lsub='';paintSub();render();try{history.replaceState(null,'','#'+(fase==='pronto'?'lanc-prontos':'lancamentos'))}catch(e){}};
