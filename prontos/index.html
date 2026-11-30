@@ -233,7 +233,7 @@ const setMode=m=>{mode=m;$('tc').classList.toggle('on',m==='v');$('ta').classLis
 $('tc').onclick=()=>setMode('v');$('ta').onclick=()=>setMode('a');
 const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h==='alugar'){if(mode!=='a')setMode('a');return}if(h==='comprar'){if(mode!=='v')setMode('v');return}const d=D.find(x=>x.k===h);if(d){const m=d.v?'v':'a';if(m!==mode)setMode(m);if(!cur||cur.k!==h)open_(h)}else if($('md').classList.contains('on'))close_()};
 window.addEventListener('hashchange',fromHash);
-fetch('data.json?v=2911b').then(r=>r.json()).then(j=>{D=j.l;$('upd').textContent='Atualizado em '+j.u+'.';fillSel();render();fromHash()});
+fetch('data.json?v=3011a').then(r=>r.json()).then(j=>{D=j.l;$('upd').textContent='Atualizado em '+j.u+'.';fillSel();render();fromHash()});
 }
 </script>
 </body>
