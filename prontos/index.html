@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fernando C. Farias | Imóveis prontos para morar</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Fernando C. Farias | Imóveis prontos para morar e alugar">
+<meta property="og:title" content="Fernando C. Farias | Imóveis prontos para morar e investir">
 <meta property="og:description" content="Apartamentos, flats, casas e salas prontos em Recife e no litoral de Pernambuco.">
 <meta property="og:image" content="https://fernandocfarias-byte.github.io/thumb.jpg">
 <meta property="og:image:width" content="1200">
@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://fernandocfarias-byte.github.io/prontos/">
 <meta name="twitter:card" content="summary_large_image">
 
-<meta name="description" content="Mais de 1.300 imóveis prontos para comprar ou alugar em Recife, Grande Recife e no litoral de Pernambuco. Fale com Fernando C. Farias pelo WhatsApp.">
+<meta name="description" content="Mais de 1.200 imóveis prontos para comprar em Recife, Grande Recife e no litoral de Pernambuco. Fale com Fernando C. Farias pelo WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -126,9 +126,9 @@ footer b{color:#fff}.cv-creci{font-size:.8em;opacity:.8;letter-spacing:.02em}foo
  <div class="cv-grid">
   <div class="cv-text">
    <p class="cv-role"><b>Fernando C. Farias</b> · consultor imobiliário<br><span class="cv-creci">Hub Nogueira Corretores · CRECI-PE 17135-J</span></p>
-   <h1 class="cv-name">Imóveis prontos para morar, alugar e investir</h1>
+   <h1 class="cv-name">Imóveis prontos para morar e investir</h1>
    <p class="cv-lede" id="sub">Apartamentos, flats, casas, salas comerciais e terrenos prontos em Recife, Grande Recife e no litoral de Pernambuco. Atendimento direto comigo, da visita à entrega das chaves.</p>
-   <div class="tabs" role="tablist"><button id="tc" class="on" role="tab" aria-selected="true">Comprar</button><button id="ta" role="tab" aria-selected="false">Alugar</button><a href="/" target="_blank" rel="noopener">Lançamentos</a></div>
+   <div class="tabs" role="tablist"><button id="tc" class="on" role="tab" aria-selected="true">Comprar</button><button id="ta" role="tab" aria-selected="false" style="display:none">Alugar</button><a href="/" target="_blank" rel="noopener">Lançamentos</a></div>
   </div>
   <figure class="cv-photo"><img src="img/fernando.jpg" alt="Fernando C. Farias, consultor imobiliário" width="512" height="640"></figure>
  </div>
@@ -231,7 +231,7 @@ $('mais').onclick=()=>{shown+=PAGE;render(true)};
 $('reg').addEventListener('input',()=>{$('ci').value='';fillSel();render()});
 const setMode=m=>{mode=m;$('tc').classList.toggle('on',m==='v');$('ta').classList.toggle('on',m==='a');$('tc').setAttribute('aria-selected',m==='v');$('ta').setAttribute('aria-selected',m==='a');$('pr').value='';fillSel();render();try{const h=m==='a'?'alugar':'comprar';if(location.hash.slice(1)!==h&&!cur)history.replaceState(null,'','#'+h)}catch(e){}};
 $('tc').onclick=()=>setMode('v');$('ta').onclick=()=>setMode('a');
-const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h==='alugar'){if(mode!=='a')setMode('a');return}if(h==='comprar'){if(mode!=='v')setMode('v');return}const d=D.find(x=>x.k===h);if(d){const m=d.v?'v':'a';if(m!==mode)setMode(m);if(!cur||cur.k!==h)open_(h)}else if($('md').classList.contains('on'))close_()};
+const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h==='alugar'){if(mode!=='v')setMode('v');return}if(h==='comprar'){if(mode!=='v')setMode('v');return}const d=D.find(x=>x.k===h);if(d){const m=d.v?'v':'a';if(m!==mode)setMode(m);if(!cur||cur.k!==h)open_(h)}else if($('md').classList.contains('on'))close_()};
 window.addEventListener('hashchange',fromHash);
 fetch('data.json?v=3011b').then(r=>r.json()).then(j=>{D=j.l;$('upd').textContent='Atualizado em '+j.u+'.';fillSel();render();fromHash()});
 }
