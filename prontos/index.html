@@ -202,7 +202,7 @@ function mark(){const n=$('tr').children.length;$('ps').textContent=n?(gi+1)+' /
 function open_(k){const d=D.find(x=>x.k===k);if(!d)return;cur=d;gi=0;
  $('tr').innerHTML='<div class="slide"><img alt="Foto 1"></div>';cover(d.ch).then(a=>{if(cur===d&&!PK[d.k]&&a[d.cx]){const im=$('tr').querySelector('img');if(im&&!im.src)im.src=a[d.cx]}});
  const show=a=>{if(cur!==d)return;$('tr').innerHTML=a.filter(Boolean).map((u,i)=>`<div class="slide"><img src="${u}" alt="Foto ${i+1}"></div>`).join('');$('tr').scrollLeft=0;gi=0;mark()};
- if(PK[d.k])show(PK[d.k]);else bundle(d.pb).then(g=>{PK[d.k]=g[d.pi]||[];show(PK[d.k])}).catch(()=>{});
+ if(d.ph)show(Array.from({length:d.ph},(_,i)=>'f/'+d.k+'/'+(i+1)+'.jpg'));else if(PK[d.k])show(PK[d.k]);else bundle(d.pb).then(g=>{PK[d.k]=g[d.pi]||[];show(PK[d.k])}).catch(()=>{});
  const ven=!!d.v&&mode==='v';
  $('ml').textContent=d.b+(d.b!==d.ci?', '+d.ci:'')+' – '+d.uf;$('mn').textContent=name(d);
  const f=[d.t];if(d.ar)f.push(d.ar+' m²');if(d.at&&d.at!==d.ar)f.push(d.at+' m² de terreno');if(d.q)f.push(pl(d.q,'quarto','quartos'));if(d.su)f.push(pl(d.su,'suíte','suítes'));if(d.bh)f.push(pl(d.bh,'banheiro','banheiros'));if(d.vg)f.push(pl(d.vg,'vaga','vagas'));if(d.mob)f.push('Mobiliado');if(d.ano&&d.ano>1900&&d.ano<=2026)f.push('Construído em '+d.ano);
@@ -233,7 +233,7 @@ const setMode=m=>{mode=m;$('tc').classList.toggle('on',m==='v');$('ta').classLis
 $('tc').onclick=()=>setMode('v');$('ta').onclick=()=>setMode('a');
 const fromHash=()=>{let h=decodeURIComponent(location.hash.slice(1));if(!h){try{h=(new URLSearchParams(location.search).get('i')||'').toUpperCase()}catch(e){}}if(h==='alugar'){if(mode!=='v')setMode('v');return}if(h==='comprar'){if(mode!=='v')setMode('v');return}const d=D.find(x=>x.k===h);if(d){const m=d.v?'v':'a';if(m!==mode)setMode(m);if(!cur||cur.k!==h)open_(h)}else if($('md').classList.contains('on'))close_()};
 window.addEventListener('hashchange',fromHash);
-fetch('data.json?v=3011b').then(r=>r.json()).then(j=>{D=j.l;$('upd').textContent='Atualizado em '+j.u+'.';fillSel();render();fromHash()});
+fetch('data.json?v=0212f').then(r=>r.json()).then(j=>{D=j.l;$('upd').textContent='Atualizado em '+j.u+'.';fillSel();render();fromHash()});
 }
 </script>
 </body>
