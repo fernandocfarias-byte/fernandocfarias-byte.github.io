@@ -231,7 +231,7 @@ $('mais').onclick=()=>{shown+=PAGE;render(true)};
 $('reg').addEventListener('input',()=>{$('ci').value='';fillSel();render()});
 const setMode=m=>{mode=m;$('tc').classList.toggle('on',m==='v');$('ta').classList.toggle('on',m==='a');$('tc').setAttribute('aria-selected',m==='v');$('ta').setAttribute('aria-selected',m==='a');$('pr').value='';fillSel();render();try{const h=m==='a'?'alugar':'comprar';if(location.hash.slice(1)!==h&&!cur)history.replaceState(null,'','#'+h)}catch(e){}};
 $('tc').onclick=()=>setMode('v');$('ta').onclick=()=>setMode('a');
-const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h==='alugar'){if(mode!=='v')setMode('v');return}if(h==='comprar'){if(mode!=='v')setMode('v');return}const d=D.find(x=>x.k===h);if(d){const m=d.v?'v':'a';if(m!==mode)setMode(m);if(!cur||cur.k!==h)open_(h)}else if($('md').classList.contains('on'))close_()};
+const fromHash=()=>{let h=decodeURIComponent(location.hash.slice(1));if(!h){try{h=(new URLSearchParams(location.search).get('i')||'').toUpperCase()}catch(e){}}if(h==='alugar'){if(mode!=='v')setMode('v');return}if(h==='comprar'){if(mode!=='v')setMode('v');return}const d=D.find(x=>x.k===h);if(d){const m=d.v?'v':'a';if(m!==mode)setMode(m);if(!cur||cur.k!==h)open_(h)}else if($('md').classList.contains('on'))close_()};
 window.addEventListener('hashchange',fromHash);
 fetch('data.json?v=3011b').then(r=>r.json()).then(j=>{D=j.l;$('upd').textContent='Atualizado em '+j.u+'.';fillSel();render();fromHash()});
 }
