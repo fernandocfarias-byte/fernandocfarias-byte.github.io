@@ -136,7 +136,7 @@ footer b{color:#fff}.cv-creci{font-size:.8em;opacity:.8;letter-spacing:.02em}foo
 </div></header>
 <div class="wrap" style="padding:0 16px">
  <div class="filters">
-  <input id="q" placeholder="Buscar bairro, condomínio ou código" aria-label="Buscar">
+  <input id="q" placeholder="Escreva o que procura: ex. 3 quartos em Boa Viagem até 800 mil" aria-label="Escreva o que procura">
   <select id="reg" aria-label="Região"><option value="">Todas as regiões</option></select>
   <select id="ci" aria-label="Cidade ou bairro"><option value="">Cidade / bairro</option></select>
   <select id="tipo" aria-label="Tipo"><option value="">Todos os tipos</option></select>
@@ -174,7 +174,7 @@ const WA='5581979134232',PAGE=48;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=v=>'R$ '+Number(v).toLocaleString('pt-BR');
-const pl=(n,s,p)=>n+' '+(n>1?p:s);
+const pl=(n,s,p)=>n+' '+(n===1?s:p);
 const PRV=[['0-250000','Até R$ 250 mil'],['250000-350000','R$ 250 a 350 mil'],['350000-500000','R$ 350 a 500 mil'],['500000-800000','R$ 500 a 800 mil'],['800000-1200000','R$ 800 mil a 1,2 mi'],['1200000-2000000','R$ 1,2 a 2 mi'],['2000000-999999999','Acima de R$ 2 mi']];
 const PRA=[['0-2000','Até R$ 2 mil/mês'],['2000-4000','R$ 2 a 4 mil'],['4000-8000','R$ 4 a 8 mil'],['8000-999999999','Acima de R$ 8 mil']];
 let D=[],mode='v',shown=PAGE,cur=null,gi=0,LIST=[];
@@ -191,9 +191,28 @@ function fillSel(){const reg=$('reg').value;const rs=[...new Set(D.filter(d=>pri
  const cv=$('ci').value;const cs=[...new Set(D.filter(d=>price(d)&&(!reg||d.r===reg)).map(d=>d.ci===d.b?d.ci:d.ci+' • '+d.b))].sort((a,b)=>a.localeCompare(b,'pt'));$('ci').innerHTML='<option value="">Cidade / bairro</option>'+cs.map(x=>`<option${x===cv?' selected':''}>${esc(x)}</option>`).join('');
  const tv=$('tipo').value;const ts=[...new Set(D.filter(d=>price(d)).map(d=>d.t))].sort((a,b)=>a.localeCompare(b,'pt'));$('tipo').innerHTML='<option value="">Todos os tipos</option>'+ts.map(x=>`<option${x===tv?' selected':''}>${esc(x)}</option>`).join('');
  const pv=$('pr').value;$('pr').innerHTML='<option value="">Qualquer preço</option>'+(mode==='v'?PRV:PRA).map(([v,t])=>`<option value="${v}"${v===pv?' selected':''}>${t}</option>`).join('')}
+
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const STOP=new Set('quero procuro procurando busco preciso um uma de da do das dos em no na nos nas com sem para pra e ou ate mil mi milhao milhoes reais r ap apto apartamento apartamentos imovel imoveis pronto prontos perto proximo que tem algo ver queria gostaria bairro venda comprar compra morar'.split(' '));
+function parseQ(q){const o={w:[],tg:[]};let t=' '+norm(q)+' ';
+ let m=t.match(/(\d)\s*(?:quartos?|qts?|q\b|dorm\w*|suites?)/);if(m){o.q=+m[1];t=t.replace(m[0],' ')}
+ const val=(n,u)=>{n=+n.replace(/\./g,'').replace(',','.');return /mi/.test(u||'')&&!/mil/.test(u)?n*1e6:(/mil|k/.test(u||'')||n<10000?n*1000:n)};
+ m=t.match(/(?:ate|max\w*|no maximo|abaixo de|menos de)\s*r?\$?\s*([\d.,]+)\s*(mil|mi|milhoes|milhao|k)?/);if(m){o.pmax=val(m[1],m[2]);t=t.replace(m[0],' ')}
+ m=t.match(/(?:a partir de|acima de|mais de|minimo)\s*r?\$?\s*([\d.,]+)\s*(mil|mi|milhoes|milhao|k)?/);if(m){o.pmin=val(m[1],m[2]);t=t.replace(m[0],' ')}
+ m=t.match(/(\d{2,4})\s*(?:m2|m²|metros?)/);if(m){o.ar=+m[1];t=t.replace(m[0],' ')}
+ m=t.match(/(\d)\s*vagas?/);if(m){o.vg=+m[1];t=t.replace(m[0],' ')}
+ if(/\bmobiliad[oa]s?\b/.test(t)){o.mob=true;t=t.replace(/\bmobiliad[oa]s?\b/g,' ')}
+ [['piscina','Piscina'],['varanda gourmet','Varanda Gourmet'],['varanda','Varanda'],['nascente','Posição Leste']].forEach(([k,v])=>{if(t.includes(' '+k)){o.tg.push(v);t=t.replace(k,' ')}});
+ [[/\b(studio|studios|estudio|flat|flats|loft)\b/,'Flat'],[/\bcasas?\b/,'Casa'],[/\b(salas?|comercial|consultorio|escritorio)\b/,'Sala'],[/\b(lotes?|terrenos?)\b/,'Terreno']].forEach(([re,v])=>{if(re.test(t)){o.t=v;t=t.replace(re,' ')}});
+ o.w=t.split(/[^a-z0-9]+/).filter(w=>w.length>1&&!STOP.has(w)&&!/^\d+$/.test(w)||/^[vs]\d{3,5}$/.test(w));return o}
+function qOK(d,P){if(P.q!==undefined&&d.q<P.q)return false;const v=price(d);if(P.pmax&&v>P.pmax)return false;if(P.pmin&&v<P.pmin)return false;
+ if(P.ar&&!(d.ar&&d.ar>=P.ar*0.85&&d.ar<=P.ar*1.2))return false;if(P.vg&&(d.vg||0)<P.vg)return false;
+ const T=(d.tg||[]).map(x=>x.trim());if(P.mob&&!(d.mob||T.includes('Mobiliado')))return false;if(!P.tg.every(x=>T.includes(x)))return false;
+ if(P.t&&!d.t.startsWith(P.t))return false;
+ if(P.w.length){const hay=d._h||(d._h=norm([d.ti,d.b,d.ci,d.r,d.k,d.s,d.t,d.uf].join(' ')));if(!P.w.every(w=>hay.includes(w)))return false}return true}
 function render(keep){
- const q=$('q').value.trim().toLowerCase(),r=$('reg').value,c=$('ci').value,t=$('tipo').value,qt=+$('qt').value||0,pr=$('pr').value,o=$('ord').value,vg=+$('vgs').value||0,cm=+$('cdm').value||0,ma=$('mar').value,CH=[...document.querySelectorAll('#fch [aria-pressed="true"]')].map(b=>b.dataset.c);
- LIST=D.filter(d=>price(d)&&(!ma||(d.ar>=+ma.split('-')[0]&&d.ar<=+ma.split('-')[1]))&&(!cm||(d.cd>0&&d.cd<=cm))&&(!vg||(d.vg||0)>=vg)&&CH.every(c=>c==='mob'?(d.mob||(d.tg||[]).some(t=>t.trim()==='Mobiliado')):(d.tg||[]).some(t=>t.trim()===c))&&(!r||d.r===r)&&(!c||(d.ci===d.b?d.ci:d.ci+' • '+d.b)===c)&&(!t||d.t===t)&&(d.q>=qt)&&(!pr||(price(d)>=+pr.split('-')[0]&&price(d)<=+pr.split('-')[1]))&&(!q||(d.ti+' '+d.b+' '+d.ci+' '+d.k+' '+d.t).toLowerCase().includes(q)));
+ const q=$('q').value.trim(),P=parseQ(q),r=$('reg').value,c=$('ci').value,t=$('tipo').value,qt=+$('qt').value||0,pr=$('pr').value,o=$('ord').value,vg=+$('vgs').value||0,cm=+$('cdm').value||0,ma=$('mar').value,CH=[...document.querySelectorAll('#fch [aria-pressed="true"]')].map(b=>b.dataset.c);
+ LIST=D.filter(d=>price(d)&&(!ma||(d.ar>=+ma.split('-')[0]&&d.ar<=+ma.split('-')[1]))&&(!cm||(d.cd>0&&d.cd<=cm))&&(!vg||(d.vg||0)>=vg)&&CH.every(c=>c==='mob'?(d.mob||(d.tg||[]).some(t=>t.trim()==='Mobiliado')):(d.tg||[]).some(t=>t.trim()===c))&&(!r||d.r===r)&&(!c||(d.ci===d.b?d.ci:d.ci+' • '+d.b)===c)&&(!t||d.t===t)&&(d.q>=qt)&&(!pr||(price(d)>=+pr.split('-')[0]&&price(d)<=+pr.split('-')[1]))&&(!q||qOK(d,P)));
  if(o==='pa')LIST.sort((a,b)=>price(a)-price(b));else if(o==='pd')LIST.sort((a,b)=>price(b)-price(a));else if(o==='aa')LIST.sort((a,b)=>b.ar-a.ar);else LIST.sort((a,b)=>(b.u||'').localeCompare(a.u||''));
  if(!keep)shown=PAGE;
  $('cnt').textContent=pl(LIST.length,'imóvel','imóveis')+(mode==='v'?' à venda':' para alugar');
