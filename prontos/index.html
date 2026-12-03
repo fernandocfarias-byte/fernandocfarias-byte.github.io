@@ -142,7 +142,7 @@ footer b{color:#fff}.cv-creci{font-size:.8em;opacity:.8;letter-spacing:.02em}foo
   <select id="tipo" aria-label="Tipo"><option value="">Todos os tipos</option></select>
   <select id="qt" aria-label="Quartos"><option value="">Quartos</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select>
   <select id="pr" aria-label="Preço"><option value="">Qualquer preço</option></select>
-  <div class="frow"><select id="cdm" aria-label="Condomínio"><option value="">Condomínio</option><option value="500">Até R$ 500/mês</option><option value="800">Até R$ 800/mês</option><option value="1200">Até R$ 1.200/mês</option><option value="2000">Até R$ 2.000/mês</option></select>
+  <div class="frow"><select id="mar" aria-label="Metragem"><option value="">Metragem</option><option value="0-35">Até 35 m²</option><option value="35-60">35 a 60 m²</option><option value="60-100">60 a 100 m²</option><option value="100-200">100 a 200 m²</option><option value="200-99999">Acima de 200 m²</option></select><select id="cdm" aria-label="Condomínio"><option value="">Condomínio</option><option value="500">Até R$ 500/mês</option><option value="800">Até R$ 800/mês</option><option value="1200">Até R$ 1.200/mês</option><option value="2000">Até R$ 2.000/mês</option></select>
   <select id="vgs" aria-label="Vagas"><option value="">Vagas</option><option value="1">1+ vaga</option><option value="2">2+ vagas</option><option value="3">3+ vagas</option></select>
   <div class="fchips" id="fch" role="group" aria-label="Características"><button type="button" data-c="mob" aria-pressed="false">Mobiliado</button><button type="button" data-c="Varanda" aria-pressed="false">Varanda</button><button type="button" data-c="Varanda Gourmet" aria-pressed="false">Varanda gourmet</button><button type="button" data-c="Piscina" aria-pressed="false">Piscina</button><button type="button" data-c="Posição Leste" aria-pressed="false">Nascente</button><button type="button" data-c="Área de Serviço" aria-pressed="false">Área de serviço</button></div></div>
  </div>
@@ -192,8 +192,8 @@ function fillSel(){const reg=$('reg').value;const rs=[...new Set(D.filter(d=>pri
  const tv=$('tipo').value;const ts=[...new Set(D.filter(d=>price(d)).map(d=>d.t))].sort((a,b)=>a.localeCompare(b,'pt'));$('tipo').innerHTML='<option value="">Todos os tipos</option>'+ts.map(x=>`<option${x===tv?' selected':''}>${esc(x)}</option>`).join('');
  const pv=$('pr').value;$('pr').innerHTML='<option value="">Qualquer preço</option>'+(mode==='v'?PRV:PRA).map(([v,t])=>`<option value="${v}"${v===pv?' selected':''}>${t}</option>`).join('')}
 function render(keep){
- const q=$('q').value.trim().toLowerCase(),r=$('reg').value,c=$('ci').value,t=$('tipo').value,qt=+$('qt').value||0,pr=$('pr').value,o=$('ord').value,vg=+$('vgs').value||0,cm=+$('cdm').value||0,CH=[...document.querySelectorAll('#fch [aria-pressed="true"]')].map(b=>b.dataset.c);
- LIST=D.filter(d=>price(d)&&(!cm||(d.cd>0&&d.cd<=cm))&&(!vg||(d.vg||0)>=vg)&&CH.every(c=>c==='mob'?(d.mob||(d.tg||[]).some(t=>t.trim()==='Mobiliado')):(d.tg||[]).some(t=>t.trim()===c))&&(!r||d.r===r)&&(!c||(d.ci===d.b?d.ci:d.ci+' • '+d.b)===c)&&(!t||d.t===t)&&(d.q>=qt)&&(!pr||(price(d)>=+pr.split('-')[0]&&price(d)<=+pr.split('-')[1]))&&(!q||(d.ti+' '+d.b+' '+d.ci+' '+d.k+' '+d.t).toLowerCase().includes(q)));
+ const q=$('q').value.trim().toLowerCase(),r=$('reg').value,c=$('ci').value,t=$('tipo').value,qt=+$('qt').value||0,pr=$('pr').value,o=$('ord').value,vg=+$('vgs').value||0,cm=+$('cdm').value||0,ma=$('mar').value,CH=[...document.querySelectorAll('#fch [aria-pressed="true"]')].map(b=>b.dataset.c);
+ LIST=D.filter(d=>price(d)&&(!ma||(d.ar>=+ma.split('-')[0]&&d.ar<=+ma.split('-')[1]))&&(!cm||(d.cd>0&&d.cd<=cm))&&(!vg||(d.vg||0)>=vg)&&CH.every(c=>c==='mob'?(d.mob||(d.tg||[]).some(t=>t.trim()==='Mobiliado')):(d.tg||[]).some(t=>t.trim()===c))&&(!r||d.r===r)&&(!c||(d.ci===d.b?d.ci:d.ci+' • '+d.b)===c)&&(!t||d.t===t)&&(d.q>=qt)&&(!pr||(price(d)>=+pr.split('-')[0]&&price(d)<=+pr.split('-')[1]))&&(!q||(d.ti+' '+d.b+' '+d.ci+' '+d.k+' '+d.t).toLowerCase().includes(q)));
  if(o==='pa')LIST.sort((a,b)=>price(a)-price(b));else if(o==='pd')LIST.sort((a,b)=>price(b)-price(a));else if(o==='aa')LIST.sort((a,b)=>b.ar-a.ar);else LIST.sort((a,b)=>(b.u||'').localeCompare(a.u||''));
  if(!keep)shown=PAGE;
  $('cnt').textContent=pl(LIST.length,'imóvel','imóveis')+(mode==='v'?' à venda':' para alugar');
@@ -231,7 +231,7 @@ $('cp').onclick=async()=>{const u=location.href.split('#')[0]+'#'+cur.k;try{awai
 document.addEventListener('keydown',e=>{if(!$('md').classList.contains('on'))return;if(e.key==='Escape')close_();if(e.key==='ArrowRight')go(gi+1);if(e.key==='ArrowLeft')go(gi-1)});
 $('grid').onclick=e=>{const c=e.target.closest('.card');if(c)open_(c.dataset.k)};
 $('mais').onclick=()=>{shown+=PAGE;render(true)};
-['q','tipo','qt','pr','ord','ci','vgs','cdm'].forEach(id=>$(id).addEventListener('input',()=>render()));
+['q','tipo','qt','pr','ord','ci','vgs','cdm','mar'].forEach(id=>$(id).addEventListener('input',()=>render()));
 $('fch').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');render()};
 $('reg').addEventListener('input',()=>{$('ci').value='';fillSel();render()});
 const setMode=m=>{mode=m;$('tc').classList.toggle('on',m==='v');$('ta').classList.toggle('on',m==='a');$('tc').setAttribute('aria-selected',m==='v');$('ta').setAttribute('aria-selected',m==='a');$('pr').value='';fillSel();render();try{const h=m==='a'?'alugar':'comprar';if(location.hash.slice(1)!==h&&!cur)history.replaceState(null,'','#'+h)}catch(e){}};
