@@ -37,9 +37,10 @@ header{background:var(--navy);color:#fff;padding:28px 20px 46px}
 .hero p a{color:var(--gold)}
 .tabs{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}.tabs button,.tabs a{font:inherit;font-size:15px;font-weight:600;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}.tabs button.on{background:#fff;color:var(--navy);border-color:#fff}
 .tabs a{border-style:dashed}
-.filters{background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(15,43,45,.12);padding:14px;margin:-26px auto 0;display:grid;grid-template-columns:1.6fr repeat(5,minmax(0,1fr));gap:10px;position:relative}
+.filters{background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(15,43,45,.12);padding:14px;margin:-26px auto 0;display:grid;grid-template-columns:1.6fr repeat(6,minmax(0,1fr));gap:10px;position:relative}
 .filters input,.filters select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:46px}
 @media(max-width:900px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
+.fchips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.fchips button{font:inherit;font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer;min-height:38px}.fchips button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}.fchips button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 12px;color:var(--mut);font-size:14px}
 .meta select{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff;min-height:40px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
@@ -141,6 +142,8 @@ footer b{color:#fff}.cv-creci{font-size:.8em;opacity:.8;letter-spacing:.02em}foo
   <select id="tipo" aria-label="Tipo"><option value="">Todos os tipos</option></select>
   <select id="qt" aria-label="Quartos"><option value="">Quartos</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select>
   <select id="pr" aria-label="Preço"><option value="">Qualquer preço</option></select>
+  <select id="vgs" aria-label="Vagas"><option value="">Vagas</option><option value="1">1+ vaga</option><option value="2">2+ vagas</option><option value="3">3+ vagas</option></select>
+  <div class="fchips" id="fch" role="group" aria-label="Características"><button type="button" data-c="mob" aria-pressed="false">Mobiliado</button><button type="button" data-c="Varanda" aria-pressed="false">Varanda</button><button type="button" data-c="Varanda Gourmet" aria-pressed="false">Varanda gourmet</button><button type="button" data-c="Piscina" aria-pressed="false">Piscina</button><button type="button" data-c="Posição Leste" aria-pressed="false">Nascente</button><button type="button" data-c="Área de Serviço" aria-pressed="false">Área de serviço</button></div>
  </div>
  <div class="meta"><span id="cnt"></span><select id="ord" aria-label="Ordenar"><option value="r">Mais recentes</option><option value="pa">Menor preço</option><option value="pd">Maior preço</option><option value="aa">Maior área</option></select></div>
  <div class="grid" id="grid"></div>
@@ -171,7 +174,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=v=>'R$ '+Number(v).toLocaleString('pt-BR');
 const pl=(n,s,p)=>n+' '+(n>1?p:s);
-const PRV=[['0-300000','Até R$ 300 mil'],['300000-500000','R$ 300 a 500 mil'],['500000-800000','R$ 500 a 800 mil'],['800000-1200000','R$ 800 mil a 1,2 mi'],['1200000-2000000','R$ 1,2 a 2 mi'],['2000000-999999999','Acima de R$ 2 mi']];
+const PRV=[['0-250000','Até R$ 250 mil'],['250000-350000','R$ 250 a 350 mil'],['350000-500000','R$ 350 a 500 mil'],['500000-800000','R$ 500 a 800 mil'],['800000-1200000','R$ 800 mil a 1,2 mi'],['1200000-2000000','R$ 1,2 a 2 mi'],['2000000-999999999','Acima de R$ 2 mi']];
 const PRA=[['0-2000','Até R$ 2 mil/mês'],['2000-4000','R$ 2 a 4 mil'],['4000-8000','R$ 4 a 8 mil'],['8000-999999999','Acima de R$ 8 mil']];
 let D=[],mode='v',shown=PAGE,cur=null,gi=0,LIST=[];
 const CV={},PK={};
@@ -188,8 +191,8 @@ function fillSel(){const reg=$('reg').value;const rs=[...new Set(D.filter(d=>pri
  const tv=$('tipo').value;const ts=[...new Set(D.filter(d=>price(d)).map(d=>d.t))].sort((a,b)=>a.localeCompare(b,'pt'));$('tipo').innerHTML='<option value="">Todos os tipos</option>'+ts.map(x=>`<option${x===tv?' selected':''}>${esc(x)}</option>`).join('');
  const pv=$('pr').value;$('pr').innerHTML='<option value="">Qualquer preço</option>'+(mode==='v'?PRV:PRA).map(([v,t])=>`<option value="${v}"${v===pv?' selected':''}>${t}</option>`).join('')}
 function render(keep){
- const q=$('q').value.trim().toLowerCase(),r=$('reg').value,c=$('ci').value,t=$('tipo').value,qt=+$('qt').value||0,pr=$('pr').value,o=$('ord').value;
- LIST=D.filter(d=>price(d)&&(!r||d.r===r)&&(!c||(d.ci===d.b?d.ci:d.ci+' • '+d.b)===c)&&(!t||d.t===t)&&(d.q>=qt)&&(!pr||(price(d)>=+pr.split('-')[0]&&price(d)<=+pr.split('-')[1]))&&(!q||(d.ti+' '+d.b+' '+d.ci+' '+d.k+' '+d.t).toLowerCase().includes(q)));
+ const q=$('q').value.trim().toLowerCase(),r=$('reg').value,c=$('ci').value,t=$('tipo').value,qt=+$('qt').value||0,pr=$('pr').value,o=$('ord').value,vg=+$('vgs').value||0,CH=[...document.querySelectorAll('#fch [aria-pressed="true"]')].map(b=>b.dataset.c);
+ LIST=D.filter(d=>price(d)&&(!vg||(d.vg||0)>=vg)&&CH.every(c=>c==='mob'?(d.mob||(d.tg||[]).some(t=>t.trim()==='Mobiliado')):(d.tg||[]).some(t=>t.trim()===c))&&(!r||d.r===r)&&(!c||(d.ci===d.b?d.ci:d.ci+' • '+d.b)===c)&&(!t||d.t===t)&&(d.q>=qt)&&(!pr||(price(d)>=+pr.split('-')[0]&&price(d)<=+pr.split('-')[1]))&&(!q||(d.ti+' '+d.b+' '+d.ci+' '+d.k+' '+d.t).toLowerCase().includes(q)));
  if(o==='pa')LIST.sort((a,b)=>price(a)-price(b));else if(o==='pd')LIST.sort((a,b)=>price(b)-price(a));else if(o==='aa')LIST.sort((a,b)=>b.ar-a.ar);else LIST.sort((a,b)=>(b.u||'').localeCompare(a.u||''));
  if(!keep)shown=PAGE;
  $('cnt').textContent=pl(LIST.length,'imóvel','imóveis')+(mode==='v'?' à venda':' para alugar');
@@ -227,7 +230,8 @@ $('cp').onclick=async()=>{const u=location.href.split('#')[0]+'#'+cur.k;try{awai
 document.addEventListener('keydown',e=>{if(!$('md').classList.contains('on'))return;if(e.key==='Escape')close_();if(e.key==='ArrowRight')go(gi+1);if(e.key==='ArrowLeft')go(gi-1)});
 $('grid').onclick=e=>{const c=e.target.closest('.card');if(c)open_(c.dataset.k)};
 $('mais').onclick=()=>{shown+=PAGE;render(true)};
-['q','tipo','qt','pr','ord','ci'].forEach(id=>$(id).addEventListener('input',()=>render()));
+['q','tipo','qt','pr','ord','ci','vgs'].forEach(id=>$(id).addEventListener('input',()=>render()));
+$('fch').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');render()};
 $('reg').addEventListener('input',()=>{$('ci').value='';fillSel();render()});
 const setMode=m=>{mode=m;$('tc').classList.toggle('on',m==='v');$('ta').classList.toggle('on',m==='a');$('tc').setAttribute('aria-selected',m==='v');$('ta').setAttribute('aria-selected',m==='a');$('pr').value='';fillSel();render();try{const h=m==='a'?'alugar':'comprar';if(location.hash.slice(1)!==h&&!cur)history.replaceState(null,'','#'+h)}catch(e){}};
 $('tc').onclick=()=>setMode('v');$('ta').onclick=()=>setMode('a');
