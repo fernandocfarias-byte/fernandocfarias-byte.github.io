@@ -217,7 +217,7 @@ function render(keep){
  if(!keep)shown=PAGE;
  $('cnt').textContent=pl(LIST.length,'imóvel','imóveis')+(mode==='v'?' à venda':' para alugar');
  const S=LIST.slice(0,shown);
- $('grid').innerHTML=S.length?S.map(d=>`<button class="card" data-k="${esc(d.k)}"><div class="ph"><img loading="lazy" data-ch="${d.ch}" data-ci="${d.cx}" alt=""><span class="tag">${esc(d.t)}</span>${d.neg?'<span class="tag neg">Em negociação</span>':''}${d.bf?'<span class="tag bf">BLACK PPM</span>':''}</div><div class="bd"><div class="loc">${esc(d.b)}${d.b!==d.ci?' • '+esc(d.ci):''}</div><div class="nm">${esc(name(d))}</div><div class="sp">${esc(specs(d).join(' • '))}</div><div class="pr">${d.bf&&mode==='v'?'<s class="de">'+brl(d.bf)+'</s> ':''}${brl(price(d))}${mode==='a'?'<small>/mês</small>':''}</div></div></button>`).join(''):'<div class="empty">Nenhum imóvel com esses filtros. Fale comigo no WhatsApp que eu procuro para você.</div>';
+ $('grid').innerHTML=S.length?S.map(d=>`<button class="card" data-k="${esc(d.k)}"><div class="ph"><img loading="lazy" data-ch="${d.ch}" data-ci="${d.cx}" alt=""><span class="tag">${esc(d.t)}</span>${d.neg?'<span class="tag neg">Em negociação</span>':''}${d.bf?'<span class="tag bf">BLACK PPM</span>':''}</div><div class="bd"><div class="loc">${esc(d.b)}${d.b!==d.ci?' • '+esc(d.ci):''}</div><div class="nm">${esc(name(d))}</div><div class="sp">${esc(specs(d).join(' • '))}</div><div class="pr">${d.bf&&mode==='v'?'<s class="de">'+brl(d.bf)+'</s> ':(d.pa&&mode==='v'?'<s class="de">'+brl(d.pa)+'</s> ':'')}${brl(price(d))}${mode==='a'?'<small>/mês</small>':''}</div></div></button>`).join(''):'<div class="empty">Nenhum imóvel com esses filtros. Fale comigo no WhatsApp que eu procuro para você.</div>';
  $('mais').hidden=LIST.length<=shown;$('mais').textContent='Ver mais imóveis ('+(LIST.length-shown)+')';
  paintCovers()}
 function go(i){if(!cur)return;const n=$('tr').children.length;if(!n)return;gi=(i+n)%n;const s=$('tr').children[gi];$('tr').scrollTo({left:s.offsetLeft,behavior:'smooth'});mark()}
@@ -232,7 +232,7 @@ function open_(k){const d=D.find(x=>x.k===k);if(!d)return;cur=d;try{__hit('imove
  $('mf').innerHTML=f.map(x=>`<span>${esc(x)}</span>`).join('');
  $('md2').textContent=d.d||'Fale comigo para receber todos os detalhes deste imóvel.';
  $('amw').style.display=d.tg.length?'':'none';$('am').innerHTML=d.tg.map(x=>`<span>${esc(x)}</span>`).join('');
- $('mpl').textContent=d.v?(d.bf?'BLACK PPM · de '+brl(d.bf)+' por':'Valor de venda'):'Aluguel mensal';$('mp').textContent=brl(d.v||d.a)+(d.v?'':'/mês');
+ $('mpl').textContent=d.v?(d.bf?'BLACK PPM · de '+brl(d.bf)+' por':(d.pa?'Baixou de preço · de '+brl(d.pa)+' por':'Valor de venda')):'Aluguel mensal';$('mp').textContent=brl(d.v||d.a)+(d.v?'':'/mês');
  const rows=[];if(d.cd)rows.push(['Condomínio',brl(d.cd)+'/mês']);if(d.ip)rows.push(['IPTU',brl(d.ip)+'/ano']);if(d.v&&d.ar)rows.push(['Valor por m²',brl(Math.round(d.v/d.ar))]);if(d.neg)rows.push(['Situação','Em negociação']);if(d.bf&&d.bfo)rows.push(['Oferta',d.bfo]);
  $('mt').innerHTML=rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
  $('mco').textContent='Código do imóvel: '+d.k;
