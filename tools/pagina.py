@@ -137,7 +137,15 @@ def pronto(slug, cliente, codes):
         b, G = packs[x['pb']]
         off = sum(sum(g) for g in G[:x['pi']])
         fotos = []
-        for j, sz in enumerate(G[x['pi']]):
+        extra = os.path.join('/home/claude/fotos_extra', c)
+        if os.path.isdir(extra):
+            import shutil
+            for j, f in enumerate(sorted(os.listdir(extra))):
+                fn = f'img/{i}-{j + 1}.jpg'
+                shutil.copy(os.path.join(extra, f), os.path.join(outdir, fn))
+                fotos.append(fn)
+        else:
+          for j, sz in enumerate(G[x['pi']]):
             fn = f'img/{i}-{j + 1}.jpg'
             open(os.path.join(outdir, fn), 'wb').write(b[off:off + sz])
             off += sz
@@ -181,7 +189,7 @@ def lanc(k):
         return f'https://fernandocfarias-byte.github.io/e/{slug}/ (já existe)'
     os.makedirs(os.path.join(outdir, 'img'), exist_ok=True)
     fotos = []
-    pk = os.path.join(ROOT, x.get('pk') or '')
+    pk = os.path.join(ROOT, (x.get('pk') or '').split('?')[0].replace('../', ''))
     if x.get('pk') and os.path.exists(pk):
         b, sizes = unpack(pk)
         o = 0
@@ -191,7 +199,7 @@ def lanc(k):
             fotos.append(fn)
     elif x.get('cv'):
         import shutil
-        shutil.copy(os.path.join(ROOT, x['cv']), os.path.join(outdir, 'img/00.jpg'))
+        shutil.copy(os.path.join(ROOT, x['cv'].split('?')[0].replace('../', '')), os.path.join(outdir, 'img/00.jpg'))
         fotos = ['img/00.jpg']
     local = x.get('loc', '')
     st = x.get('st', '')
