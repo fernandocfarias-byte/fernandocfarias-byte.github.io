@@ -71,6 +71,7 @@ section{padding:56px 0}h2{font-size:clamp(28px,6vw,42px);margin-bottom:14px;colo
 .flut{position:fixed;right:16px;bottom:16px;z-index:5;background:#25D366;color:#073b1f;font-weight:700;text-decoration:none;padding:13px 18px;border-radius:40px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:15px}
 #lb{position:fixed;inset:0;background:rgba(5,20,18,.94);display:none;align-items:center;justify-content:center;z-index:9;padding:20px}#lb.on{display:flex}#lb img{max-height:90vh;border-radius:4px}
 @media (max-width:720px){section{padding:44px 0}.gal{grid-template-columns:1fr 1fr}.gal img:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:16/10}}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px;text-align:left}.dois>div{background:rgba(255,255,255,.07);border-radius:6px;padding:24px}.dois h3{font-family:Fraunces,Georgia,serif;font-size:22px;margin-bottom:6px}.dois p{margin:0;color:#cfe0dc}.dois .btn{margin-top:18px;font-size:16px;padding:13px 20px}@media (max-width:720px){.dois{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """
 
@@ -88,6 +89,12 @@ FOOT = """<section class="cta"><div class="wrap"><h2>{h}</h2><p>{p}</p>
 <div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""></div>
 <script>const lb=document.getElementById('lb'),li=lb.querySelector('img');document.addEventListener('click',e=>{if(e.target.matches('.gal img')){li.src=e.target.src;li.alt=e.target.alt;lb.classList.add('on')}else if(lb.contains(e.target))lb.classList.remove('on')});document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')})</script>
 </body></html>"""
+
+
+def cta_lanc(nm):
+    import urllib.parse as u
+    w=lambda m:'https://wa.me/'+WA+'?text='+u.quote(m)
+    return '<section class="cta"><div class="wrap"><h2>Para saber mais, vamos conversar</h2>\n<p>Te apresento o __NM__ em detalhes, com tabela, plantas e uma simulação no valor que cabe no seu planejamento.</p>\n<div class="dois">\n<div><h3>Está em Recife ou região?</h3><p>Venha para uma reunião presencial com a gente na Hub Nogueira, no Center II, em Boa Viagem.</p><a class="btn" href="https://wa.me/5581979134232?text=Oi%2C%20Fernando%21%20Vi%20a%20p%C3%A1gina%20do%20__NMQ__%20e%20quero%20agendar%20uma%20reuni%C3%A3o%20na%20Hub%20Nogueira.">Agendar reunião na Hub</a></div>\n<div><h3>Está em outra cidade?</h3><p>Marcamos uma videochamada rápida para você conhecer o produto sem sair de casa.</p><a class="btn" href="https://wa.me/5581979134232?text=Oi%2C%20Fernando%21%20Vi%20a%20p%C3%A1gina%20do%20__NMQ__%20e%20quero%20agendar%20uma%20videochamada.">Agendar videochamada</a></div>\n</div>\n<p class="assin">Fernando Farias · Consultor imobiliário · Hub Nogueira · CRECI-PE 17135-J</p></div></section>'.replace('__NMQ__', u.quote(nm)).replace('__NM__', E(nm))
 
 
 def ff(h,p,wa):
@@ -213,7 +220,7 @@ def lanc(k):
     if topo or li:
         sec3 = f'<section style="background:#fff"><div class="wrap"><h2>Como pagar</h2><div class="pag" style="box-shadow:none;padding:0">{topo}{("<h3 style=\"font-family:Manrope,sans-serif;font-size:16px;margin-top:24px;color:var(--mar)\">Condições de pagamento</h3><ul class=\"lista\">" + li + "</ul>") if li else ""}<p class="nota">{E(miuda)}</p></div></div></section>'
     msg = f"Oi, Fernando! Vi a página do {x['nm']} e quero saber mais."
-    foot = ff(h='Quer ver as unidades disponíveis?', p='Te mando a tabela completa, as plantas e uma simulação com o valor que cabe no seu planejamento.', wa=E(wa(msg)))
+    foot = cta_lanc(x['nm']) + ff(h='', p='', wa=E(wa(msg))).split('</section>',1)[1]
     open(os.path.join(outdir, 'index.html'), 'w').write(h + hero + chave + sec1 + sec2 + sec3 + foot)
     return url
 
