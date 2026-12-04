@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quinta das Mangueiras · Maragogi | Fernando Farias</title>
+<meta name="description" content="Apartamentos frente ao mar em Maragogi (AL), entregues 100% mobiliados e operados pela Royal Tulip. Use quando vier e alugue quando não estiver.">
+<meta property="og:title" content="Quinta das Mangueiras · Maragogi">
+<meta property="og:description" content="Frente ao mar, entregue mobiliado e operado pela Royal Tulip. Parcelas a partir de R$ 2.538/mês.">
+<meta property="og:image" content="https://fernandocfarias-byte.github.io/e/quinta-das-mangueiras/og.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--mar:#0E3B36;--mar2:#14524B;--areia:#F3EEE4;--ouro:#B8894A;--tinta:#1E2523;--cinza:#5E6965}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--tinta);background:var(--areia);line-height:1.55;font-size:17px}
+img,video{display:block;max-width:100%}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+/* hero */
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;background:#0b2e2a}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,30,27,0) 35%,rgba(7,30,27,.88) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:44px;width:100%}
+.hero small{display:block;font-size:15px;opacity:.9;margin-bottom:10px}
+.hero h1{font-size:clamp(40px,9vw,76px);letter-spacing:-.5px}
+.hero p{font-size:clamp(18px,3.6vw,22px);max-width:30ch;margin-top:12px;opacity:.95}
+/* faixa de destaque */
+.chave{background:var(--mar);color:#fff}
+.chave .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:rgba(255,255,255,.12)}
+.chave div{background:var(--mar);padding:20px 12px}
+.chave b{display:block;font-family:Fraunces,serif;font-size:26px;font-weight:600;color:#fff}
+.chave span{font-size:15px;color:#cfe0dc}
+section{padding:64px 0}
+h2{font-size:clamp(30px,6vw,44px);margin-bottom:16px;color:var(--mar)}
+.lead{font-size:19px;color:var(--cinza);max-width:58ch}
+/* uso e aluguel */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:32px}
+.duo h3{font-size:18px;margin-bottom:6px;color:var(--mar)}
+.duo p{color:var(--cinza)}
+.duo .n{font-family:Fraunces,serif;color:var(--ouro);font-size:15px;margin-bottom:6px}
+/* galeria */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:28px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:4px;cursor:zoom-in;aspect-ratio:16/10}
+.gal img:nth-child(1){grid-column:span 4;grid-row:span 2;aspect-ratio:auto}
+.gal img:nth-child(n+2){grid-column:span 2}
+.studio{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
+.studio img{border-radius:4px}
+.lista{list-style:none;margin-top:18px}
+.lista li{padding:10px 0;border-bottom:1px solid #ddd3c2}
+.lista li:last-child{border:0}
+/* pagamento */
+.pag{background:#fff;border-radius:6px;padding:34px;margin-top:28px;box-shadow:0 1px 0 #e3dccd}
+.preco{font-family:Fraunces,serif;font-size:clamp(46px,11vw,72px);color:var(--mar);line-height:1}
+.preco small{font-family:Manrope,sans-serif;font-size:18px;color:var(--cinza);font-weight:500}
+.etapas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.etapas div{border-top:3px solid var(--ouro);padding-top:10px;font-size:15px;color:var(--cinza)}
+.etapas b{display:block;color:var(--tinta);font-size:17px}
+.nota{font-size:13px;color:var(--cinza);margin-top:18px}
+video{width:100%;border-radius:6px;background:#000;margin-top:28px}
+/* contato */
+.cta{background:var(--mar);color:#fff;text-align:center}
+.cta h2{color:#fff}
+.cta p{color:#cfe0dc;max-width:46ch;margin:0 auto}
+.btn{display:inline-block;margin-top:26px;background:#25D366;color:#073b1f;font-weight:700;text-decoration:none;padding:16px 28px;border-radius:40px;font-size:18px}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.assin{margin-top:34px;font-size:14px;color:#a9c3bd}
+.flut{position:fixed;right:16px;bottom:16px;z-index:5;background:#25D366;color:#073b1f;font-weight:700;text-decoration:none;padding:13px 18px;border-radius:40px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:15px}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(5,20,18,.94);display:none;align-items:center;justify-content:center;z-index:9;padding:20px}
+#lb.on{display:flex}
+#lb img{max-height:90vh;border-radius:4px}
+@media (max-width:720px){
+ section{padding:48px 0}
+ .duo,.studio{grid-template-columns:1fr}
+ .etapas{grid-template-columns:1fr 1fr}
+ .gal{grid-template-columns:repeat(2,1fr)}
+ .gal img:nth-child(1){grid-column:span 2;grid-row:auto;aspect-ratio:16/10}
+ .gal img:nth-child(n+2){grid-column:span 1}
+ .pag{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <img src="img/00.jpg" alt="Quinta das Mangueiras à beira-mar em Maragogi">
+ <div class="wrap">
+  <small>Maragogi · Alagoas · Lançamento HSM</small>
+  <h1>Quinta das Mangueiras</h1>
+  <p>Seu apartamento frente ao mar, pronto para usar e alugar.</p>
+ </div>
+</header>
+
+<div class="chave">
+ <div class="wrap">
+  <div><b>100% mobiliado</b><span>com enxoval de cama e banho</span></div>
+  <div><b>Royal Tulip</b><span>opera e aluga quando você não está</span></div>
+  <div><b>24 a 53 m²</b><span>studios com varanda</span></div>
+  <div><b>Dez/2029</b><span>entrega prevista</span></div>
+ </div>
+</div>
+
+<section>
+ <div class="wrap">
+  <h2>Use quando vier. Renda quando não vier.</h2>
+  <p class="lead">O apartamento é entregue equipado e decorado. É só chegar com a mala. Nos dias em que você não estiver, a operação hoteleira da Royal Tulip cuida da locação por temporada.</p>
+  <div class="duo">
+   <div><p class="n">Para você</p><h3>Casa de praia sem trabalho</h3><p>Nada de montar, mobiliar ou manter. Beach club, piscinas, spa e restaurante no próprio empreendimento.</p></div>
+   <div><p class="n">Para investir</p><h3>Gestão profissional da locação</h3><p>A bandeira hoteleira cuida de reservas, limpeza e hóspedes. Você acompanha e usa quando quiser.</p></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <h2>O lugar</h2>
+  <div class="gal" id="gal">
+   <img src="img/02.jpg" alt="Piscina com vista para o mar" loading="lazy">
+   <img src="img/03.jpg" alt="Beach club na areia" loading="lazy">
+   <img src="img/04.jpg" alt="Piscina com bar" loading="lazy">
+   <img src="img/06.jpg" alt="Spa com vista do pôr do sol" loading="lazy">
+   <img src="img/08.jpg" alt="Restaurante ao ar livre" loading="lazy">
+   <img src="img/09.jpg" alt="Academia com vista para o mar" loading="lazy">
+   <img src="img/01.jpg" alt="Fachada do empreendimento" loading="lazy">
+   <img src="img/10.jpg" alt="Sala de massagem do spa" loading="lazy">
+   <img src="img/15.jpg" alt="Jardim e playground" loading="lazy">
+  </div>
+ </div>
+</section>
+
+<section style="background:#fff">
+ <div class="wrap studio">
+  <img src="img/12.jpg" alt="Studio decorado com cama, cozinha compacta e varanda" loading="lazy">
+  <div>
+   <h2>O studio</h2>
+   <p class="lead">Compacto, completo e pensado para hospedar bem.</p>
+   <ul class="lista">
+    <li>Mobiliado, equipado e decorado</li>
+    <li>Enxoval de cama e banho incluído</li>
+    <li>Cozinha compacta e varanda</li>
+    <li>De 24 a 53 m²</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Como pagar</h2>
+  <p class="lead">Pagamento direto com a construtora durante a obra, e o saldo na entrega das chaves, que pode ser financiado.</p>
+  <div class="pag">
+   <div class="preco">R$ 2.538 <small>/mês</small></div>
+   <p style="color:var(--cinza);margin-top:8px">parcelas mensais a partir de</p>
+   <div class="etapas">
+    <div><b>10%</b>sinal, em 2 vezes</div>
+    <div><b>42 mensais</b>a partir de R$ 2.538</div>
+    <div><b>6 semestrais</b>de R$ 10.659</div>
+    <div><b>50% nas chaves</b>financiável</div>
+   </div>
+   <p class="nota">Pagamento à vista com desconto a negociar. Valores da tabela HSM de 16/11/2026, sujeitos a reajuste e à disponibilidade de unidades. Imagens ilustrativas.</p>
+  </div>
+  <video src="video.mp4" poster="img/poster.jpg" controls playsinline preload="none"></video>
+ </div>
+</section>
+
+<section class="cta">
+ <div class="wrap">
+  <h2>Quer ver as unidades disponíveis?</h2>
+  <p>Te mando a tabela completa, as plantas e uma simulação com o valor que cabe no seu planejamento.</p>
+  <a class="btn" href="https://wa.me/5581979134232?text=Oi%2C%20Fernando!%20Vi%20a%20p%C3%A1gina%20do%20Quinta%20das%20Mangueiras%20e%20quero%20saber%20mais.">Falar com o Fernando no WhatsApp</a>
+  <p class="assin">Fernando Farias · Consultor imobiliário · Hub Nogueira · CRECI-PE 17135-J</p>
+ </div>
+</section>
+
+<a class="flut" href="https://wa.me/5581979134232?text=Oi%2C%20Fernando!%20Vi%20a%20p%C3%A1gina%20do%20Quinta%20das%20Mangueiras%20e%20quero%20saber%20mais." aria-label="Falar no WhatsApp">WhatsApp</a>
+
+<div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""></div>
+<script>
+const lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.getElementById('gal').addEventListener('click',e=>{if(e.target.tagName==='IMG'){li.src=e.target.src;li.alt=e.target.alt;lb.classList.add('on')}});
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+</script>
+</body>
+</html>
