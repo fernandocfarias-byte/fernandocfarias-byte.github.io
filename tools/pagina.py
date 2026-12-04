@@ -203,10 +203,15 @@ def lanc(k):
     gal = ''.join(f'<img src="{f}" alt="{E(x["nm"])} – imagem {j + 1}" loading="lazy">' for j, f in enumerate(fotos[1:10]))
     sec2 = f'<section style="padding-top:0"><div class="wrap"><h2>Imagens</h2><div class="gal">{gal}</div></div></section>' if gal else ''
     cond = [c for c in (x.get('c') or []) if 'R$' not in c[1] and not re.search(r'valor', c[0], re.I)]
+    # padrão (04/12): destaque = "parcelas a partir de" (se houver em x['parc']); depois condições; valor total só em letra miúda
+    li = ''.join(f'<li><b>{E(a)}:</b> {E(b)}</li>' for a, b in cond)
+    parc = x.get('parc')
+    topo = f'<p style="color:var(--cinza);font-weight:500">Parcelas a partir de</p><div class="preco">{E(parc)} <small style="font-family:Manrope;font-size:18px;color:var(--cinza)">/mês</small></div>' if parc else ''
+    total = (x.get('pt') or '').strip()
+    miuda = (('Unidades ' + total + '. ') if total else '') + 'Valores e disponibilidade sujeitos a alteração pela construtora. Imagens ilustrativas.'
     sec3 = ''
-    if cond:
-        li = ''.join(f'<li><b>{E(a)}:</b> {E(b)}</li>' for a, b in cond)
-        sec3 = f'<section style="background:#fff"><div class="wrap"><h2>Condições</h2><ul class="lista">{li}</ul><p class="nota">Peça a tabela completa com as unidades disponíveis. Imagens ilustrativas; valores e disponibilidade sujeitos a alteração pela construtora.</p></div></section>'
+    if topo or li:
+        sec3 = f'<section style="background:#fff"><div class="wrap"><h2>Como pagar</h2><div class="pag" style="box-shadow:none;padding:0">{topo}{("<h3 style=\"font-family:Manrope,sans-serif;font-size:16px;margin-top:24px;color:var(--mar)\">Condições de pagamento</h3><ul class=\"lista\">" + li + "</ul>") if li else ""}<p class="nota">{E(miuda)}</p></div></div></section>'
     msg = f"Oi, Fernando! Vi a página do {x['nm']} e quero saber mais."
     foot = ff(h='Quer ver as unidades disponíveis?', p='Te mando a tabela completa, as plantas e uma simulação com o valor que cabe no seu planejamento.', wa=E(wa(msg)))
     open(os.path.join(outdir, 'index.html'), 'w').write(h + hero + chave + sec1 + sec2 + sec3 + foot)
