@@ -215,7 +215,7 @@ def lanc(k):
     d = re.sub(r'[^.\n]*(a partir de R\$|R\$\s*[\d.,]+\s*(mil|mi)\b)[^.\n]*\.?', '', d)
     d = re.sub(r'\n{3,}', '\n\n', d).strip()
     sec1 = f'<section><div class="wrap"><h2>O empreendimento</h2><p class="lead">{E(d)}</p></div></section>' if d else ''
-    gal = ''.join(f'<img src="{f}" alt="{E(x["nm"])} – imagem {j + 1}" loading="lazy">' for j, f in enumerate(fotos[1:10]))
+    gal = ''.join(f'<img src="{f}" alt="{E(x["nm"])} – imagem {j + 1}" loading="lazy">' for j, f in enumerate(fotos[1:]))
     sec2 = f'<section style="padding-top:0"><div class="wrap"><h2>Imagens</h2><div class="gal">{gal}</div></div></section>' if gal else ''
     cond = [c for c in (x.get('c') or []) if 'R$' not in c[1] and not re.search(r'valor', c[0], re.I)]
     # padrão (04/12): destaque = "parcelas a partir de" (se houver em x['parc']); depois condições; valor total só em letra miúda
@@ -223,6 +223,9 @@ def lanc(k):
     parc = x.get('parc')
     topo = f'<p style="color:var(--cinza);font-weight:500">Parcelas a partir de</p><div class="preco">{E(parc)} <small style="font-family:Manrope;font-size:18px;color:var(--cinza)">/mês</small></div>' if parc else ''
     total = (x.get('pt') or '').strip()
+    if x.get('preco_dest') and total:
+        topo = f'<p style="color:var(--cinza);font-weight:500">Unidades a partir de</p><div class="preco">{E(re.sub(r"^a partir de ", "", total, flags=re.I))}</div>' + topo
+        total = ''
     miuda = (('Unidades ' + total + '. ') if total else '') + 'Valores e disponibilidade sujeitos a alteração pela construtora. Imagens ilustrativas.'
     sec3 = ''
     if topo or li:
