@@ -169,7 +169,7 @@ def pronto(slug, cliente, codes):
     bset = ' e '.join(dict.fromkeys(bairros)) if len(set(bairros)) <= 2 else ', '.join(dict.fromkeys(bairros))
     nome1 = cliente.split()[0] if cliente else ''
     title = f'Opções em {bset} | Fernando Farias'
-    desc = f'{len(codes)} imóveis selecionados para você em {bset}, com fotos e valores.'
+    desc = (f'{len(codes)} imóveis selecionados' if len(codes)>1 else 'Imóvel selecionado') + f' para você em {bset}, com fotos e valores.'
     url = f'https://fernandocfarias-byte.github.io/o/{slug}/'
     h = HEAD.format(title=E(title), desc=E(desc), ogt=E(f'Opções em {bset}' + (f' para {nome1}' if nome1 else '')), ogi=url + (og or ''), css=CSS)
     top = f'''<header class="top"><div class="wrap"><small style="color:#cfe0dc">Imóveis prontos para morar</small><h1>{E((nome1 + ", separei estas opções") if nome1 else "Opções selecionadas")}</h1>
