@@ -143,6 +143,55 @@ video{width:100%;border-radius:6px;background:#000;margin-top:28px}
  </div>
 </section>
 
+
+<section style="padding-top:0" id="simulador">
+ <div class="wrap">
+  <h2>Simulá tu plan</h2>
+  <p class="lead">Elegí cuántos estudios y cuánto querés poner de seña. Las cuotas se ajustan al instante.</p>
+  <div class="pag sim">
+   <div class="ctl">
+    <label>Estudios</label>
+    <div class="seg" role="group" aria-label="Cantidad de estudios"><button type="button" data-u="1">1 estudio</button><button type="button" data-u="2" class="on">2 estudios</button></div>
+   </div>
+   <div class="ctl">
+    <label for="sena">Seña: <b id="senaP">10%</b> <span id="senaV" class="usd" style="display:inline"></span></label>
+    <input type="range" id="sena" min="10" max="40" step="5" value="10">
+    <div class="esc"><span>10%</span><span>40%</span></div>
+   </div>
+   <div class="ctl">
+    <label for="fx">Cotización del dólar (referencia)</label>
+    <input type="number" id="fx" value="5.70" step="0.01" min="3" max="9" inputmode="decimal">
+   </div>
+   <div class="res">
+    <div><span>Valor total</span><b id="rT"></b><i id="dT"></i></div>
+    <div><span>Seña (2 pagos de)</span><b id="rS"></b><i id="dS"></i></div>
+    <div><span>42 cuotas mensuales de</span><b id="rM"></b><i id="dM"></i></div>
+    <div><span>6 cuotas semestrales de</span><b id="rSe"></b><i id="dSe"></i></div>
+    <div><span>Saldo en la entrega (50%)</span><b id="rC"></b><i id="dC"></i></div>
+   </div>
+   <p class="nota">Simulación ilustrativa con base en la tabla HSM (estudio de 28,05 m² a R$ 426.360). Una seña mayor reduce las cuotas de obra; el 50% de la entrega se mantiene y se puede financiar. Condiciones finales y disponibilidad se confirman con la constructora al reservar.</p>
+  </div>
+ </div>
+</section>
+<style>
+.sim .ctl{margin-bottom:22px}.sim label{display:block;font-weight:700;color:var(--mar);margin-bottom:8px}
+.seg{display:inline-flex;border:1px solid #d8cfbf;border-radius:40px;overflow:hidden}.seg button{font:inherit;border:0;background:#fff;padding:10px 18px;cursor:pointer;color:var(--cinza)}.seg button.on{background:var(--mar);color:#fff}
+.sim input[type=range]{width:100%;accent-color:var(--mar);height:28px}.esc{display:flex;justify-content:space-between;font-size:13px;color:var(--cinza)}
+.sim input[type=number]{font:inherit;width:120px;padding:8px 10px;border:1px solid #d8cfbf;border-radius:6px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:6px}
+.res div{background:var(--areia);border-radius:6px;padding:14px}.res span{display:block;font-size:13px;color:var(--cinza)}.res b{display:block;font-family:Fraunces,serif;font-size:24px;color:var(--mar)}.res i{font-style:normal;font-size:13px;font-weight:700;color:var(--ouro)}
+.seg button:focus-visible,.sim input:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+</style>
+<script>
+(()=>{const U=426360;let u=2;const $=i=>document.getElementById(i);
+const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR'),usd=v=>'≈ USD '+(Math.round(v/10)*10).toLocaleString('es-AR');
+function calc(){const s=+$('sena').value/100,fx=Math.max(1,+$('fx').value||5.7),T=U*u,obra=(0.5-s)*T;
+const v={T:T,S:s*T/2,M:obra*0.625/42,Se:obra*0.375/6,C:T*0.5};
+$('senaP').textContent=Math.round(s*100)+'%';$('senaV').textContent='· '+brl(s*T);
+for(const k of ['T','S','M','Se','C']){$('r'+k).textContent=brl(v[k]);$('d'+k).textContent=usd(v[k]/fx)}}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{u=+b.dataset.u;document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));calc()});
+$('sena').oninput=calc;$('fx').oninput=calc;calc()})();
+</script>
 <section style="background:#fff">
  <div class="wrap studio">
   <img src="../../e/quinta-das-mangueiras/img/12.jpg" alt="Estudio decorado con cama, cocina compacta y balcón" loading="lazy">
@@ -176,7 +225,7 @@ video{width:100%;border-radius:6px;background:#000;margin-top:28px}
 
 <section class="cta"><div class="wrap"><h2>¿Reservamos?</h2>
 <p>Te confirmo la disponibilidad de estas dos unidades o te armo otra combinación (otro bloque o con vista al mar).</p>
-<a class="btn" href="https://wa.me/5581979134232?text=Hola%20Fernando%2C%20vi%20la%20propuesta%20de%20los%20dos%20estudios%20del%20Quinta%20das%20Mangueiras.">Hablar por WhatsApp</a>
+<a class="btn" style="margin-right:8px;background:#fff;color:var(--mar)" href="#simulador">Simular de nuevo</a><a class="btn" href="https://wa.me/5581979134232?text=Hola%20Fernando%2C%20vi%20la%20propuesta%20de%20los%20dos%20estudios%20del%20Quinta%20das%20Mangueiras.">Hablar por WhatsApp</a>
 <p class="assin">Fernando Farias · Consultor inmobiliario · Hub Nogueira · CRECI-PE 17135-J</p></div></section>
 
 <a class="flut" href="https://wa.me/5581979134232?text=Hola%20Fernando%2C%20vi%20la%20propuesta%20del%20Quinta%20das%20Mangueiras." aria-label="Hablar por WhatsApp">WhatsApp</a>
