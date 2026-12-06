@@ -176,7 +176,10 @@ def pronto(slug, cliente, codes):
 <p>{len(codes)} imóveis em {E(bset)} no perfil que você procura. Toque nas fotos para ampliar.</p></div></header><main class="wrap">'''
     msg = f'Oi, Fernando! Vi as opções em {bset}' + (f' (sou {nome1})' if nome1 else '') + ' e quero saber mais.'
     foot = ff(h='Gostou de alguma?', p='Me diz qual te interessou que eu passo os detalhes e já organizo a visita.', wa=E(wa(msg)))
-    open(os.path.join(outdir, 'index.html'), 'w').write(h + top + ''.join(blocos) + '</main><div style="height:40px"></div>' + foot)
+    ops = [dict(n=f"Opção {i}", v=by[(c.upper().replace('S','V',1) if c.upper().startswith('S') else (c.upper() if c.upper().startswith('V') else 'V'+c.upper()))]['v']) for i, c in enumerate(codes, 1)]
+    simcfg = json.dumps(dict(tipo='fin', opcoes=ops, taxa=11.19, eMin=20, nota='Estimativa de financiamento bancário com taxa de 11,19% a.a. + TR (referência Caixa SBPE 2026), sem seguros e tarifas. Imóvel usado: entrada mínima de 20%, que pode incluir o FGTS. A taxa final depende da análise de crédito.'), ensure_ascii=False)
+    sim = f'<section class="op" id="simulador"><div class="cap"><h3>Simule o financiamento</h3><p class="sp">Escolha o imóvel, a entrada e o prazo.</p></div><div class="simx" style="padding:0 18px 20px" data-cfg=\'{simcfg}\'></div></section><script src="../../assets/sim.js"></script>'
+    open(os.path.join(outdir, 'index.html'), 'w').write(h + top + ''.join(blocos) + sim + '</main><div style="height:40px"></div>' + foot)
     return url
 
 
@@ -232,6 +235,14 @@ def lanc(k):
         sec3 = f'<section style="background:#fff"><div class="wrap"><h2>Como pagar</h2><div class="pag" style="box-shadow:none;padding:0">{topo}{("<h3 style=\"font-family:Manrope,sans-serif;font-size:16px;margin-top:24px;color:var(--mar)\">Condições de pagamento</h3><ul class=\"lista\">" + li + "</ul>") if li else ""}<p class="nota">{E(miuda)}</p></div></div></section>'
     msg = f"Oi, Fernando! Vi a página do {x['nm']} e quero saber mais."
     foot = cta_lanc(x['nm']) + ff(h='', p='', wa=E(wa(msg))).split('</section>',1)[1]
+    # padrão 06/12: todo empreendimento com simulador (x['sim'] = config do assets/sim.js) ou, sem tabela, bloco "Pedir minha simulação"
+    if x.get('sim'):
+        blk = '<h3 style="font-family:Fraunces,Georgia,serif;font-size:26px;margin:34px 0 14px;color:var(--mar)">Simule seu plano</h3><div class="simx" data-cfg=\'' + json.dumps(x['sim'], ensure_ascii=False) + '\'></div>'
+        foot = foot.replace('</body>', '<script src="../../assets/sim.js"></script>\n</body>', 1)
+    else:
+        blk = '<div class="simx-fb" style="margin-top:28px;background:var(--areia);border-radius:6px;padding:20px"><b style="color:var(--mar)">Simulação personalizada</b><p style="color:var(--cinza);margin:6px 0 12px">Me diga quanto quer dar de entrada que eu monto o seu plano com a tabela atualizada da construtora.</p><a class="btn" style="margin-top:0" href="https://wa.me/5581979134232?text=Oi%2C%20Fernando%21%20Quero%20uma%20simula%C3%A7%C3%A3o%20de%20pagamento.">Pedir minha simulação</a></div>'
+    if sec3.endswith('</div></div></section>'):
+        sec3 = sec3[:-len('</div></div></section>')] + blk + '</div></div></section>'
     open(os.path.join(outdir, 'index.html'), 'w').write(h + hero + chave + sec1 + sec2 + sec3 + foot)
     return url
 
