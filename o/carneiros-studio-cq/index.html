@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Costa dos Coqueiros · Praia dos Carneiros | Fernando Farias</title>
+<meta property="og:title" content="Studios en la Praia dos Carneiros · ya en obra">
+<meta property="og:description" content="Costa dos Coqueiros (DUE), Tamandaré. Studio de 25 m² con documentación registrada.">
+<meta property="og:image" content="https://fernandocfarias-byte.github.io/o/carneiros-studio-cq/og.jpg?v=1">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--mar:#0E3B36;--mar2:#14524B;--areia:#F3EEE4;--ouro:#B8894A;--tinta:#1E2523;--cinza:#5E6965}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--tinta);background:var(--areia);line-height:1.55;font-size:17px}
+img,video{display:block;max-width:100%}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+/* hero */
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;background:#0b2e2a}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,30,27,0) 35%,rgba(7,30,27,.88) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:44px;width:100%}
+.hero small{display:block;font-size:15px;opacity:.9;margin-bottom:10px}
+.hero h1{font-size:clamp(40px,9vw,76px);letter-spacing:-.5px}
+.hero p{font-size:clamp(18px,3.6vw,22px);max-width:30ch;margin-top:12px;opacity:.95}
+/* faixa de destaque */
+.chave{background:var(--mar);color:#fff}
+.chave .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:rgba(255,255,255,.12)}
+.chave div{background:var(--mar);padding:20px 12px}
+.chave b{display:block;font-family:Fraunces,serif;font-size:26px;font-weight:600;color:#fff}
+.chave span{font-size:15px;color:#cfe0dc}
+section{padding:64px 0}
+h2{font-size:clamp(30px,6vw,44px);margin-bottom:16px;color:var(--mar)}
+.lead{font-size:19px;color:var(--cinza);max-width:58ch}
+/* uso e aluguel */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:32px}
+.duo h3{font-size:18px;margin-bottom:6px;color:var(--mar)}
+.duo p{color:var(--cinza)}
+.duo .n{font-family:Fraunces,serif;color:var(--ouro);font-size:15px;margin-bottom:6px}
+/* galeria */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:28px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:4px;cursor:zoom-in;aspect-ratio:16/10}
+.gal img:nth-child(1){grid-column:span 4;grid-row:span 2;aspect-ratio:auto}
+.gal img:nth-child(n+2){grid-column:span 2}
+.studio{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
+.studio img{border-radius:4px}
+.lista{list-style:none;margin-top:18px}
+.lista li{padding:10px 0;border-bottom:1px solid #ddd3c2}
+.lista li:last-child{border:0}
+/* pagamento */
+.pag{background:#fff;border-radius:6px;padding:34px;margin-top:28px;box-shadow:0 1px 0 #e3dccd}
+.preco{font-family:Fraunces,serif;font-size:clamp(46px,11vw,72px);color:var(--mar);line-height:1}
+.preco small{font-family:Manrope,sans-serif;font-size:18px;color:var(--cinza);font-weight:500}
+.etapas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.etapas div{border-top:3px solid var(--ouro);padding-top:10px;font-size:15px;color:var(--cinza)}
+.etapas b{display:block;color:var(--tinta);font-size:17px}
+.nota{font-size:13px;color:var(--cinza);margin-top:18px}
+video{width:100%;border-radius:6px;background:#000;margin-top:28px}
+/* contato */
+.cta{background:var(--mar);color:#fff;text-align:center}
+.cta h2{color:#fff}
+.cta p{color:#cfe0dc;max-width:46ch;margin:0 auto}
+.btn{display:inline-block;margin-top:26px;background:#25D366;color:#073b1f;font-weight:700;text-decoration:none;padding:16px 28px;border-radius:40px;font-size:18px}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.assin{margin-top:34px;font-size:14px;color:#a9c3bd}
+.flut{position:fixed;right:16px;bottom:16px;z-index:5;background:#25D366;color:#073b1f;font-weight:700;text-decoration:none;padding:13px 18px;border-radius:40px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:15px}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(5,20,18,.94);display:none;align-items:center;justify-content:center;z-index:9;padding:20px}
+#lb.on{display:flex}
+#lb img{max-height:90vh;border-radius:4px}
+@media (max-width:720px){
+ section{padding:48px 0}
+ .duo,.studio{grid-template-columns:1fr}
+ .etapas{grid-template-columns:1fr 1fr}
+ .gal{grid-template-columns:repeat(2,1fr)}
+ .gal img:nth-child(1){grid-column:span 2;grid-row:auto;aspect-ratio:16/10}
+ .gal img:nth-child(n+2){grid-column:span 1}
+ .pag{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px;text-align:left}.dois>div{background:rgba(255,255,255,.07);border-radius:6px;padding:24px}.dois h3{font-family:Fraunces,Georgia,serif;font-size:22px;margin-bottom:6px}.dois p{margin:0;color:#cfe0dc}.dois .btn{margin-top:18px;font-size:16px;padding:13px 20px}@media (max-width:720px){.dois{grid-template-columns:1fr}}
+</style>
+<style>
+.unid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.unid div{background:#fff;border-radius:6px;padding:22px;box-shadow:0 1px 0 #e3dccd}
+.unid .n{font-family:Fraunces,serif;color:var(--ouro);font-size:15px}
+.unid b{display:block;font-family:Fraunces,serif;font-size:30px;color:var(--mar);margin:4px 0}
+.unid span{color:var(--cinza);font-size:15px}
+.usd{display:block;font-size:14px;color:var(--ouro);font-weight:700;margin-top:4px}
+.tot{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+@media (max-width:720px){.unid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero"><img src="../../p/L-COQUEIROS.jpg" alt="Costa dos Coqueiros"><div class="wrap"><small>Praia dos Carneiros · Tamandaré · Brasil</small><h1>Costa dos Coqueiros</h1><p>Studios de la DUE en la Praia dos Carneiros, ya en obra y con toda la documentación registrada.</p></div></header>
+<div class="chave"><div class="wrap"><div><b>Studio</b><span>con balcón</span></div><div><b>25 m²</b><span>24,96 m² privativos</span></div><div><b>En obra</b><span>memorial registrado</span></div><div><b>2029</b><span>entrega prevista (1º semestre)</span></div></div></div>
+<section><div class="wrap"><h2>Las unidades</h2><p class="lead">Condición especial de la DUE. Los pagos se hacen en reales.</p><div class="unid"><div><p class="n">Torre 4 · unidad 221</p><b>R$ 357.000</b><span>24,96 m² · antes R$ 376.000</span></div><div><p class="n">Torre 5 · unidad 220</p><b>R$ 357.000</b><span>24,96 m² · antes R$ 376.000</span></div></div></div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Cómo se paga</h2><p class="lead">Ahora pagás solo una seña pequeña; el saldo se paga en la entrega de llaves (al contado o financiado).</p><div class="pag"><p style="color:var(--cinza);font-weight:500">Por studio</p><div class="tot"><div class="preco" style="font-size:clamp(34px,8vw,52px)">R$ 357.000</div></div><div class="etapas"><div><b>Seña (PIX)</b>R$ 3.570</div><div><b>Contrato</b>R$ 14.280</div><div><b>30 días</b>R$ 3.450</div><div><b>En la entrega</b>R$ 335.700</div></div></div><p class="nota">Condición especial de la DUE, sujeta a confirmación de disponibilidad al reservar y a aprobación de la constructora. Valores en reales, corregidos por el INCC hasta la entrega. Imagen ilustrativa.</p></div></section>
+<section class="cta"><div class="wrap"><h2>¿Te reservo uno?</h2><p>Te confirmo la disponibilidad y armamos la reserva a distancia.</p><a class="btn" href="https://wa.me/5581979134232?text=Hola%20Fernando%2C%20vi%20la%20propuesta%20del%20Costa%20dos%20Coqueiros.">Hablar por WhatsApp</a>
+<p class="assin">Fernando Farias · Consultor inmobiliario · Hub Nogueira</p></div></section>
+<a class="flut" href="https://wa.me/5581979134232?text=Hola%20Fernando%2C%20vi%20la%20propuesta%20del%20Costa%20dos%20Coqueiros.">WhatsApp</a>
+</body></html>
