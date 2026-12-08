@@ -69,6 +69,25 @@ h2{font-family:Fraunces,serif;font-weight:600;font-size:clamp(30px,5vw,46px);lin
 .cierre p{max-width:52ch;margin:0 auto 22px;color:#d6ebe9;font-size:18px}
 .cierre a.wa{display:inline-block;background:#1FA855;color:#fff;font-weight:700;text-decoration:none;padding:15px 26px;border-radius:999px;font-size:17px}
 .cierre a.wa:focus-visible,.hero .bajar:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+.pds{display:grid;gap:28px}
+.pd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;border:1px solid #e4e0d6;border-radius:12px;overflow:hidden;background:#fff}
+@media(max-width:820px){.pd{grid-template-columns:1fr}}
+.gal{position:relative;background:#dfe9e8;align-self:start}.gal .tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gal .tr::-webkit-scrollbar{display:none}
+.gal img,.gal iframe{flex:0 0 100%;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;scroll-snap-align:start;border:0;cursor:zoom-in}
+.gal iframe{cursor:auto}
+.gal .nv{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.5);color:#fff;border:0;width:40px;height:40px;border-radius:50%;font-size:22px;cursor:pointer}
+.gal .pv{left:10px}.gal .nx{right:10px}.gal .ct{position:absolute;bottom:10px;right:12px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 10px;border-radius:12px}
+.pb{padding:22px 24px 24px}
+.pb .pla{font-size:13.5px;font-weight:700;color:var(--turq)}
+.pb h3{font-family:Fraunces,serif;font-weight:600;font-size:27px;color:var(--mar);margin:2px 0 8px}
+.pb>p{color:var(--gris);font-size:15.5px}
+.ft{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.ft div{background:var(--claro);border-radius:8px;padding:10px 12px}.ft dt{font-size:12.5px;font-weight:700;color:var(--mar)}.ft dd{font-size:15px}.ft small{color:var(--gris)}
+.pb details{border-top:1px solid #eee;padding:10px 0}.pb summary{cursor:pointer;font-weight:700;color:var(--mar);font-size:16px}
+.tb{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}.tb th{text-align:left;font-size:12.5px;color:var(--gris)}.tb td,.tb th{padding:6px 4px;border-bottom:1px solid #eee}.tb small{color:var(--gris)}
+.cp{margin:8px 0 0 18px;font-size:15px}.cp li{margin:3px 0}.cpn{font-size:14px;color:var(--gris);margin-top:6px}
+.ws{display:inline-block;margin-top:12px;background:#1FA855;color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9}#lb img{max-width:96vw;max-height:92vh}#lb.on{display:flex}
 footer{padding:26px 0;font-size:13.5px;color:var(--gris)}
 @media (max-width:600px){section{padding:46px 0}.hero{min-height:80vh}}
 </style></head><body>
@@ -132,15 +151,36 @@ footer{padding:26px 0;font-size:13.5px;color:var(--gris)}
 <p class="ojo">Dados da imprensa e dos governos de Alagoas e de Maragogi. Nada nesta página é promessa de valorização ou de renda.</p>
 </div></section>
 
-<section class="donde"><div class="wrap">
+<section class="donde" id="opcoes"><div class="wrap">
 <h2>E se você quiser ter o seu lugar lá</h2>
-<p class="lead">Caminhos diferentes, conforme o que você busca: construir sua casa de praia, ter um flat mobiliado com operação hoteleira ou entrar na pré-venda.</p>
-<div class="prods">
-<div class="pr"><div class="im" style="background-image:url('../../e/praia-de-antunes-lotes-mare-e-mirante/img/g01.jpg')"></div><div class="tx"><div class="pla">Praia de Antunes</div><h3>Lotes Maré e Mirante</h3><p>Condomínio fechado de lotes, com dois clubes e túnel privativo até a praia. Para construir sua casa de praia.</p><div class="val">Lotes a partir de R$ 360 mil <small>em até 120 meses</small></div><div class="lk"><a href="#mapa" data-go="antunes">Ver onde fica</a></div></div></div>
-<div class="pr"><div class="im" style="background-image:url('../../e/quinta-das-mangueiras/img/02.jpg')"></div><div class="tx"><div class="pla">Frente mar · Maragogi</div><h3>Quinta das Mangueiras</h3><p>Studios entregues mobiliados e equipados, com a Royal Tulip operando a locação quando você não está. Entrega prevista em dez/2029.</p><div class="val">A partir de R$ 426 mil <small>parcelas a partir de R$ 2.538/mês</small></div><div class="lk"><a href="#mapa" data-go="centro">Ver onde fica</a></div></div></div>
-<div class="pr"><div class="im sat"><iframe loading="lazy" title="Satélite: Burgalhau" src="https://maps.google.com/maps?q=Praia%20do%20Burgalhau%2C%20Maragogi&t=k&z=16&output=embed&hl=pt-BR"></iframe></div><div class="tx"><div class="pla">Burgalhau · pré-lançamento</div><h3>Burgalhau, da FAMA</h3><p>Pé na areia, a cerca de 10 minutos a pé do Caminho de Moisés. Studios e apartamentos em pré-lançamento, com parcelas durante a obra. As imagens oficiais saem no lançamento.</p><div class="val">A partir de R$ 299 mil <small>55 mensais + 9 semestrais</small></div><div class="lk"><a href="#mapa" data-go="burgalhau">Ver onde fica</a></div></div></div>
-<div class="pr"><div class="im" style="background-image:url('../../cover/L-OCEANIQUE.jpg')"></div><div class="tx"><div class="pla">Peroba · frente mar</div><h3>Green Sea Oceanique</h3><p>Home resort frente mar em 13,8 hectares, com flats entregues mobiliados e decorados e operação hoteleira. Beach club, praia artificial, piscina com correnteza e sky pool. Entrega da Torre Atlântico em nov/2030 e da Torre Índico em nov/2031.</p><div class="val">Tabela investidor com 5% de desconto <small>valores sob consulta</small></div><div class="lk"><a href="#mapa" data-go="peroba">Ver onde fica</a></div></div></div>
-</div>
+<p class="lead">Quatro lançamentos em Maragogi, com fotos, data de entrega, como pagar e simulação. Passe as fotos para o lado.</p>
+<div class="pds"><article class="pd" id="p-antunes"><div class="gal"><div class="tr"><img src="../../e/praia-de-antunes-lotes-mare-e-mirante/img/00.jpg" alt="Praia de Antunes 1" loading="lazy"><img src="../../e/praia-de-antunes-lotes-mare-e-mirante/img/02.jpg" alt="Praia de Antunes 2" loading="lazy"><img src="../../e/praia-de-antunes-lotes-mare-e-mirante/img/03.jpg" alt="Praia de Antunes 3" loading="lazy"><img src="../../e/praia-de-antunes-lotes-mare-e-mirante/img/g01.jpg" alt="Praia de Antunes 4" loading="lazy"><img src="../../e/praia-de-antunes-lotes-mare-e-mirante/img/g02.jpg" alt="Praia de Antunes 5" loading="lazy"><img src="../../e/praia-de-antunes-lotes-mare-e-mirante/img/g04.jpg" alt="Praia de Antunes 6" loading="lazy"><img src="../../e/praia-de-antunes-lotes-mare-e-mirante/img/g05.jpg" alt="Praia de Antunes 7" loading="lazy"><img src="../../e/praia-de-antunes-lotes-mare-e-mirante/img/g09.jpg" alt="Praia de Antunes 8" loading="lazy"></div><button class="nv pv" aria-label="Foto anterior">‹</button><button class="nv nx" aria-label="Próxima foto">›</button><span class="ct">1/8</span></div>
+<div class="pb"><div class="pla">Praia de Antunes · Maragogi</div><h3>Lotes Maré e Mirante</h3>
+<p>Condomínio fechado de lotes em cerca de 40 hectares, com dois clubes e túnel privativo de uns 500 m até a praia. Os lotes Maré ficam mais perto do mar; os Mirante, na parte alta, com vista. Para construir sua casa de praia.</p>
+<dl class="ft"><div><dt>Entrega</dt><dd>Lançamento em breve: o cronograma de obra sai no lançamento</dd></div><div><dt>Valor</dt><dd>Lotes Maré a partir de R$ 360 mil</dd></div></dl>
+<details open><summary>Como pagar</summary><ul class="cp"><li>Sinal: 1% + 9% na assinatura do contrato</li><li>Entrada complementar: 2% em 30 e 60 dias</li><li>10% no início da obra</li><li>Saldo em mensais e intercaladas, em 60, 90 ou 120 meses, direto com a incorporadora (INCC)</li></ul></details>
+<details><summary>Simule sua parcela</summary><div class="simx" data-cfg='{"tipo": "lote", "planos": [{"n": 60, "v": 360000}, {"n": 90, "v": 410000}, {"n": 120, "v": 430000}], "ent": 15, "nota": "Lotes Maré: R$ 360 mil em 60x, R$ 410 mil em 90x ou R$ 430 mil em 120x. Parcela aproximada, sem a correção pelo INCC e sem as intercaladas; o plano exato sai na proposta."}'></div></details>
+<a class="ws" href="https://wa.me/5581979134232?text=Ol%C3%A1%20Fernando%2C%20quero%20saber%20mais%20dos%20lotes%20de%20Antunes">Quero mais detalhes dos lotes</a></div></article>
+<article class="pd" id="p-quinta"><div class="gal"><div class="tr"><img src="../../e/quinta-das-mangueiras/img/00.jpg" alt="Quinta das Mangueiras 1" loading="lazy"><img src="../../e/quinta-das-mangueiras/img/02.jpg" alt="Quinta das Mangueiras 2" loading="lazy"><img src="../../e/quinta-das-mangueiras/img/03.jpg" alt="Quinta das Mangueiras 3" loading="lazy"><img src="../../e/quinta-das-mangueiras/img/04.jpg" alt="Quinta das Mangueiras 4" loading="lazy"><img src="../../e/quinta-das-mangueiras/img/06.jpg" alt="Quinta das Mangueiras 5" loading="lazy"><img src="../../e/quinta-das-mangueiras/img/07.jpg" alt="Quinta das Mangueiras 6" loading="lazy"><img src="../../e/quinta-das-mangueiras/img/12.jpg" alt="Quinta das Mangueiras 7" loading="lazy"><img src="../../e/quinta-das-mangueiras/img/13.jpg" alt="Quinta das Mangueiras 8" loading="lazy"></div><button class="nv pv" aria-label="Foto anterior">‹</button><button class="nv nx" aria-label="Próxima foto">›</button><span class="ct">1/8</span></div>
+<div class="pb"><div class="pla">Frente mar · Maragogi</div><h3>Quinta das Mangueiras</h3>
+<p>Studios com varanda, de 24 a 53 m², entregues mobiliados, equipados e com enxoval de cama e banho. A Royal Tulip opera a locação por temporada quando você não está. Beach club, piscinas, spa e restaurante no empreendimento.</p>
+<dl class="ft"><div><dt>Entrega prevista</dt><dd>Dezembro de 2029</dd></div><div><dt>Valor</dt><dd>A partir de R$ 426 mil</dd></div></dl>
+<details open><summary>Como pagar</summary><ul class="cp"><li>Sinal: 10%, em 2 vezes</li><li>Durante a obra: 42 mensais e 6 semestrais, direto com a construtora</li><li>Na entrega (dez/2029): 50%, que pode ser financiado</li><li>À vista: desconto a negociar</li></ul></details>
+<details><summary>Simule seu pagamento</summary><div class="simx" data-cfg='{"tipo": "obra", "preco": 426360, "sMin": 10, "sMax": 40, "sStep": 5, "nP": 2, "nM": 42, "nS": 6, "rM": 0.625, "chaves": 50, "maxU": 2, "nota": "Simulação com o studio de 28,05 m² (tabela HSM de dez/2026). Uma entrada maior reduz as parcelas da obra; os 50% da entrega podem ser financiados. Valores sujeitos a disponibilidade e reajuste."}'></div></details>
+<a class="ws" href="https://wa.me/5581979134232?text=Ol%C3%A1%20Fernando%2C%20quero%20saber%20mais%20do%20Quinta%20das%20Mangueiras">Quero mais detalhes do Quinta</a></div></article>
+<article class="pd" id="p-greensea"><div class="gal"><div class="tr"><img src="../maragogi-es/gs/01.jpg" alt="Green Sea Oceanique 1" loading="lazy"><img src="../maragogi-es/gs/02.jpg" alt="Green Sea Oceanique 2" loading="lazy"><img src="../maragogi-es/gs/00.jpg" alt="Green Sea Oceanique 3" loading="lazy"><img src="../maragogi-es/gs/04.jpg" alt="Green Sea Oceanique 4" loading="lazy"><img src="../maragogi-es/gs/06.jpg" alt="Green Sea Oceanique 5" loading="lazy"><img src="../maragogi-es/gs/07.jpg" alt="Green Sea Oceanique 6" loading="lazy"><img src="../maragogi-es/gs/11.jpg" alt="Green Sea Oceanique 7" loading="lazy"><img src="../maragogi-es/gs/12.jpg" alt="Green Sea Oceanique 8" loading="lazy"></div><button class="nv pv" aria-label="Foto anterior">‹</button><button class="nv nx" aria-label="Próxima foto">›</button><span class="ct">1/8</span></div>
+<div class="pb"><div class="pla">Peroba · frente mar</div><h3>Green Sea Oceanique</h3>
+<p>Home resort frente mar em 13,8 hectares, com flats entregues mobiliados e decorados e operação hoteleira. Cinco complexos de piscinas, praia artificial, beach club, rooftop e spa. O valor já inclui móveis, eletrodomésticos, enxoval e decoração.</p>
+<dl class="ft"><div><dt>Entrega prevista</dt><dd>Torres Atlântico: nov/2030 · Torre Índico: nov/2031</dd></div><div><dt>Valor (tabela investidor)</dt><dd>Studios a partir de R$ 319 mil</dd></div></dl>
+<details open><summary>Como pagar (tabela investidor)</summary><ul class="cp"><li>20% de sinal</li><li>80% em 4 mensais fixas de 20%</li><li>A unidade fica quitada em 5 meses</li></ul><p class="cpn">Também há a tabela com parcelas durante a obra, mais longas; te passo na videochamada.</p></details>
+<details><summary>Simulação com unidades da tabela</summary><table class="tb"><tr><th>Unidade</th><th>Valor</th><th>Cada pagamento (5x)</th></tr><tr><td>Studio 20,6 m²</td><td>R$ 319.059</td><td>R$ 63.812</td></tr><tr><td>Studio 23,7 m² (oeste)</td><td>R$ 327.722</td><td>R$ 65.544</td></tr><tr><td>1 quarto 33,3 m²</td><td>R$ 540.547</td><td>R$ 108.109</td></tr><tr><td>2 quartos 48,7 m²</td><td>R$ 761.546</td><td>R$ 152.309</td></tr></table><p class="cpn">Tabela investidor Torres Atlântico, dez/2026, parcelas fixas. Valores e disponibilidade podem mudar sem aviso.</p></details>
+<a class="ws" href="https://wa.me/5581979134232?text=Ol%C3%A1%20Fernando%2C%20quero%20saber%20mais%20do%20Green%20Sea%20Oceanique">Quero mais detalhes do Green Sea</a></div></article>
+<article class="pd" id="p-burgalhau"><div class="gal"><div class="tr"><iframe loading="lazy" title="Satélite: Burgalhau" src="https://maps.google.com/maps?q=Praia%20do%20Burgalhau%2C%20Maragogi&t=k&z=16&output=embed&hl=pt-BR"></iframe></div></div>
+<div class="pb"><div class="pla">Burgalhau · pré-lançamento</div><h3>Burgalhau, da FAMA</h3>
+<p>Pé na areia, a cerca de 10 minutos a pé do Caminho de Moisés. 756 unidades em 5 torres: studios de cerca de 20 m², quarto e sala de 26 m² e 2 quartos de 50 m². Piscina, rooftop, academia, sauna e espaço gourmet. As imagens oficiais saem no lançamento.</p>
+<dl class="ft"><div><dt>Entrega</dt><dd>Lançamento previsto para fev/mar 2027 e obra a partir do 2º semestre; a data de entrega sai no lançamento</dd></div><div><dt>Valor</dt><dd>A partir de R$ 299 mil</dd></div></dl>
+<details open><summary>Como pagar</summary><ul class="cp"><li>Ato em 30/60 dias</li><li>Durante a obra: 55 mensais e 9 semestrais</li></ul><p class="cpn">A simulação eu monto com a tabela de pré-lançamento, na videochamada.</p></details>
+<a class="ws" href="https://wa.me/5581979134232?text=Ol%C3%A1%20Fernando%2C%20quero%20saber%20mais%20do%20Burgalhau">Quero mais detalhes do Burgalhau</a></div></article></div>
 <p class="ojo" style="margin-top:16px;font-size:13.5px;color:var(--gris)">Pagamento direto com cada construtora. Valores e disponibilidade sujeitos a alteração. Imagens ilustrativas.</p>
 </div></section>
 
@@ -170,4 +210,13 @@ Object.entries(P).forEach(([k,p])=>{const b=document.createElement('button');b.t
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>go(a.dataset.go)));
 go('costa');
 </script>
+<div id="lb" onclick="this.classList.remove('on')"><img alt=""></div>
+<script>
+document.querySelectorAll('.gal').forEach(g=>{const tr=g.querySelector('.tr'),ct=g.querySelector('.ct'),n=tr.children.length;
+ const go=d=>tr.scrollBy({left:d*tr.clientWidth,behavior:'smooth'});
+ g.querySelector('.pv')&&(g.querySelector('.pv').onclick=()=>go(-1));g.querySelector('.nx')&&(g.querySelector('.nx').onclick=()=>go(1));
+ tr.addEventListener('scroll',()=>{if(ct)ct.textContent=(Math.round(tr.scrollLeft/tr.clientWidth)+1)+'/'+n});
+ tr.querySelectorAll('img').forEach(im=>im.onclick=()=>{const lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.classList.add('on')})});
+</script>
+<script src="../../assets/sim.js"></script>
 </body></html>
