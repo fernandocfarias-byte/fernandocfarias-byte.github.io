@@ -38,6 +38,12 @@ header p{opacity:.92;max-width:60ch}
 .box{background:#fff;border-left:4px solid var(--ouro);padding:16px 18px;margin:18px 0;border-radius:4px;font-size:15px}
 footer{background:var(--mar);color:#cfe0dc;padding:28px 0;font-size:14px}
 footer a{color:#fff}
+.gal{position:relative}.gal .tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gal .tr::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;width:100%;aspect-ratio:16/9;object-fit:cover;scroll-snap-align:start;cursor:zoom-in}
+.gal .off{position:absolute;top:10px;left:10px;background:var(--rojo);color:#fff;font-weight:700;padding:4px 10px;border-radius:4px;z-index:2}
+.gal .nv{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.45);color:#fff;border:0;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;z-index:2}
+.gal .pv{left:8px}.gal .nx{right:8px}.gal .ct{position:absolute;bottom:8px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:2px 8px;border-radius:10px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9}#lb img{max-width:96vw;max-height:92vh}#lb.on{display:flex}
 </style></head><body>
 <header><div class="wrap"><small>PROMOCIÓN DUE · LIBERADA HOY, 08/12</small>
 <h1>Costa dos Coqueiros · unidades en promoción</h1>
@@ -52,7 +58,7 @@ footer a{color:#fff}
 </div>
 <footer><div class="wrap">Fernando Farias · Consultor inmobiliario · Hub Nogueira · <a href="https://wa.me/5581979134232?text=Hola%20Fernando%2C%20vi%20la%20promoci%C3%B3n%20de%20Costa%20dos%20Coqueiros%20y%20quiero%20hacer%20una%20videollamada">Hablar por WhatsApp</a></div></footer>
 <script>
-const D=[{"e": "Costa dos Coqueiros", "img": "L-COQUEIROS", "loc": "Praia dos Carneiros", "b": 6, "u": 118, "m": 24.96, "t": "Studio garden", "de": 370000, "por": 345000, "ato": 3450, "con": 13800, "d30": 0, "d60": 0, "m10": 0, "sal": 327750}, {"e": "Costa dos Coqueiros", "img": "L-COQUEIROS", "loc": "Praia dos Carneiros", "b": 4, "u": 16, "m": 43.08, "t": "Planta baja · Studio garden", "de": 501000, "por": 450000, "ato": 4500, "con": 18000, "d30": 0, "d60": 0, "m10": 0, "sal": 427500}, {"e": "Costa dos Coqueiros", "img": "L-COQUEIROS", "loc": "Praia dos Carneiros", "b": 2, "u": 202, "m": 45.34, "t": "2 dormitorios con piscina", "de": 637000, "por": 590000, "ato": 5900, "con": 23600, "d30": 0, "d60": 0, "m10": 0, "sal": 560500}],FX=5.7;
+const D=[{"e": "Costa dos Coqueiros", "img": "L-COQUEIROS", "loc": "Praia dos Carneiros", "b": 6, "u": 118, "m": 24.96, "t": "Studio", "de": 370000, "por": 345000, "ato": 3450, "con": 13800, "d30": 0, "d60": 0, "m10": 0, "sal": 327750, "f": ["b31", "b32", "b14", "b18", "b40", "b26", "b10"]}, {"e": "Costa dos Coqueiros", "img": "L-COQUEIROS", "loc": "Praia dos Carneiros", "b": 4, "u": 16, "m": 43.08, "t": "Planta baja · Studio garden", "de": 501000, "por": 450000, "ato": 4500, "con": 18000, "d30": 0, "d60": 0, "m10": 0, "sal": 427500, "f": ["b33", "b34", "b14", "b18", "b40", "b26", "b10"]}, {"e": "Costa dos Coqueiros", "img": "L-COQUEIROS", "loc": "Praia dos Carneiros", "b": 2, "u": 202, "m": 45.34, "t": "2 dormitorios con piscina", "de": 637000, "por": 590000, "ato": 5900, "con": 23600, "d30": 0, "d60": 0, "m10": 0, "sal": 560500, "f": ["b35", "b36", "b14", "b18", "b40", "b26", "b10"]}],FX=5.7;
 const r=v=>'R$ '+v.toLocaleString('es-AR',{maximumFractionDigits:0});
 const usd=v=>'≈ USD '+(Math.round(v/FX/100)*100).toLocaleString('es-AR');
 D.forEach(x=>x.off=Math.round((1-x.por/x.de)*100));
@@ -63,7 +69,7 @@ function card(x){
  const rows=[['Seña (al reservar)',x.ato],['Contrato',x.con]];
  if(x.d30)rows.push(['30 días',x.d30]); if(x.d60)rows.push(['60 días',x.d60]); if(x.m10)rows.push(['10 cuotas mensuales de',x.m10]);
  const msg=encodeURIComponent(`Hola Fernando, me interesa ${x.e} unidad ${x.u} (bloque ${x.b}) en promoción. ¿Hacemos una videollamada hoy?`);
- return `<div class="card"><div class="ft" style="background-image:url(img/${x.img}_0.jpg)"><span class="off">-${x.off}%</span></div><div class="bd">
+ return `<div class="card"><div class="gal"><span class="off">-${x.off}%</span><div class="tr">${x.f.map(f=>`<img loading="lazy" src="img/${f}.jpg" onclick="lb(this.src)">`).join("")}</div><button class="nv pv" onclick="mv(this,-1)">‹</button><button class="nv nx" onclick="mv(this,1)">›</button><span class="ct">${x.f.length} fotos · deslizá</span></div><div class="bd">
  <div class="emp">${x.e} · ${x.loc}</div><h3>${x.t}</h3><div class="meta">Bloque ${x.b} · unidad ${x.u} · ${x.m.toLocaleString('es-AR')} m²</div>
  <div class="antes">antes ${r(x.de)}</div><div class="precio">${r(x.por)}</div><div class="usd">${usd(x.por)}</div>
  <details open><summary>Cómo se paga</summary><table>${rows.map(([a,v])=>`<tr><td>${a}</td><td>${r(v)}<br><small>${usd(v)}</small></td></tr>`).join('')}
@@ -75,4 +81,6 @@ function draw(){[...F.children].forEach(b=>b.classList.toggle('on',b.textContent
  L.sort((a,b)=>o=='por'?a.por-b.por:o=='off'?b.off-a.off:b.m-a.m);
  document.getElementById('g').innerHTML=L.map(card).join('')}
 document.getElementById('o').onchange=draw;draw();
-</script></body></html>
+function mv(b,d){const tr=b.parentNode.querySelector('.tr');tr.scrollBy({left:d*tr.clientWidth,behavior:'smooth'})}
+function lb(s){const l=document.getElementById('lb');l.querySelector('img').src=s;l.classList.add('on')}
+</script><div id="lb" onclick="this.classList.remove('on')"><img></div></body></html>
