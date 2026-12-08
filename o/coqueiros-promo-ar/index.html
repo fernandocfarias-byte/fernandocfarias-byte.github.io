@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Costa dos Coqueiros · promoción de diciembre</title>
+<meta property="og:title" content="Costa dos Coqueiros · promoción liberada hoy">
+<meta property="og:description" content="Studios en la Praia dos Carneiros desde R$ 345 mil. Valores en reales y en dólares.">
+<meta property="og:image" content="https://fernandocfarias-byte.github.io/o/coqueiros-promo-ar/og.jpg">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--mar:#0E3B36;--ouro:#B8894A;--areia:#F3EEE4;--tinta:#1E2523;--cinza:#5E6965;--rojo:#B5452B}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Manrope,system-ui,sans-serif;background:var(--areia);color:var(--tinta);line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{background:var(--mar);color:#fff;padding:38px 0 30px}
+header small{color:#F2C98A;font-weight:700}
+header h1{font-family:Fraunces,serif;font-size:clamp(32px,7vw,54px);line-height:1.05;margin:8px 0}
+header p{opacity:.92;max-width:60ch}
+.alerta{background:var(--rojo);color:#fff;font-weight:700;padding:12px 0;text-align:center;font-size:15px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.filtros button{border:1px solid var(--mar);background:#fff;color:var(--mar);padding:8px 14px;border-radius:999px;font:600 14px Manrope;cursor:pointer}
+.filtros button.on{background:var(--mar);color:#fff}
+.orden{font-size:14px;color:var(--cinza);margin-bottom:12px}.orden select{font:600 14px Manrope;padding:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-bottom:40px}
+.card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 0 #e3dccd;display:flex;flex-direction:column}
+.card .ft{position:relative;aspect-ratio:16/10;background:#ccc center/cover}
+.card .off{position:absolute;top:10px;left:10px;background:var(--rojo);color:#fff;font-weight:700;padding:4px 10px;border-radius:4px}
+.card .bd{padding:16px;flex:1;display:flex;flex-direction:column}
+.card .emp{font-size:13px;color:var(--ouro);font-weight:700}
+.card h3{font-size:18px;margin:2px 0}
+.card .meta{font-size:14px;color:var(--cinza)}
+.card .antes{text-decoration:line-through;color:var(--cinza);font-size:14px;margin-top:10px}
+.card .precio{font-family:Fraunces,serif;font-size:30px;color:var(--mar);line-height:1.1}
+.card .usd{font-size:15px;color:var(--cinza)}
+.card details{margin-top:12px;border-top:1px solid #eee;padding-top:10px;font-size:14px}
+.card summary{cursor:pointer;font-weight:700;color:var(--mar)}
+.card table{width:100%;margin-top:8px;border-collapse:collapse}.card td{padding:5px 0;border-bottom:1px solid #f0ebe1}.card td:last-child{text-align:right}
+.card .sal td{font-weight:700}
+.card .nota{font-size:12.5px;color:var(--cinza);margin-top:6px}
+.card a.cta{margin-top:14px;display:block;text-align:center;background:#1FA855;color:#fff;text-decoration:none;font-weight:700;padding:11px;border-radius:6px}
+.box{background:#fff;border-left:4px solid var(--ouro);padding:16px 18px;margin:18px 0;border-radius:4px;font-size:15px}
+footer{background:var(--mar);color:#cfe0dc;padding:28px 0;font-size:14px}
+footer a{color:#fff}
+</style></head><body>
+<header><div class="wrap"><small>PROMOCIÓN DUE · LIBERADA HOY, 08/12</small>
+<h1>Costa dos Coqueiros · unidades en promoción</h1>
+<p>3 unidades de la DUE en la Praia dos Carneiros (Tamandaré), ya en obra, con descuento de hasta 10%. Mirá el precio en reales y en dólares y cómo se paga.</p></div></header>
+<div class="alerta">Valores liberados hoy por la constructora · quedan pocas unidades y suelen venderse rápido</div>
+<div class="wrap">
+<div class="box"><b>Para compradores del exterior:</b> no hace falta financiamiento bancario. El saldo se paga en la entrega de llaves o se divide en cuotas durante la obra (lo combinamos con la constructora). Los pagos se hacen en reales; los dólares son solo referencia (cambio R$ 5,70).</div>
+<div class="filtros" id="f" style="display:none"></div>
+<div class="orden">Ordenar por: <select id="o"><option value="por">menor precio</option><option value="off">mayor descuento</option><option value="m">mayor tamaño</option></select></div>
+<div class="grid" id="g"></div>
+<p class="nota" style="font-size:13px;color:var(--cinza);padding-bottom:30px">Tabla de la constructora de diciembre/2026, sujeta a disponibilidad al reservar y a cambios sin aviso. Imágenes ilustrativas.</p>
+</div>
+<footer><div class="wrap">Fernando Farias · Consultor inmobiliario · Hub Nogueira · <a href="https://wa.me/5581979134232?text=Hola%20Fernando%2C%20vi%20la%20promoci%C3%B3n%20de%20Costa%20dos%20Coqueiros%20y%20quiero%20hacer%20una%20videollamada">Hablar por WhatsApp</a></div></footer>
+<script>
+const D=[{"e": "Costa dos Coqueiros", "img": "L-COQUEIROS", "loc": "Praia dos Carneiros", "b": 6, "u": 118, "m": 24.96, "t": "Studio garden", "de": 370000, "por": 345000, "ato": 3450, "con": 13800, "d30": 0, "d60": 0, "m10": 0, "sal": 327750}, {"e": "Costa dos Coqueiros", "img": "L-COQUEIROS", "loc": "Praia dos Carneiros", "b": 4, "u": 16, "m": 43.08, "t": "Planta baja · Studio garden", "de": 501000, "por": 450000, "ato": 4500, "con": 18000, "d30": 0, "d60": 0, "m10": 0, "sal": 427500}, {"e": "Costa dos Coqueiros", "img": "L-COQUEIROS", "loc": "Praia dos Carneiros", "b": 2, "u": 202, "m": 45.34, "t": "2 dormitorios con piscina", "de": 637000, "por": 590000, "ato": 5900, "con": 23600, "d30": 0, "d60": 0, "m10": 0, "sal": 560500}],FX=5.7;
+const r=v=>'R$ '+v.toLocaleString('es-AR',{maximumFractionDigits:0});
+const usd=v=>'≈ USD '+(Math.round(v/FX/100)*100).toLocaleString('es-AR');
+D.forEach(x=>x.off=Math.round((1-x.por/x.de)*100));
+const emps=['Todos',...new Set(D.map(x=>x.e))];let sel='Todos';
+const F=document.getElementById('f');
+emps.forEach(e=>{const b=document.createElement('button');b.textContent=e;b.onclick=()=>{sel=e;draw()};F.appendChild(b)});
+function card(x){
+ const rows=[['Seña (al reservar)',x.ato],['Contrato',x.con]];
+ if(x.d30)rows.push(['30 días',x.d30]); if(x.d60)rows.push(['60 días',x.d60]); if(x.m10)rows.push(['10 cuotas mensuales de',x.m10]);
+ const msg=encodeURIComponent(`Hola Fernando, me interesa ${x.e} unidad ${x.u} (bloque ${x.b}) en promoción. ¿Hacemos una videollamada hoy?`);
+ return `<div class="card"><div class="ft" style="background-image:url(img/${x.img}_0.jpg)"><span class="off">-${x.off}%</span></div><div class="bd">
+ <div class="emp">${x.e} · ${x.loc}</div><h3>${x.t}</h3><div class="meta">Bloque ${x.b} · unidad ${x.u} · ${x.m.toLocaleString('es-AR')} m²</div>
+ <div class="antes">antes ${r(x.de)}</div><div class="precio">${r(x.por)}</div><div class="usd">${usd(x.por)}</div>
+ <details><summary>Cómo se paga</summary><table>${rows.map(([a,v])=>`<tr><td>${a}</td><td>${r(v)}<br><small>${usd(v)}</small></td></tr>`).join('')}
+ <tr class="sal"><td>Saldo</td><td>${r(x.sal)}<br><small>${usd(x.sal)}</small></td></tr></table>
+ <div class="nota">El saldo se paga en la entrega de llaves o dividido en cuotas durante la obra.</div></details>
+ <a class="cta" href="https://wa.me/5581979134232?text=${msg}">Quiero esta · videollamada hoy</a></div></div>`}
+function draw(){[...F.children].forEach(b=>b.classList.toggle('on',b.textContent==sel));
+ const o=document.getElementById('o').value;let L=D.filter(x=>sel=='Todos'||x.e==sel);
+ L.sort((a,b)=>o=='por'?a.por-b.por:o=='off'?b.off-a.off:b.m-a.m);
+ document.getElementById('g').innerHTML=L.map(card).join('')}
+document.getElementById('o').onchange=draw;draw();
+</script></body></html>
