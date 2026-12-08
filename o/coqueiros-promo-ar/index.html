@@ -66,7 +66,7 @@ function card(x){
  return `<div class="card"><div class="ft" style="background-image:url(img/${x.img}_0.jpg)"><span class="off">-${x.off}%</span></div><div class="bd">
  <div class="emp">${x.e} · ${x.loc}</div><h3>${x.t}</h3><div class="meta">Bloque ${x.b} · unidad ${x.u} · ${x.m.toLocaleString('es-AR')} m²</div>
  <div class="antes">antes ${r(x.de)}</div><div class="precio">${r(x.por)}</div><div class="usd">${usd(x.por)}</div>
- <details><summary>Cómo se paga</summary><table>${rows.map(([a,v])=>`<tr><td>${a}</td><td>${r(v)}<br><small>${usd(v)}</small></td></tr>`).join('')}
+ <details open><summary>Cómo se paga</summary><table>${rows.map(([a,v])=>`<tr><td>${a}</td><td>${r(v)}<br><small>${usd(v)}</small></td></tr>`).join('')}
  <tr class="sal"><td>Saldo</td><td>${r(x.sal)}<br><small>${usd(x.sal)}</small></td></tr></table>
  <div class="nota">El saldo se paga en la entrega de llaves o dividido en cuotas durante la obra.</div></details>
  <a class="cta" href="https://wa.me/5581979134232?text=${msg}">Quiero esta · videollamada hoy</a></div></div>`}
