@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maragogi, o Caribe brasileiro · Fernando Farias</title>
+<meta name="description" content="Águas cristalinas, piscinas naturais e a maior área marinha protegida do Brasil. Por que Maragogi cresce e onde estar.">
+<meta property="og:title" content="Maragogi, o Caribe brasileiro">
+<meta property="og:description" content="Águas cristalinas, piscinas naturais a 6 km da costa e um aeroporto em construção. Veja a região pelo satélite.">
+<meta property="og:image" content="https://fernandocfarias-byte.github.io/o/maragogi/og.jpg">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--mar:#0B4A52;--turq:#2BB3B1;--claro:#DDF3F0;--arena:#F6F1E7;--tinta:#13262A;--gris:#566A6E;--sol:#E9A23B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--arena);color:var(--tinta);line-height:1.55;font-size:16.5px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+a{color:var(--mar)}
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;background:#0B4A52 url('../../e/praia-de-antunes-lotes-mare-e-mirante/img/00.jpg') center/cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,40,45,.05) 30%,rgba(6,40,45,.78) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:56px;width:100%}
+.hero .lug{font-weight:600;opacity:.9}
+.hero h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(42px,9vw,92px);line-height:.98;letter-spacing:-.01em;margin:10px 0 14px;max-width:12ch}
+.hero p{font-size:clamp(17px,2.4vw,21px);max-width:46ch;opacity:.95}
+.hero .bajar{display:inline-block;margin-top:22px;background:#fff;color:var(--mar);font-weight:700;text-decoration:none;padding:12px 20px;border-radius:999px}
+section{padding:64px 0}
+h2{font-family:Fraunces,serif;font-weight:600;font-size:clamp(30px,5vw,46px);line-height:1.05;color:var(--mar);margin-bottom:12px;max-width:20ch}
+.lead{font-size:18px;color:var(--gris);max-width:62ch;margin-bottom:26px}
+.mapa{background:var(--mar);color:#fff}
+.mapa h2{color:#fff}.mapa .lead{color:#cfe7e6}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tabs button{font:600 15px Manrope;border:1.5px solid #8fd6d2;background:transparent;color:#fff;padding:9px 16px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--mar);border-color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+.frame{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#06343a}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cap{margin-top:12px;color:#cfe7e6;font-size:15px;min-height:3em}
+.cap a{color:#fff}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;background:#cfe2df;border-radius:10px;overflow:hidden;margin-top:8px}
+.datos div{background:#fff;padding:22px 20px}
+.datos b{display:block;font-family:Fraunces,serif;font-size:34px;color:var(--mar);line-height:1}
+.datos span{display:block;margin-top:6px;color:var(--gris);font-size:15px}
+.playas{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.pl{background:#fff;border-radius:10px;overflow:hidden}
+.pl .im{aspect-ratio:4/3;background:#cde center/cover;position:relative}.pl .sat iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pl .tx{padding:18px 20px 22px}
+.pl h3{font-family:Fraunces,serif;font-weight:600;font-size:24px;color:var(--mar);margin-bottom:6px}
+.pl p{color:var(--gris);font-size:15.5px}
+.pl a{display:inline-block;margin-top:10px;font-weight:700;font-size:14.5px}
+.llegar{background:var(--claro)}
+.ruta{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.ruta div{border-top:3px solid var(--turq);padding-top:14px}
+.ruta h3{font-size:19px;margin-bottom:4px}
+.ruta p{color:var(--gris);font-size:15.5px}
+.crece ul{list-style:none;display:grid;gap:16px;max-width:760px}
+.crece li{background:#fff;border-radius:10px;padding:18px 20px;border-left:5px solid var(--sol)}
+.crece li b{display:block;font-size:17.5px;margin-bottom:3px}
+.crece li span{color:var(--gris);font-size:15.5px}
+.crece .ojo{margin-top:18px;font-size:14px;color:var(--gris);max-width:70ch}
+.donde{background:#fff}
+.prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.pr{border:1px solid #e4e0d6;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pr .im{aspect-ratio:16/9;background:#ccc center/cover;position:relative}.pr .sat iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pr .tx{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column}
+.pr .pla{font-size:13.5px;font-weight:700;color:var(--turq)}
+.pr h3{font-size:19px;margin:2px 0 6px}
+.pr p{font-size:15px;color:var(--gris);flex:1}
+.pr .val{margin-top:10px;font-weight:700;color:var(--mar)}
+.pr .val small{font-weight:400;color:var(--gris)}
+.pr .lk{margin-top:10px;display:flex;gap:14px;font-size:14.5px;font-weight:700}
+.cierre{background:var(--mar);color:#fff;text-align:center}
+.cierre h2{color:#fff;margin:0 auto 12px}
+.cierre p{max-width:52ch;margin:0 auto 22px;color:#d6ebe9;font-size:18px}
+.cierre a.wa{display:inline-block;background:#1FA855;color:#fff;font-weight:700;text-decoration:none;padding:15px 26px;border-radius:999px;font-size:17px}
+.cierre a.wa:focus-visible,.hero .bajar:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+footer{padding:26px 0;font-size:13.5px;color:var(--gris)}
+@media (max-width:600px){section{padding:46px 0}.hero{min-height:80vh}}
+</style></head><body>
+
+<header class="hero"><div class="wrap">
+<div class="lug">Maragogi · Alagoas</div>
+<h1>Maragogi, o Caribe brasileiro</h1>
+<p>Água transparente e morna, piscinas naturais sobre corais e quilômetros de praia com coqueiros. Antes de falar de imóvel, conheça o lugar.</p>
+<a class="bajar" href="#mapa">Ver pelo satélite</a>
+</div></header>
+
+<section class="mapa" id="mapa"><div class="wrap">
+<h2>A costa como ela é</h2>
+<p class="lead">Imagem de satélite do Google, sem retoque. O azul-claro que você vê no mar são os recifes de coral: na maré baixa, eles formam as piscinas naturais.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="frame"><iframe id="ifr" title="Mapa de satélite de Maragogi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+<p class="cap" id="cap"></p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Por que chamam de Caribe brasileiro</h2>
+<p class="lead">Maragogi fica dentro da APA Costa dos Corais, a maior unidade de conservação marinha costeira federal do Brasil. O mar é protegido, e isso preserva a paisagem.</p>
+<div class="datos">
+<div><b>6 km</b><span>da costa ficam as Galés, as piscinas naturais mais famosas do Nordeste</span></div>
+<div><b>1 a 5 m</b><span>de profundidade nas piscinas, com água transparente e peixes coloridos</span></div>
+<div><b>24 a 31 °C</b><span>a temperatura da água nas piscinas naturais</span></div>
+<div><b>495 mil ha</b><span>de área marinha protegida entre Alagoas e Pernambuco, ampliada em 2025</span></div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>As praias e os passeios</h2>
+<p class="lead">Cada praia tem seu jeito, e você vê todas pelo satélite. Dá para aproximar e mover cada mapa. São as mais procuradas pelos visitantes, e é onde ficam as opções que mostro no final.</p>
+<div class="playas">
+<div class="pl"><div class="im sat"><iframe loading="lazy" title="Satélite: Galés de Maragogi" src="https://maps.google.com/maps?q=Gal%C3%A9s%20de%20Maragogi&t=k&z=14&output=embed&hl=pt-BR"></iframe></div><div class="tx"><h3>Galés de Maragogi</h3><p>Recifes a cerca de 6 km da costa. O acesso é de catamarã autorizado pelo ICMBio, em uns 30 minutos, e só na maré baixa. Snorkel entre corais e cardumes.</p><a href="#mapa" data-go="gales">Ver no satélite</a></div></div>
+<div class="pl"><div class="im sat"><iframe loading="lazy" title="Satélite: Praia de Antunes" src="https://maps.google.com/maps?q=Praia%20de%20Antunes%2C%20Maragogi&t=k&z=15&output=embed&hl=pt-BR"></iframe></div><div class="tx"><h3>Praia de Antunes</h3><p>Água azul-piscina, areia branca e coqueirais. Uma das praias mais bonitas do litoral norte de Alagoas, tranquila e pouco urbanizada.</p><a href="#mapa" data-go="antunes">Ver no satélite</a></div></div>
+<div class="pl"><div class="im sat"><iframe loading="lazy" title="Satélite: Burgalhau e o Caminho de Moisés" src="https://maps.google.com/maps?q=Praia%20do%20Burgalhau%2C%20Maragogi&t=k&z=15&output=embed&hl=pt-BR"></iframe></div><div class="tx"><h3>Burgalhau e o Caminho de Moisés</h3><p>Praia tranquila e reservada. Perto dela, na maré baixa, aparece o Caminho de Moisés: um banco de areia que entra no mar.</p><a href="#mapa" data-go="burgalhau">Ver no satélite</a></div></div>
+<div class="pl"><div class="im sat"><iframe loading="lazy" title="Satélite: Croa de São Bento" src="https://maps.google.com/maps?q=Praia%20de%20S%C3%A3o%20Bento%2C%20Maragogi&t=k&z=14&output=embed&hl=pt-BR"></iframe></div><div class="tx"><h3>Croa de São Bento</h3><p>Ilha de corais a cerca de 2 km da costa, com acesso de jangada a motor. Um passeio mais reservado, com menos gente que as Galés.</p><a href="#mapa" data-go="saobento">Ver no satélite</a></div></div>
+</div>
+</div></section>
+
+<section class="llegar"><div class="wrap">
+<h2>Como chegar</h2>
+<p class="lead">Hoje se chega por Recife ou Maceió, de carro. E a região tem um aeroporto próprio em construção.</p>
+<div class="ruta">
+<div><h3>Saindo do Recife</h3><p>Cerca de 140 km pelo litoral.</p></div>
+<div><h3>Saindo de Maceió</h3><p>Cerca de 130 km ao norte, passando pela Rota Ecológica dos Milagres.</p></div>
+<div><h3>Aeropuerto Costa dos Corais</h3><p>Em construção em Maragogi, com investimento do governo de Alagoas de cerca de R$ 379 milhões e pista de 2.200 m. A data de inauguração ainda não está confirmada.</p></div>
+</div>
+</div></section>
+
+<section class="crece"><div class="wrap">
+<h2>Por que a região está crescendo</h2>
+<p class="lead">Não é só a paisagem. Há movimento concreto de investimento em volta de Maragogi.</p>
+<ul>
+<li><b>O aeroporto já atrai investimento</b><span>A secretaria de turismo de Maragogi informa crescimento de empreendimentos imobiliários, hotéis, pousadas e condomínios turísticos, mesmo antes de o aeroporto operar.</span></li>
+<li><b>Marcas hoteleiras chegando</b><span>O Ibis Styles se instalou em Maragogi, e a gestora do hotel contou que a vinda do aeroporto foi decisiva. No Quinta das Mangueiras, a operação hoteleira é da Royal Tulip.</span></li>
+<li><b>Destino prioritário para o turista estrangeiro</b><span>O plano da Embratur 2025–2027 inclui toda a Costa dos Corais entre os destinos estratégicos para a promoção internacional do Brasil.</span></li>
+<li><b>Paisagem protegida</b><span>Por estar dentro de uma área de proteção ambiental, a orla não vira paredão de prédios. A praia continua sendo o atrativo.</span></li>
+</ul>
+<p class="ojo">Dados da imprensa e dos governos de Alagoas e de Maragogi. Nada nesta página é promessa de valorização ou de renda.</p>
+</div></section>
+
+<section class="donde"><div class="wrap">
+<h2>E se você quiser ter o seu lugar lá</h2>
+<p class="lead">Três caminhos, conforme o que você busca: construir sua casa de praia, ter um studio mobiliado que se aluga sozinho ou entrar na pré-venda.</p>
+<div class="prods">
+<div class="pr"><div class="im" style="background-image:url('../../e/praia-de-antunes-lotes-mare-e-mirante/img/g01.jpg')"></div><div class="tx"><div class="pla">Praia de Antunes</div><h3>Lotes Maré e Mirante</h3><p>Condomínio fechado de lotes, com dois clubes e túnel privativo até a praia. Para construir sua casa de praia.</p><div class="val">Lotes a partir de R$ 360 mil <small>em até 120 meses</small></div><div class="lk"><a href="#mapa" data-go="antunes">Ver onde fica</a></div></div></div>
+<div class="pr"><div class="im" style="background-image:url('../../e/quinta-das-mangueiras/img/02.jpg')"></div><div class="tx"><div class="pla">Frente mar · Maragogi</div><h3>Quinta das Mangueiras</h3><p>Studios entregues mobiliados e equipados, com a Royal Tulip operando a locação quando você não está. Entrega prevista em dez/2029.</p><div class="val">A partir de R$ 426 mil <small>parcelas a partir de R$ 2.538/mês</small></div><div class="lk"><a href="#mapa" data-go="centro">Ver onde fica</a></div></div></div>
+<div class="pr"><div class="im sat"><iframe loading="lazy" title="Satélite: Burgalhau" src="https://maps.google.com/maps?q=Praia%20do%20Burgalhau%2C%20Maragogi&t=k&z=16&output=embed&hl=pt-BR"></iframe></div><div class="tx"><div class="pla">Burgalhau · pré-lançamento</div><h3>Burgalhau, da FAMA</h3><p>Pé na areia, a cerca de 10 minutos a pé do Caminho de Moisés. Studios e apartamentos em pré-lançamento, com parcelas durante a obra. As imagens oficiais saem no lançamento.</p><div class="val">A partir de R$ 299 mil <small>55 mensais + 9 semestrais</small></div><div class="lk"><a href="#mapa" data-go="burgalhau">Ver onde fica</a></div></div></div>
+</div>
+<p class="ojo" style="margin-top:16px;font-size:13.5px;color:var(--gris)">Pagamento direto com cada construtora. Valores e disponibilidade sujeitos a alteração. Imagens ilustrativas.</p>
+</div></section>
+
+<section class="cierre"><div class="wrap">
+<h2>Te mostro tudo numa videochamada</h2>
+<p>Passamos juntos pelo mapa, pelas praias e pelas opções, e montamos a simulação no valor que cabe para você.</p>
+<a class="wa" href="https://wa.me/5581979134232?text=Ol%C3%A1%20Fernando%2C%20vi%20a%20p%C3%A1gina%20de%20Maragogi%20e%20quero%20marcar%20uma%20videochamada">Marcar videochamada pelo WhatsApp</a>
+</div></section>
+
+<footer><div class="wrap">Fernando Farias · Consultor imobiliário · Hub Nogueira, Recife</div></footer>
+
+<script>
+const P={
+ costa:{t:'A costa inteira',q:'Maragogi, Alagoas',z:12,c:'Vista ampla: Maragogi entre Japaratinga e a divisa com Pernambuco. Repare na faixa azul-clara paralela à praia: são os recifes.'},
+ gales:{t:'Galés',q:'Galés de Maragogi',z:14,c:'As Galés: os recifes a cerca de 6 km da costa onde se formam as piscinas naturais.'},
+ antunes:{t:'Praia de Antunes',q:'Praia de Antunes, Maragogi',z:15,c:'Praia de Antunes: areia branca, coqueirais e água azul-piscina, ao norte do centro.'},
+ burgalhau:{t:'Burgalhau',q:'Praia do Burgalhau, Maragogi',z:15,c:'Burgalhau, perto do Caminho de Moisés.'},
+ saobento:{t:'São Bento',q:'Praia de São Bento, Maragogi',z:15,c:'São Bento e a croa de corais a cerca de 2 km da costa.'},
+ centro:{t:'Centro',q:'Praia de Maragogi, Alagoas',z:15,c:'O centro de Maragogi, com restaurantes e serviços à beira-mar.'}
+};
+const tabs=document.getElementById('tabs'),ifr=document.getElementById('ifr'),cap=document.getElementById('cap');
+function go(k){const p=P[k];ifr.src='https://maps.google.com/maps?q='+encodeURIComponent(p.q)+'&t=k&z='+p.z+'&output=embed&hl=pt-BR';
+ cap.innerHTML=p.c+' <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q)+'">Abrir no Google Maps</a>';
+ [...tabs.children].forEach(b=>{b.classList.toggle('on',b.dataset.k===k);b.setAttribute('aria-selected',b.dataset.k===k)})}
+Object.entries(P).forEach(([k,p])=>{const b=document.createElement('button');b.textContent=p.t;b.dataset.k=k;b.setAttribute('role','tab');b.onclick=()=>go(k);tabs.appendChild(b)});
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>go(a.dataset.go)));
+go('costa');
+</script>
+</body></html>
