@@ -68,6 +68,8 @@ table.tip th{font-size:13px;color:var(--gris);font-weight:600}
 footer{padding:26px 0 40px;font-size:13px;color:var(--gris)}
 @media (max-width:520px){.cmp{font-size:13px;table-layout:fixed}.cmp td,.cmp th{overflow-wrap:break-word}.cmp th,.cmp td{padding:8px 6px}.cmp td:first-child{width:22%}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.plg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}.plg figure{margin:0;background:#fff;border-radius:10px;overflow:hidden;cursor:zoom-in;border:1px solid var(--linea)}.plg img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;display:block}.plg figcaption{font-size:13px;padding:7px 9px;color:var(--gris)}
+#plb{position:fixed;inset:0;background:rgba(10,25,22,.94);display:none;z-index:50;overflow:auto;padding:16px;text-align:center}#plb.on{display:block}#plb img{max-width:100%;background:#fff;border-radius:6px}#plb p{color:#fff;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -125,7 +127,11 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--gris)}
 <tr><td>2 dormitorios</td><td>49 m²</td></tr>
 <tr><td>3 suites</td><td>161 a 165 m²</td></tr>
 </tbody></table>
-<p class="note">Plantas y vista de cada unidad: ya las pedí a la constructora y las sumo a esta página apenas lleguen.</p>
+<h3>Plantas</h3>
+<p class="note">Plantas humanizadas enviadas por la constructora. Tocá cada una para verla en grande y ubicar la posición de la unidad en la torre.</p>
+<div class="plg"><figure><img src="pl/0.jpg" alt="Implantación de las torres Índico y Pacífico" loading="lazy"><figcaption>Implantación de las torres Índico y Pacífico</figcaption></figure><figure><img src="pl/1.jpg" alt="Piso tipo, Torre Pacífico (1º al 6º)" loading="lazy"><figcaption>Piso tipo, Torre Pacífico (1º al 6º)</figcaption></figure><figure><img src="pl/2.jpg" alt="Piso tipo, Torre Índico Norte (1º al 6º)" loading="lazy"><figcaption>Piso tipo, Torre Índico Norte (1º al 6º)</figcaption></figure><figure><img src="pl/3.jpg" alt="Piso tipo, Torre Índico Sur (1º al 6º)" loading="lazy"><figcaption>Piso tipo, Torre Índico Sur (1º al 6º)</figcaption></figure><figure><img src="pl/4.jpg" alt="Flat 10, Torre Atlântico, con área privada y piscina" loading="lazy"><figcaption>Flat 10, Torre Atlântico, con área privada y piscina</figcaption></figure><figure><img src="pl/5.jpg" alt="Flat 21, Torre Atlântico, 2 dormitorios" loading="lazy"><figcaption>Flat 21, Torre Atlântico, 2 dormitorios</figcaption></figure><figure><img src="pl/6.jpg" alt="Flat 330, Torre Atlântico" loading="lazy"><figcaption>Flat 330, Torre Atlântico</figcaption></figure><figure><img src="pl/7.jpg" alt="Flat 340, Torre Atlântico, suites" loading="lazy"><figcaption>Flat 340, Torre Atlântico, suites</figcaption></figure><figure><img src="pl/8.jpg" alt="Flat 351, Torre Atlântico" loading="lazy"><figcaption>Flat 351, Torre Atlântico</figcaption></figure><figure><img src="pl/9.jpg" alt="Flat 553, Torre Atlântico, 1 dormitorio" loading="lazy"><figcaption>Flat 553, Torre Atlântico, 1 dormitorio</figcaption></figure><figure><img src="pl/10.jpg" alt="Flat 558, Torre Atlântico" loading="lazy"><figcaption>Flat 558, Torre Atlântico</figcaption></figure><figure><img src="pl/11.jpg" alt="Flat 643, Torre Atlântico, suites" loading="lazy"><figcaption>Flat 643, Torre Atlântico, suites</figcaption></figure><figure><img src="pl/12.jpg" alt="Rooftop de la Torre Atlântico" loading="lazy"><figcaption>Rooftop de la Torre Atlântico</figcaption></figure></div>
+<div id="plb" role="dialog" aria-label="Planta ampliada"><img alt=""><p></p></div>
+
 
 <h3>Simulá tu pago</h3>
 <div class="sim" id="sim-gs">
@@ -222,5 +228,6 @@ const DUE={0:[1,275400,275400],6:[6,47522,285132],12:[12,24471,293652],24:[24,12
 function due(p){const[n,c,t]=DUE[p];document.getElementById('due-cuota').textContent=(n>1?n+' × ':'')+usd(c);document.getElementById('due-rows').innerHTML=(n>1?row('Cada cuota',c):'')+row('Precio total de la unidad',t)}
 document.querySelectorAll('#due-seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#due-seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));due(b.dataset.p)});due(0);
 </script>
+<script>(()=>{const b=document.getElementById('plb'),i=b.querySelector('img'),p=b.querySelector('p');document.querySelectorAll('.plg figure').forEach(f=>f.onclick=()=>{i.src=f.querySelector('img').src;p.textContent=f.querySelector('figcaption').textContent;b.classList.add('on')});b.onclick=()=>b.classList.remove('on');document.addEventListener('keydown',e=>{if(e.key==='Escape')b.classList.remove('on')})})()</script>
 </body>
 </html>
