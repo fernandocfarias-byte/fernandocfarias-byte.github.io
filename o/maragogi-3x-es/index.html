@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tres opciones en Maragogi · Fernando Farias</title>
+<meta property="og:title" content="Tres opciones en Maragogi, lado a lado">
+<meta property="og:description" content="Green Sea, Naya y estudios DUE en Antunes: amenities, tamaños, precios en dólares, forma de pago y entrega.">
+<meta property="og:image" content="https://fernandocfarias-byte.github.io/o/maragogi-3x-es/og.jpg?v=1">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--mar:#0E3B36;--arena:#F3EEE4;--oro:#B8894A;--tinta:#1d2a28;--gris:#5d6a67;--linea:#ddd3c2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--arena);color:var(--tinta);font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+.hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;color:#fff;background:linear-gradient(180deg,rgba(8,40,36,.15),rgba(8,40,36,.82)),url(00.jpg) center/cover}
+.hero .wrap{padding-bottom:34px}
+.hero p{margin:10px 0 0;max-width:560px;font-size:17px}
+.hero h1{font-size:clamp(32px,7vw,52px)}
+section{padding:34px 0}
+.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:15px}
+.cmp th,.cmp td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--linea);vertical-align:top}
+.cmp thead th{background:var(--mar);color:#fff;font-weight:600}
+.cmp td:first-child{color:var(--gris);width:26%}
+.scroll{overflow-x:auto;border-radius:14px;box-shadow:0 1px 0 var(--linea)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:var(--arena);padding:12px 0;z-index:5}
+.tabs button{font:inherit;font-weight:700;border:1.5px solid var(--mar);background:transparent;color:var(--mar);padding:9px 16px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--mar);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.gal{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.85);width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer}
+.gal .prev{left:10px}.gal .next{right:10px}
+.gal .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));font-size:14px}
+.thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:8px}
+.thumbs img{width:84px;height:48px;object-fit:cover;border-radius:6px;cursor:pointer;opacity:.6}
+.thumbs img.on{opacity:1;outline:2px solid var(--oro)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.kv div{background:#fff;border-radius:12px;padding:12px 14px}
+.kv small{display:block;color:var(--gris);font-size:13px}
+.kv b{font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{background:#fff;border:1px solid var(--linea);border-radius:999px;padding:5px 12px;font-size:14px}
+h3{font-size:22px;margin:26px 0 8px}
+table.tip{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+table.tip td,table.tip th{padding:9px 12px;border-bottom:1px solid var(--linea);text-align:left}
+table.tip th{font-size:13px;color:var(--gris);font-weight:600}
+.sim{background:#fff;border-radius:14px;padding:18px;margin-top:10px}
+.sim label{font-weight:600;display:block;margin-bottom:6px}
+.sim input[type=range]{width:100%;accent-color:var(--mar)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.seg button{font:inherit;border:1.5px solid var(--linea);background:var(--arena);padding:7px 12px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--mar);background:var(--mar);color:#fff}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--linea)}
+.rows div span:last-child{text-align:right;font-weight:700}
+.rows small{color:var(--gris);font-weight:400}
+.big{font-family:Fraunces,Georgia,serif;font-size:28px;color:var(--mar)}
+.map{width:100%;height:300px;border:0;border-radius:14px;margin-top:10px}
+.note{font-size:14px;color:var(--gris)}
+.aviso{background:#fff7e8;border-left:4px solid var(--oro);padding:12px 14px;border-radius:8px;margin:14px 0;font-size:15px}
+.cta{background:var(--mar);color:#fff;border-radius:18px;padding:26px;text-align:center}
+.cta a{display:inline-block;margin-top:14px;background:var(--oro);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:999px}
+footer{padding:26px 0 40px;font-size:13px;color:var(--gris)}
+@media (max-width:520px){.cmp{font-size:13px;table-layout:fixed}.cmp td,.cmp th{overflow-wrap:break-word}.cmp th,.cmp td{padding:8px 6px}.cmp td:first-child{width:22%}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>Tres opciones en Maragogi</h1>
+<p>Green Sea, Naya y los estudios de DUE en Antunes, lado a lado: qué tiene cada uno, tamaños, precios en dólares, forma de pago y entrega.</p>
+</div></header>
+
+<main class="wrap">
+<section>
+<h2>Comparación rápida</h2>
+<p class="note">Tocá cada columna abajo para ver el detalle completo.</p>
+<div class="scroll"><table class="cmp">
+<thead><tr><th></th><th>Green Sea</th><th>Naya</th><th>Estudios DUE</th></tr></thead>
+<tbody>
+<tr><td>Playa</td><td>Peroba</td><td>Camacho</td><td>Antunes</td></tr>
+<tr><td>Empresa</td><td>Albuquerque</td><td>Axis y MMT</td><td>DUE</td></tr>
+<tr><td>Desde</td><td><b>≈ USD 53.400</b><br><small>R$ 304.528</small></td><td><b>≈ USD 50.700</b><br><small>R$ 289 mil</small></td><td><b>≈ USD 48.300</b><br><small>R$ 275.400 al contado</small></td></tr>
+<tr><td>Tamaños</td><td>17 m² a 165 m²</td><td>18 m² a 32 m²</td><td>24,48 m²</td></tr>
+<tr><td>Entrega</td><td>nov/2030 y nov/2031</td><td>sep/2030</td><td>Sin fecha (proyecto no lanzado)</td></tr>
+<tr><td>Pago</td><td>Seña 10%, cuotas durante la obra, 50% a la entrega</td><td>Directo con la desarrolladora, durante la obra</td><td>Contado o hasta 24 cuotas fijas, sin anticipo</td></tr>
+<tr><td>Expensas (estimadas)</td><td>R$ 45 a 50 por m²</td><td>Estudio R$ 400–450 · 1 dorm. R$ 500–650</td><td>A confirmar</td></tr>
+</tbody></table></div>
+</section>
+
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" aria-controls="t-gs" id="b-gs">Green Sea</button>
+<button role="tab" aria-selected="false" aria-controls="t-naya" id="b-naya">Naya</button>
+<button role="tab" aria-selected="false" aria-controls="t-due" id="b-due">Estudios DUE</button>
+</div>
+
+<!-- GREEN SEA -->
+<section class="panel on" id="t-gs" role="tabpanel" aria-labelledby="b-gs">
+<h2>Green Sea Oceanique</h2>
+<p class="note">Playa de Peroba · Albuquerque Group · home resort frente al mar, 1.515 flats en 14 hectáreas, entregados amueblados y decorados, con administración hotelera.</p>
+<div class="gal" data-gal="gs"><img alt=""><button class="nav prev" aria-label="Foto anterior">‹</button><button class="nav next" aria-label="Foto siguiente">›</button><div class="cap"></div></div>
+<div class="thumbs" data-thumbs="gs"></div>
+
+<div class="kv">
+<div><small>Desde</small><b>≈ USD 53.400</b><small>R$ 304.528</small></div>
+<div><small>Entrega Torre Atlântico</small><b>nov/2030</b></div>
+<div><small>Entrega Torre Índico</small><b>nov/2031</b></div>
+<div><small>Expensas estimadas</small><b>R$ 45–50/m²</b></div>
+</div>
+
+<h3>Amenities</h3>
+<ul class="chips">
+<li>Más de 5.400 m² frente al mar</li><li>Beach club y beach bar</li><li>Lounge pools</li><li>Piscina con corriente</li><li>Playa artificial</li><li>Sky pool en rooftops</li><li>Spa y sauna</li><li>Gimnasio con vista al mar</li><li>13 canchas: tenis, beach tennis, pickleball, básquet</li><li>Cancha de fútbol</li><li>Pista de cooper y ciclovía</li><li>Parque acuático infantil</li><li>Sala de juegos</li><li>Mini mercado y lavandería 24 h</li><li>Oceanique Mall</li>
+</ul>
+
+<h3>Tipologías</h3>
+<table class="tip"><thead><tr><th>Unidad</th><th>Tamaño</th></tr></thead><tbody>
+<tr><td>Estudio</td><td>17 a 24 m²</td></tr>
+<tr><td>1 dormitorio</td><td>33 m²</td></tr>
+<tr><td>2 dormitorios</td><td>49 m²</td></tr>
+<tr><td>3 suites</td><td>161 a 165 m²</td></tr>
+</tbody></table>
+<p class="note">Plantas y vista de cada unidad: ya las pedí a la constructora y las sumo a esta página apenas lleguen.</p>
+
+<h3>Simulá tu pago</h3>
+<div class="sim" id="sim-gs">
+<label for="gs-precio">Valor de la unidad: <span id="gs-precio-v"></span></label>
+<input type="range" id="gs-precio" min="304528" max="1200000" step="1000" value="304528">
+<label style="margin-top:14px">Tabla</label>
+<div class="seg" role="group" aria-label="Tabla">
+<button type="button" data-t="inc" aria-pressed="true">Incorporación (seña facilitada)</button>
+<button type="button" data-t="inv" aria-pressed="false">Inversor (5% de descuento)</button>
+</div>
+<div class="rows" id="gs-rows"></div>
+<p class="note" id="gs-nota"></p>
+</div>
+</section>
+
+<!-- NAYA -->
+<section class="panel" id="t-naya" role="tabpanel" aria-labelledby="b-naya">
+<h2>Naya</h2>
+<p class="note">Playa de Camacho · Axis y MMT · producto compacto y de inversión.</p>
+<div class="gal"><img src="naya.jpg" alt="Naya, Playa de Camacho"><div class="cap">Imagen provisoria: las imágenes oficiales salen en el lanzamiento</div></div>
+<div class="kv">
+<div><small>Desde</small><b>≈ USD 50.700</b><small>R$ 289 mil</small></div>
+<div><small>Entrega prevista</small><b>sep/2030</b></div>
+<div><small>Departamentos</small><b>327</b></div>
+<div><small>Expensas estudio</small><b>R$ 400–450</b><small>≈ USD 70–79 por mes</small></div>
+</div>
+<h3>Lo que tiene</h3>
+<ul class="chips"><li>Locales de conveniencia integrados (uno frente a la ruta y otro en el boulevard)</li><li>110 cocheras</li><li>2 cocheras con carga para auto eléctrico</li></ul>
+<h3>Tipologías</h3>
+<table class="tip"><thead><tr><th>Unidad</th><th>Tamaño</th><th>Expensas estimadas</th></tr></thead><tbody>
+<tr><td>Estudio</td><td>desde 18,17 m²</td><td>R$ 400–450 (≈ USD 70–79)</td></tr>
+<tr><td>Departamento con balcón</td><td>30 a 32 m²</td><td>R$ 500–650 (≈ USD 88–114)</td></tr>
+</tbody></table>
+<h3>Forma de pago</h3>
+<p>Pago directo con la desarrolladora durante la obra. La tabla con valores por unidad ya la pedí; con ella te armo la simulación.</p>
+<p class="note">Plantas y lista completa de amenities: pedidas a la desarrolladora, las sumo acá apenas lleguen.</p>
+<iframe class="map" loading="lazy" title="Playa de Camacho en el satélite" src="https://maps.google.com/maps?q=Praia%20do%20Camacho%2C%20Maragogi&t=k&z=16&output=embed&hl=es"></iframe>
+</section>
+
+<!-- DUE -->
+<section class="panel" id="t-due" role="tabpanel" aria-labelledby="b-due">
+<h2>Estudios DUE en Antunes</h2>
+<p class="note">Playa de Antunes · DUE · estudios de 24,48 m², vecinos de la Anttunina Pousada &amp; Spa.</p>
+<div class="aviso">El proyecto todavía no fue lanzado y no tiene fecha de entrega. En esta etapa, el ingreso es por un contrato de mutuo con DUE, que es una inversión financiera. Te explico cómo funciona en la videollamada.</div>
+<iframe class="map" loading="lazy" title="Antunes en el satélite" src="https://maps.google.com/maps?q=Anttunina%20Pousada%20%26%20Spa%2C%20Maragogi&t=k&z=17&output=embed&hl=es"></iframe>
+<h3>Elegí cómo pagar</h3>
+<div class="sim">
+<div class="seg" role="group" aria-label="Plan" id="due-seg">
+<button type="button" data-p="0" aria-pressed="true">Al contado</button>
+<button type="button" data-p="6" aria-pressed="false">6 cuotas</button>
+<button type="button" data-p="12" aria-pressed="false">12 cuotas</button>
+<button type="button" data-p="24" aria-pressed="false">24 cuotas</button>
+</div>
+<div class="big" id="due-cuota"></div>
+<div class="rows" id="due-rows"></div>
+<p class="note">Sin anticipo, cuotas fijas y sin ajuste; la primera vence 30 días después de la firma. Tabla de dic/2026.</p>
+</div>
+</section>
+
+<section>
+<div class="cta">
+<h2>¿Lo vemos juntos?</h2>
+<p>En una videollamada te muestro cada proyecto, el mapa de las playas y armamos el número que te sirva. Decime el día y horario que te quede mejor.</p>
+<a href="https://wa.me/5581979134232?text=Hola%20Fernando%2C%20vi%20las%20tres%20opciones%20de%20Maragogi%20y%20quiero%20hacer%20una%20videollamada">Escribirme por WhatsApp</a>
+</div>
+</section>
+</main>
+<footer class="wrap">Fernando Farias · Consultor inmobiliario · Hub Nogueira, Recife. Pagos en reales; los dólares son referencia (R$ 5,70). Valores y disponibilidad sujetos a cambios. Imágenes ilustrativas. Ningún dato de esta página es una promesa de renta o valorización.</footer>
+
+<script>
+const FX=5.7;
+const brl=v=>'R$ '+Math.round(v).toLocaleString('es-AR');
+const usd=v=>'≈ USD '+Math.round(v/FX).toLocaleString('es-AR');
+// tabs
+const tabs=[...document.querySelectorAll('[role=tab]')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>{x.setAttribute('aria-selected',x===b);document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on',x===b)});}));
+document.querySelectorAll('.cmp thead th').forEach((th,i)=>{if(i){th.style.cursor='pointer';th.addEventListener('click',()=>{tabs[i-1].click();tabs[i-1].scrollIntoView({behavior:'smooth'})})}});
+// gallery
+const G=[['00.jpg','Piscina con vista al mar'],['01.jpg','Vista desde el mar'],['02.jpg','Vista aérea del conjunto'],['04.jpg','Complejo de piscinas'],['06.jpg','Rooftop'],['07.jpg','Beach club'],['11.jpg','Estudio (perspectiva)'],['12.jpg','1 dormitorio (perspectiva)']];
+const gal=document.querySelector('[data-gal=gs]'),th=document.querySelector('[data-thumbs=gs]');let gi=0;
+G.forEach((g,i)=>{const im=document.createElement('img');im.src=g[0];im.alt=g[1];im.onclick=()=>show(i);th.appendChild(im)});
+function show(i){gi=(i+G.length)%G.length;gal.querySelector('img').src=G[gi][0];gal.querySelector('img').alt=G[gi][1];gal.querySelector('.cap').textContent=G[gi][1];[...th.children].forEach((t,k)=>t.classList.toggle('on',k===gi))}
+gal.querySelector('.prev').onclick=()=>show(gi-1);gal.querySelector('.next').onclick=()=>show(gi+1);show(0);
+// GS simulator
+let tabla='inc';const pr=document.getElementById('gs-precio');
+document.querySelectorAll('#sim-gs .seg button').forEach(b=>b.onclick=()=>{tabla=b.dataset.t;document.querySelectorAll('#sim-gs .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));gs()});
+function row(a,v,s){return `<div><span>${a}${s?'<br><small>'+s+'</small>':''}</span><span>${usd(v)}<br><small>${brl(v)}</small></span></div>`}
+function gs(){const p=+pr.value;document.getElementById('gs-precio-v').textContent=usd(p)+' ('+brl(p)+')';const r=document.getElementById('gs-rows');
+if(tabla==='inc'){r.innerHTML=row('Seña al firmar (5%)',p*.05)+row('A 30 días (2,5%)',p*.025)+row('A 60 días (2,5%)',p*.025)+row('Cuotas mensuales (20%)',p*.2,'total, repartido durante la obra')+row('Cuotas intercaladas (20%)',p*.2,'total, repartido durante la obra')+row('A la entrega (50%)',p*.5);document.getElementById('gs-nota').textContent='Para compradores del exterior no hace falta financiamiento bancario: el 50% se paga a la entrega. La cantidad de cuotas depende del mes de firma; te la confirmo en la videollamada.';}
+else{const d=p*.95;r.innerHTML=row('Valor con 5% de descuento',d)+row('Ahorro',p-d);document.getElementById('gs-nota').textContent='En la tabla inversor el flujo sigue la tabla de la constructora (cada tabla tiene su cantidad de meses). Te armo el detalle con la unidad elegida.';}}
+pr.oninput=gs;gs();
+// DUE
+const DUE={0:[1,275400,275400],6:[6,47522,285132],12:[12,24471,293652],24:[24,12966,311184]};
+function due(p){const[n,c,t]=DUE[p];document.getElementById('due-cuota').textContent=(n>1?n+' × ':'')+usd(c);document.getElementById('due-rows').innerHTML=(n>1?row('Cada cuota',c):'')+row('Precio total de la unidad',t)}
+document.querySelectorAll('#due-seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#due-seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));due(b.dataset.p)});due(0);
+</script>
+</body>
+</html>
