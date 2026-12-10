@@ -299,9 +299,9 @@ function render(){
 function go(i){gi=(i+cur.n)%cur.n;const s=$('tr').children[gi];if(s)$('tr').scrollTo({left:s.offsetLeft,behavior:'smooth'});mark()}
 function mark(){$('ps').textContent=(gi+1)+' / '+cur.n;[...$('th').children].forEach((b,i)=>b.classList.toggle('on',i===gi));const tb=$('th').children[gi];if(tb)tb.scrollIntoView({block:'nearest',inline:'nearest'})}
 const PK={};
-function gallery(d,ims){if(cur!==d)return;
- $('tr').innerHTML=ims.map((u,i)=>`<div class="slide"><img src="${u.startsWith('blob:')?u:''}" alt="Foto ${i+1}"></div>`).join('');
- $('th').innerHTML=ims.map((u,i)=>`<button data-i="${i}" aria-label="Foto ${i+1}"><img src="${u.startsWith('blob:')?u:''}" alt=""></button>`).join('');
+function gallery(d,ims){if(cur!==d)return;const V=d.vd?1:0;if(V&&!d._vn){d._vn=1;d.n=(d.n||ims.length)+1}
+ $('tr').innerHTML=(V?`<div class="slide"><video controls playsinline preload="none" poster="${esc(d.vd.replace(/\.mp4.*/,'.jpg'))}" style="max-width:100%;max-height:100%;width:100%;height:100%;background:#000"><source src="${esc(d.vd)}" type="video/mp4"></video></div>`:'')+ims.map((u,i)=>`<div class="slide"><img src="${u.startsWith('blob:')?u:''}" alt="Foto ${i+1}"></div>`).join('');
+ $('th').innerHTML=(V?`<button data-i="0" aria-label="Vídeo" style="color:#fff;font-size:13px;font-weight:600">▶ Vídeo</button>`:'')+ims.map((u,i)=>`<button data-i="${i+V}" aria-label="Foto ${i+1}"><img src="${u.startsWith('blob:')?u:''}" alt=""></button>`).join('');
  $('tr').scrollLeft=0;gi=0;mark()}
 function open_(k){cur=D.find(d=>d.k===k)||LA.find(d=>d.k===k);if(!cur)return;gi=0;const d=cur;
  $('tr').innerHTML=`<div class="slide"><img src="${esc(d.cv)}" alt="Foto 1"></div>`;$('th').innerHTML='<span style="color:#b9c8c2;font-size:13px;padding:16px 8px">Carregando as fotos…</span>';
@@ -325,7 +325,7 @@ function close_(){$('md').classList.remove('on');document.body.style.overflow=''
 $('gp').onclick=()=>go(gi-1);$('gn').onclick=()=>go(gi+1);$('mc').onclick=close_;
 $('md').onclick=e=>{if(e.target.id==='md')close_()};
 $('th').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)go(+b.dataset.i)};
-let st;$('tr').addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const w=$('tr').clientWidth;if(w){gi=Math.round($('tr').scrollLeft/w);mark()}},80)});
+let st;$('tr').addEventListener('scroll',()=>{$('tr').querySelectorAll('video').forEach(v=>{if(Math.abs(v.parentNode.offsetLeft-$('tr').scrollLeft)>$('tr').clientWidth/2)v.pause()});clearTimeout(st);st=setTimeout(()=>{const w=$('tr').clientWidth;if(w){gi=Math.round($('tr').scrollLeft/w);mark()}},80)});
 $('cp').onclick=async()=>{const u=location.href.split('#')[0]+'#'+cur.k;try{await navigator.clipboard.writeText(u);$('cp').textContent='Link copiado!'}catch(e){$('cp').textContent=u}setTimeout(()=>$('cp').textContent=cur&&cur.nm?'Copiar link deste lançamento':'Copiar link deste imóvel',2500)};
 document.addEventListener('keydown',e=>{if(!$('md').classList.contains('on'))return;if(e.key==='Escape')close_();if(e.key==='ArrowRight')go(gi+1);if(e.key==='ArrowLeft')go(gi-1)});
 $('grid').onclick=e=>{const c=e.target.closest('.card');if(c)open_(c.dataset.k)};
@@ -337,7 +337,7 @@ $('sub').onclick=e=>{const b=e.target.closest('button[data-s]');if(!b)return;lsu
 $('tp').onclick=()=>setMode('p');$('flt').hidden=true;$('ord').style.display='none';$('tl').onclick=()=>setMode('l');
 const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(/^V\d+$/.test(h)){const m=document.getElementById('vmsg');if(m)m.hidden=false;setMode('l');return}if(h==='lancamentos'){setMode('l');return}if(h==='lanc-prontos'){fase='pronto';lsub='';paintSub();setMode('l');return}if(h.startsWith('lanc-')){lsub=h.slice(5);paintSub();setMode('l');return}if(h&&(D.some(d=>d.k===h)||LA.some(d=>d.k===h))){if(h.startsWith('L-')&&mode!=='l')setMode('l');if(!cur||cur.k!==h||!$('md').classList.contains('on'))open_(h)}else if($('md').classList.contains('on'))close_()};
 window.addEventListener('hashchange',fromHash);
-Promise.all([fetch('data.json').then(r=>r.json()),fetch(window.FCF_LANG&&FCF_LANG!=='pt'?'lanc_'+FCF_LANG+'.json?v=1012n':'lanc.json?v=1012n').then(r=>r.json()).catch(()=>[])]).then(([j,l])=>{D=j;LA=l;try{document.getElementById('lcount').textContent=l.length}catch(e){};fillLc();paintSub();{const h=decodeURIComponent(location.hash.slice(1));if(!(h&&D.some(d=>d.k===h)))setMode('l');}[...new Set(D.map(d=>d.t))].sort().forEach(t=>$('tipo').insertAdjacentHTML('beforeend',`<option>${esc(t)}</option>`));render();fromHash()});
+Promise.all([fetch('data.json').then(r=>r.json()),fetch(window.FCF_LANG&&FCF_LANG!=='pt'?'lanc_'+FCF_LANG+'.json?v=1012v':'lanc.json?v=1012v').then(r=>r.json()).catch(()=>[])]).then(([j,l])=>{D=j;LA=l;try{document.getElementById('lcount').textContent=l.length}catch(e){};fillLc();paintSub();{const h=decodeURIComponent(location.hash.slice(1));if(!(h&&D.some(d=>d.k===h)))setMode('l');}[...new Set(D.map(d=>d.t))].sort().forEach(t=>$('tipo').insertAdjacentHTML('beforeend',`<option>${esc(t)}</option>`));render();fromHash()});
 }
 </script>
 </body>
