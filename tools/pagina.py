@@ -179,6 +179,7 @@ def pronto(slug, cliente, codes):
     ops = [dict(n=f"Opção {i}", v=by[(c.upper().replace('S','V',1) if c.upper().startswith('S') else (c.upper() if c.upper().startswith('V') else 'V'+c.upper()))]['v']) for i, c in enumerate(codes, 1)]
     simcfg = json.dumps(dict(tipo='fin', opcoes=ops, taxa=11.19, eMin=20, nota='Estimativa de financiamento bancário com taxa de 11,19% a.a. + TR (referência Caixa SBPE 2026), sem seguros e tarifas. Imóvel usado: entrada mínima de 20%, que pode incluir o FGTS. A taxa final depende da análise de crédito.'), ensure_ascii=False)
     sim = f'<section class="op" id="simulador"><div class="cap"><h3>Simule o financiamento</h3><p class="sp">Escolha o imóvel, a entrada e o prazo.</p></div><div class="simx" style="padding:0 18px 20px" data-cfg=\'{simcfg}\'></div></section><script src="../../assets/sim.js"></script>'
+    sim = ''  # padrão 10/12 (Fernando): sem simulação de financiamento nas páginas de opções
     open(os.path.join(outdir, 'index.html'), 'w').write(h + top + ''.join(blocos) + sim + '</main><div style="height:40px"></div>' + foot)
     return url
 
