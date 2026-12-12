@@ -219,7 +219,7 @@
    ],
    [
     "Tabela",
-    "válida de 10 a 31/12/2026"
+    "válida de 10 a 31/12/2026; disponibilidade atualizada em 12/12 (249 unidades)"
    ]
   ],
   "cv": "cover/L-NAYA.jpg?v=3",
@@ -308,12 +308,12 @@
   "co": "Perfecta",
   "loc": "Tamandaré/PE",
   "st": "Lançamento",
-  "pt": "a partir de R$ 313 mil",
-  "pn": 313000,
+  "pt": "a partir de R$ 295 mil",
+  "pn": 295000,
   "f": [
-   "Studios pé na areia",
-   "Rooftop com piscina",
-   "Usar e alugar"
+   "Studios de 19,7 a 23,8 m²",
+   "Pé na areia em Tamandaré",
+   "Tabela zero (11/12/2026)"
   ],
   "d": "Studios pé na areia em Tamandaré, no litoral sul de Pernambuco.\n\nO prédio tem rooftop com piscina e vista para o mar, lounge, espaço gourmet, academia, salão de jogos, espaço kids e self market.\n\nOpção para usar nas férias e alugar por temporada quando não estiver usando.",
   "am": [
@@ -328,12 +328,24 @@
   ],
   "c": [
    [
-    "Parcelas",
-    "a partir de R$ 963/mês"
+    "Entrada",
+    "6,5% de sinal + 3 parcelas de 2,5% (30, 60 e 90 dias)"
+   ],
+   [
+    "Durante a obra",
+    "39 mensais (12%) + 6 semestrais (14%)"
+   ],
+   [
+    "Financiamento",
+    "60% em jul/2030"
    ],
    [
     "Pagamento",
     "direto com a construtora"
+   ],
+   [
+    "Tabela",
+    "tabela zero de 11/12/2026"
    ]
   ],
   "n": 20,
@@ -348,7 +360,28 @@
    0
   ],
   "ph": false,
-  "parc": "R$ 963"
+  "parc": "R$ 908",
+  "sim": {
+   "tipo": "obra",
+   "opcoes": [
+    {
+     "n": "Studio 19,7 m²",
+     "v": 295000
+    },
+    {
+     "n": "Studio c/ varanda 23,8 m²",
+     "v": 319000
+    }
+   ],
+   "sMin": 14,
+   "sMax": 14,
+   "chaves": 60,
+   "nM": 39,
+   "nS": 6,
+   "rM": 0.461538,
+   "lS": "semestrais",
+   "nota": "Tabela zero de 11/12/2026: 6,5% de sinal, 3 parcelas de 2,5% (30, 60 e 90 dias), 39 mensais (12%) e 6 semestrais (14%) durante a obra e 60% de financiamento em jul/2030. Valores e disponibilidade sujeitos a alteração."
+  }
  },
  {
   "k": "L-SOLINA",
@@ -5753,22 +5786,51 @@
   "co": "CME",
   "loc": "Boa Vista · Recife/PE",
   "st": "Em obra",
-  "pt": "Valores sob consulta",
-  "pn": null,
+  "pt": "a partir de R$ 355 mil",
+  "pn": 354914,
   "f": [
-   "CME",
-   "Boa Vista"
+   "1 e 2 quartos, 26 a 42 m²",
+   "Rua Oswaldo Cruz, 361 · Boa Vista",
+   "300 m do BRT",
+   "Rooftop com piscina"
   ],
-  "d": "Ária Boa Vista, da CME, no bairro da Boa Vista.\n\nPeça a tabela completa e as unidades disponíveis pelo WhatsApp.",
-  "am": [],
+  "d": "Na Rua Oswaldo Cruz, 361, na Boa Vista, centro do Recife: 300 m da estação do BRT, 800 m do Shopping Boa Vista, perto da Unicap, do polo médico e do Parque 13 de Maio.\n\nUm bloco com 183 unidades de 1 e 2 quartos, de 23 a 42 m² (opções com varanda e suíte).\n\nRooftop 180° com piscina adulto e infantil e área gourmet, academia, salão de festas, brinquedoteca, coworking, minicampo, lavanderia OMO, espaço para mini market, praça pet e fachada ativa. Fechadura eletrônica nos apartamentos.\n\nDá para comprar pelo associativo da Caixa (com ITBI + registro grátis no primeiro imóvel) ou direto com a construtora.",
+  "am": [
+   "Rooftop 180° com piscina",
+   "Área gourmet",
+   "Academia",
+   "Salão de festas",
+   "Brinquedoteca",
+   "Coworking",
+   "Minicampo",
+   "Lavanderia OMO",
+   "Mini market",
+   "Praça pet"
+  ],
   "c": [
    [
+    "Associativo Caixa",
+    "2,5% de sinal, 36 mensais durante a obra e 90% financiados pela Caixa (3% de desconto já na tabela)"
+   ],
+   [
+    "Primeiro imóvel",
+    "ITBI + registro grátis no associativo Caixa"
+   ],
+   [
+    "Direto com a construtora",
+    "5% de sinal, 24 mensais (10%), 10% nas chaves, 3 anuais (5%) e 70% de financiamento"
+   ],
+   [
+    "Correção",
+    "INCC durante a obra; pós-obra IGP-M + 1% a.m."
+   ],
+   [
     "Tabela",
-    "atualizada com Fernando"
+    "CME, de 09/12/2026"
    ],
    [
     "Disponibilidade",
-    "sujeita a alteração"
+    "40 unidades no associativo e 13 direto com a construtora (sujeito a alteração)"
    ]
   ],
   "n": 8,
@@ -5779,8 +5841,12 @@
   "cats": [
    "Apartamento na cidade"
   ],
-  "qs": [],
-  "ph": false
+  "qs": [
+   1,
+   2
+  ],
+  "ph": false,
+  "parc": "R$ 739"
  },
  {
   "k": "L-PREMIER",
