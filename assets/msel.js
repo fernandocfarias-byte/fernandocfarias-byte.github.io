@@ -23,14 +23,18 @@ const css=`
 .msel-cl{border:0;background:none;color:var(--navy,#0f2b2d);text-decoration:underline}
 .msel-ok{border:0;background:var(--navy,#0f2b2d);color:#fff}
 .msel-empty{padding:14px 16px;color:var(--mut,#5f6880);font-size:14px}
-@media(max-width:640px){.msel-pn{position:fixed;left:8px;right:8px;top:auto;bottom:8px;max-height:75vh;min-width:0}}
+.msel.inl .msel-pn{position:static;box-shadow:none;border:1px solid var(--line,#e3e6ec);margin-top:8px;min-width:0;max-height:none}
+.msel.inl .msel-ls{max-height:250px}
+.msel.inl .msel-ok{display:none}
+.msel.inl .msel-ft{padding:6px 12px}
+@media(max-width:640px){.msel:not(.inl) .msel-pn{position:fixed;left:8px;right:8px;top:auto;bottom:8px;max-height:75vh;min-width:0}}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 window.MSel=function(root,o){
  const sel=new Set();let opts=[];let hi=-1;
- root.classList.add('msel');
+ root.classList.add('msel');if(o.inline)root.classList.add('inl');
  root.innerHTML=`<div class="msel-box"><svg class="msel-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="msel-chips"></span><input class="msel-in" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-label="${esc(o.label||'Bairros')}" placeholder="${esc(o.placeholder||'')}"></div><div class="msel-pn" hidden role="listbox" aria-multiselectable="true"><div class="msel-ls"></div><div class="msel-ft"><button type="button" class="msel-cl">Limpar</button><button type="button" class="msel-ok">Ver imóveis</button></div></div>`;
  const box=root.querySelector('.msel-box'),chips=root.querySelector('.msel-chips'),inp=root.querySelector('.msel-in'),pn=root.querySelector('.msel-pn'),ls=root.querySelector('.msel-ls');
  const fire=()=>{paintChips();o.onChange&&o.onChange(sel)};
@@ -38,8 +42,8 @@ window.MSel=function(root,o){
  function paintList(){const q=norm(inp.value.trim());const L=opts.filter(x=>!q||norm(x.label+' '+(x.group||'')).includes(q));
   if(!L.length){ls.innerHTML='<div class="msel-empty">Nenhum bairro encontrado.</div>';return}
   let g=null,h='';L.forEach((x,i)=>{if(x.group!==g){g=x.group;if(g)h+=`<div class="msel-g">${esc(g)}</div>`}h+=`<button type="button" class="msel-o${i===hi?' hi':''}" role="option" data-v="${esc(x.v)}" aria-checked="${sel.has(x.v)}"><span class="ck">${sel.has(x.v)?'✓':''}</span>${esc(x.label)}${x.n!=null?`<span class="n">${x.n}</span>`:''}</button>`});ls.innerHTML=h}
- const open=()=>{if(!pn.hidden)return;pn.hidden=false;inp.setAttribute('aria-expanded','true');hi=-1;paintList()};
- const close=()=>{pn.hidden=true;inp.setAttribute('aria-expanded','false');inp.value=''};
+ const open=()=>{if(o.inline){paintList();return}if(!pn.hidden)return;pn.hidden=false;inp.setAttribute('aria-expanded','true');hi=-1;paintList()};
+ const close=()=>{if(o.inline){inp.value='';paintList();return}pn.hidden=true;inp.setAttribute('aria-expanded','false');inp.value=''};
  box.addEventListener('click',e=>{const rm=e.target.closest('[data-rm]');if(rm){sel.delete(rm.dataset.rm);fire();if(!pn.hidden)paintList();return}inp.focus();open()});
  inp.addEventListener('focus',open);
  inp.addEventListener('input',()=>{open();hi=0;paintList()});
@@ -56,6 +60,6 @@ window.MSel=function(root,o){
  root.querySelector('.msel-ok').onclick=()=>{close();o.onDone&&o.onDone()};
  document.addEventListener('mousedown',e=>{if(!root.contains(e.target))close()});
  return {opt:v=>opts.find(x=>x.v===v),get:()=>sel,set(a){sel.clear();(a||[]).forEach(v=>sel.add(v));fire()},clear(){sel.clear();fire()},
-  refresh(list){opts=list;[...sel].forEach(v=>{if(!opts.some(x=>x.v===v))sel.delete(v)});paintChips();if(!pn.hidden)paintList()}};
+  refresh(list){opts=list;[...sel].forEach(v=>{if(!opts.some(x=>x.v===v))sel.delete(v)});paintChips();if(o.inline)pn.hidden=false;if(!pn.hidden)paintList()}};
 };
 })();

@@ -118,8 +118,24 @@ footer b{color:#fff}.cv-creci{font-size:.8em;opacity:.8;letter-spacing:.02em}foo
 @media (max-width:860px){.cv-grid{grid-template-columns:1fr;gap:28px;padding-top:32px}.cv-photo{order:-1;justify-self:start;width:110px}.cv-photo::before{top:-5px;left:-5px;width:calc(100% + 10px)}.cv-photo figcaption{text-align:left}.cv-name span+span{padding-left:.5em}.cv-wa span{display:none}.cover{padding-bottom:44px}}
 @media (prefers-reduced-motion:reduce){.reef path{animation:none;stroke-dashoffset:0}}
 .tag.bf{background:#111;color:#ff7a00;left:auto;right:8px;font-weight:700}.pr s.de{color:#9aa3a6;font-weight:400;font-size:.8em;margin-right:4px}.lochint{margin:14px 0 0;font-size:14px;color:#55626b}.lochint a{color:inherit;font-weight:600;text-decoration:underline}
+.qbar{background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(15,43,45,.12);padding:10px 16px;margin:-26px auto 0;display:flex;align-items:center;gap:10px;position:relative}.qbar svg{width:22px;height:22px;color:var(--mut);flex:none}.qbar input{flex:1;border:0;font:inherit;font-size:17px;padding:10px 4px;min-height:46px;background:transparent;color:var(--ink)}.qbar input:focus-visible{outline:0}.qbar:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.res{display:grid;grid-template-columns:310px minmax(0,1fr);gap:24px;align-items:start;margin-top:22px}
+.fp{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid var(--line);padding:6px 18px 18px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.fp h4{font-size:15px;font-weight:700;color:var(--navy);margin:18px 0 8px}
+.fp>select,.fp select:not([hidden]){width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:44px}
+.fp #ci{margin-top:8px}.fp .msel-box{min-height:44px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1 0 auto;padding-left:10px!important;padding-right:10px!important;font:inherit;font-size:15px;font-weight:600;padding:9px 0;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;min-height:42px}.seg button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.fp .fchips{gap:6px}.fp-hd,.fp-ft{display:none}
+.fbtn{display:none}
+.rm .meta{margin-top:0}
+@media(max-width:900px){.res{grid-template-columns:1fr;margin-top:16px}
+.fp{position:fixed;inset:0;z-index:90;border-radius:0;max-height:none;padding:0 18px 90px;display:none}.fp.open{display:block}
+.fp-hd{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;padding:14px 0;border-bottom:1px solid var(--line);z-index:2;font-size:18px}.fp-hd button{border:0;background:none;font-size:22px;cursor:pointer;width:44px;height:44px}
+.fp-ft{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px;z-index:3}.fp-ft button{flex:1;font:inherit;font-size:16px;font-weight:600;border-radius:999px;min-height:48px;cursor:pointer}.fp-clr{border:1px solid var(--navy);background:#fff;color:var(--navy)}.fp-go{border:0;background:var(--navy);color:#fff}
+.fbtn{display:inline-flex;align-items:center;gap:8px;position:sticky;bottom:14px;left:50%;transform:translateX(-50%);margin:0 auto;z-index:50;border:0;background:var(--navy);color:#fff;font:inherit;font-size:16px;font-weight:600;padding:13px 24px;border-radius:999px;box-shadow:0 8px 24px rgba(15,43,45,.3);cursor:pointer}.fbtn svg{width:20px;height:20px}.fbtn b{background:var(--gold);color:var(--navy);border-radius:999px;padding:0 8px;font-size:14px}.fbtn b:empty{display:none}
+.qbar input{font-size:16px}}
 </style>
-<script>window.__hit=function(k){try{fetch('https://abacus.jasoncameron.dev/hit/fcfarias-site/'+encodeURIComponent(k),{mode:'cors',keepalive:true}).catch(function(){})}catch(e){}};__hit('prontos-visitas');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a&&window.cur)__hit('whats-'+cur.k)},true);</script><script src="../assets/msel.js?v=1"></script>
+<script>window.__hit=function(k){try{fetch('https://abacus.jasoncameron.dev/hit/fcfarias-site/'+encodeURIComponent(k),{mode:'cors',keepalive:true}).catch(function(){})}catch(e){}};__hit('prontos-visitas');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a&&window.cur)__hit('whats-'+cur.k)},true);</script><script src="../assets/msel.js?v=2"></script>
 </head>
 <body>
 <header class="cover"><div class="cover-in">
@@ -136,21 +152,37 @@ footer b{color:#fff}.cv-creci{font-size:.8em;opacity:.8;letter-spacing:.02em}foo
  </div>
 </div></header>
 <div class="wrap" style="padding:0 16px">
- <div class="filters">
-  <div id="ci"></div>
-  <input id="q" placeholder="Ou escreva: ex. 3 quartos até 800 mil" aria-label="Escreva o que procura">
+ <div class="qbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Busque por bairro, condomínio ou código — ex.: 3 quartos em Boa Viagem até 800 mil" aria-label="Escreva o que procura"></div>
+ <div class="res">
+ <aside class="fp" id="fp" aria-label="Filtros">
+  <div class="fp-hd"><b>Filtros</b><button type="button" id="fpx" aria-label="Fechar filtros">✕</button></div>
+  <h4>Localização</h4>
   <select id="reg" aria-label="Região"><option value="">Todas as regiões</option></select>
+  <div id="ci"></div>
+  <h4>Tipo de imóvel</h4>
   <select id="tipo" aria-label="Tipo"><option value="">Todos os tipos</option></select>
-  <select id="qt" aria-label="Quartos"><option value="">Quartos</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select>
+  <h4>Quartos</h4>
+  <div class="seg" data-for="qt"></div><select id="qt" hidden aria-label="Quartos"><option value="">Quartos</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select>
+  <h4>Preço</h4>
   <select id="pr" aria-label="Preço"><option value="">Qualquer preço</option></select>
-  <div class="frow"><select id="mar" aria-label="Metragem"><option value="">Metragem</option><option value="0-35">Até 35 m²</option><option value="35-60">35 a 60 m²</option><option value="60-100">60 a 100 m²</option><option value="100-200">100 a 200 m²</option><option value="200-99999">Acima de 200 m²</option></select><select id="cdm" aria-label="Condomínio"><option value="">Condomínio</option><option value="500">Até R$ 500/mês</option><option value="800">Até R$ 800/mês</option><option value="1200">Até R$ 1.200/mês</option><option value="2000">Até R$ 2.000/mês</option></select>
-  <select id="vgs" aria-label="Vagas"><option value="">Vagas</option><option value="1">1+ vaga</option><option value="2">2+ vagas</option><option value="3">3+ vagas</option></select>
-  <div class="fchips" id="fch" role="group" aria-label="Características"><button type="button" data-c="mob" aria-pressed="false">Mobiliado</button><button type="button" data-c="Varanda" aria-pressed="false">Varanda</button><button type="button" data-c="Varanda Gourmet" aria-pressed="false">Varanda gourmet</button><button type="button" data-c="Piscina" aria-pressed="false">Piscina</button><button type="button" data-c="Posição Leste" aria-pressed="false">Nascente</button><button type="button" data-c="Área de Serviço" aria-pressed="false">Área de serviço</button></div></div>
- </div>
+  <h4>Área</h4>
+  <select id="mar" aria-label="Metragem"><option value="">Metragem</option><option value="0-35">Até 35 m²</option><option value="35-60">35 a 60 m²</option><option value="60-100">60 a 100 m²</option><option value="100-200">100 a 200 m²</option><option value="200-99999">Acima de 200 m²</option></select>
+  <h4>Vagas de garagem</h4>
+  <div class="seg" data-for="vgs"></div><select id="vgs" hidden aria-label="Vagas"><option value="">Vagas</option><option value="1">1+ vaga</option><option value="2">2+ vagas</option><option value="3">3+ vagas</option></select>
+  <h4>Condomínio</h4>
+  <select id="cdm" aria-label="Condomínio"><option value="">Condomínio</option><option value="500">Até R$ 500/mês</option><option value="800">Até R$ 800/mês</option><option value="1200">Até R$ 1.200/mês</option><option value="2000">Até R$ 2.000/mês</option></select>
+  <h4>Características</h4>
+  <div class="fchips" id="fch" role="group" aria-label="Características"><button type="button" data-c="mob" aria-pressed="false">Mobiliado</button><button type="button" data-c="Varanda" aria-pressed="false">Varanda</button><button type="button" data-c="Varanda Gourmet" aria-pressed="false">Varanda gourmet</button><button type="button" data-c="Piscina" aria-pressed="false">Piscina</button><button type="button" data-c="Posição Leste" aria-pressed="false">Nascente</button><button type="button" data-c="Área de Serviço" aria-pressed="false">Área de serviço</button></div>
+  <div class="fp-ft"><button type="button" class="fp-clr" id="fpclr">Limpar</button><button type="button" class="fp-go" id="fpgo">Ver imóveis</button></div>
+ </aside>
+ <main class="rm">
  <div class="act" id="act" hidden></div>
  <div class="meta"><span id="cnt"></span><select id="ord" aria-label="Ordenar"><option value="r">Mais recentes</option><option value="pa">Menor preço</option><option value="pd">Maior preço</option><option value="aa">Maior área</option></select></div>
  <div class="grid" id="grid"></div>
  <div class="more"><button id="mais" hidden>Ver mais imóveis</button></div>
+ </main>
+ </div>
+ <button type="button" class="fbtn" id="fbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtros<b id="fbn"></b></button>
 </div>
 <div class="modal" id="md" role="dialog" aria-modal="true" aria-labelledby="mn"><div class="box">
  <div class="gal"><div class="track" id="tr"></div>
@@ -190,7 +222,7 @@ function bundle(n){if(!PB[n])PB[n]=fetch('p/b'+n+'.jpg').then(r=>{if(!r.ok)throw
 function cover(ch){if(!CV[ch])CV[ch]=fetch('cover/c'+ch+'.jpg').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(unpack).catch(()=>[]);return CV[ch]}
 function paintCovers(){document.querySelectorAll('img[data-ch]:not([src])').forEach(im=>{const ch=+im.dataset.ch,ci=+im.dataset.ci;cover(ch).then(a=>{if(a[ci])im.src=a[ci]})})}
 let CIM=null;const CIK=d=>String(d.ci===d.b?d.ci:d.ci+' • '+d.b).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();function fillSel(){const reg=$('reg').value;const rs=[...new Set(D.filter(d=>price(d)).map(d=>d.r))];const RO=['Recife','Grande Recife','Litoral Sul','Litoral Norte','Alagoas','Interior','Outros'];$('reg').innerHTML='<option value="">Todas as regiões</option>'+RO.filter(r=>rs.includes(r)).map(r=>`<option${r===reg?' selected':''}>${esc(r)}</option>`).join('');
- if(!CIM)CIM=MSel($('ci'),{label:'Bairros e cidades',placeholder:'Escolha os bairros ou cidades',more:'+ outro bairro',onChange:()=>{render();paintAct()},onDone:()=>{try{$('grid').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}});{const C={};D.filter(d=>price(d)&&(!reg||d.r===reg)).forEach(d=>{const k=CIK(d);if(!C[k])C[k]={v:k,label:d.b,group:d.ci===d.b?d.r:d.ci,n:0};else if(/^[a-zà-ú]/.test(C[k].label.split(' ').pop())&&!/^[a-zà-ú]/.test(d.b.split(' ').pop()))C[k].label=d.b;C[k].n++});const RO2=['Recife','Grande Recife','Litoral Sul','Litoral Norte','Alagoas','Interior','Outros'];const go=g=>{const i=RO2.indexOf(g);return i<0?(g==='Recife'?-1:50):i+100};CIM.refresh(Object.values(C).sort((x,y)=>(x.group==='Recife'?-1:0)-(y.group==='Recife'?-1:0)||String(x.group).localeCompare(y.group,'pt')||x.label.localeCompare(y.label,'pt')))}
+ if(!CIM)CIM=MSel($('ci'),{inline:true,label:'Bairros e cidades',placeholder:'Buscar bairro ou cidade',more:'+ outro bairro',onChange:()=>{render();paintAct()},onDone:()=>{try{$('grid').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}});{const C={};D.filter(d=>price(d)&&(!reg||d.r===reg)).forEach(d=>{const k=CIK(d);if(!C[k])C[k]={v:k,label:d.b,group:d.ci===d.b?d.r:d.ci,n:0};else if(/^[a-zà-ú]/.test(C[k].label.split(' ').pop())&&!/^[a-zà-ú]/.test(d.b.split(' ').pop()))C[k].label=d.b;C[k].n++});const RO2=['Recife','Grande Recife','Litoral Sul','Litoral Norte','Alagoas','Interior','Outros'];const go=g=>{const i=RO2.indexOf(g);return i<0?(g==='Recife'?-1:50):i+100};CIM.refresh(Object.values(C).sort((x,y)=>(x.group==='Recife'?-1:0)-(y.group==='Recife'?-1:0)||String(x.group).localeCompare(y.group,'pt')||x.label.localeCompare(y.label,'pt')))}
  const tv=$('tipo').value;const ts=[...new Set(D.filter(d=>price(d)).map(d=>d.t))].sort((a,b)=>a.localeCompare(b,'pt'));$('tipo').innerHTML='<option value="">Todos os tipos</option>'+ts.map(x=>`<option${x===tv?' selected':''}>${esc(x)}</option>`).join('');
  const pv=$('pr').value;$('pr').innerHTML='<option value="">Qualquer preço</option>'+(mode==='v'?PRV:PRA).map(([v,t])=>`<option value="${v}"${v===pv?' selected':''}>${t}</option>`).join('')}
 
@@ -256,9 +288,14 @@ $('mais').onclick=()=>{shown+=PAGE;render(true)};
 $('fch').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');render()};
 $('reg').addEventListener('input',()=>{fillSel();render();paintAct()});
 
-function paintAct(){const a=$('act');const it=[];(CIM?[...CIM.get()]:[]).forEach(v=>{const o=CIM.opt(v);it.push(['b',v,o?o.label:v])});[['reg'],['tipo'],['qt'],['pr'],['mar'],['cdm'],['vgs']].forEach(([id])=>{const e=$(id);if(e.value)it.push(['s',id,e.options[e.selectedIndex].text])});document.querySelectorAll('#fch [aria-pressed="true"]').forEach(b=>it.push(['c',b.dataset.c,b.textContent]));if($('q').value.trim())it.push(['s','q','“'+$('q').value.trim()+'”']);a.hidden=!it.length;a.innerHTML=it.length?'<span>Filtros:</span>'+it.map(x=>`<button type="button" data-t="${x[0]}" data-v="${esc(x[1])}" aria-label="Remover filtro ${esc(x[2])}">${esc(x[2])} ✕</button>`).join('')+'<button type="button" class="clr" data-t="all">Limpar tudo</button>':''}
+function paintAct(){const a=$('act');const it=[];(CIM?[...CIM.get()]:[]).forEach(v=>{const o=CIM.opt(v);it.push(['b',v,o?o.label:v])});[['reg'],['tipo'],['qt'],['pr'],['mar'],['cdm'],['vgs']].forEach(([id])=>{const e=$(id);if(e.value)it.push(['s',id,e.options[e.selectedIndex].text])});document.querySelectorAll('#fch [aria-pressed="true"]').forEach(b=>it.push(['c',b.dataset.c,b.textContent]));if($('q').value.trim())it.push(['s','q','“'+$('q').value.trim()+'”']);$('fbn').textContent=it.length||'';$('fpgo').textContent='Ver '+($('cnt').textContent||'imóveis');document.querySelectorAll('.seg').forEach(g=>$(g.dataset.for)._paint&&$(g.dataset.for)._paint());a.hidden=!it.length;a.innerHTML=it.length?'<span>Filtros:</span>'+it.map(x=>`<button type="button" data-t="${x[0]}" data-v="${esc(x[1])}" aria-label="Remover filtro ${esc(x[2])}">${esc(x[2])} ✕</button>`).join('')+'<button type="button" class="clr" data-t="all">Limpar tudo</button>':''}
 $('act').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t,v=b.dataset.v;if(t==='all'){['reg','tipo','qt','pr','mar','cdm','vgs','q'].forEach(id=>$(id).value='');document.querySelectorAll('#fch [aria-pressed="true"]').forEach(x=>x.setAttribute('aria-pressed','false'));fillSel();CIM&&CIM.clear()}else if(t==='b'){const S=CIM.get();S.delete(v);CIM.set([...S])}else if(t==='c'){const x=document.querySelector('#fch [data-c="'+v+'"]');x&&x.setAttribute('aria-pressed','false')}else{$(v).value='';if(v==='reg')fillSel()}render();paintAct()};
 ['q','tipo','qt','pr','vgs','cdm','mar'].forEach(id=>$(id).addEventListener('input',paintAct));$('fch').addEventListener('click',()=>setTimeout(paintAct,0));
+
+document.querySelectorAll('.seg').forEach(sg=>{const sel=$(sg.dataset.for);const paint=()=>{sg.innerHTML=[...sel.options].map(o=>`<button type="button" data-v="${esc(o.value)}" aria-pressed="${sel.value===o.value}">${o.value===''?'Todos':esc(o.text.replace(/ vagas?/,''))}</button>`).join('')};paint();sg.onclick=e=>{const b=e.target.closest('button');if(!b)return;sel.value=b.dataset.v;sel.dispatchEvent(new Event('input'));paint()};sel.addEventListener('input',paint);sel._paint=paint});
+const fpOpen=o=>{$('fp').classList.toggle('open',o);document.body.style.overflow=o?'hidden':''};
+$('fbtn').onclick=()=>fpOpen(true);$('fpx').onclick=()=>fpOpen(false);$('fpgo').onclick=()=>{fpOpen(false);try{$('grid').scrollIntoView({block:'start'})}catch(e){}};
+$('fpclr').onclick=()=>{const b=document.querySelector('#act .clr');if(b)b.click()};
 const setMode=m=>{mode=m;$('tc').classList.toggle('on',m==='v');$('ta').classList.toggle('on',m==='a');$('tc').setAttribute('aria-selected',m==='v');$('ta').setAttribute('aria-selected',m==='a');$('pr').value='';fillSel();render();try{const h=m==='a'?'alugar':'comprar';if(location.hash.slice(1)!==h&&!cur)history.replaceState(null,'','#'+h)}catch(e){}};
 $('tc').onclick=()=>setMode('v');$('ta').onclick=()=>setMode('a');
 const fromHash=()=>{let h=decodeURIComponent(location.hash.slice(1));if(!h){try{h=(new URLSearchParams(location.search).get('i')||'').toUpperCase()}catch(e){}}if(h==='alugar'){if(mode!=='v')setMode('v');return}if(h==='comprar'){if(mode!=='v')setMode('v');return}const d=D.find(x=>x.k===h);if(d){const m=d.v?'v':'a';if(m!==mode)setMode(m);if(!cur||cur.k!==h)open_(h)}else if($('md').classList.contains('on'))close_()};
