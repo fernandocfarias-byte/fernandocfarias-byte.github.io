@@ -1202,23 +1202,32 @@
    3
   ],
   "st": "Pronto",
-  "pt": "a partir de R$ 220 mil",
-  "pn": 220000,
+  "pt": "a partir de R$ 275 mil",
+  "pn": 275000,
   "f": [
    "2 e 3 quartos",
    "Pronto para morar",
-   "Minha Casa Minha Vida"
+   "Elevador e rooftop com piscina"
   ],
-  "d": "Apartamentos novos de 2 e 3 quartos (com suíte) na Cidade Universitária, perto da UFPE, prontos para morar.",
+  "d": "Apartamentos novos de 2 e 3 quartos (com suíte) na Rua Paraíso do Norte, Cidade Universitária, perto da UFPE e da Av. Caxangá, prontos para morar. Prédio com elevador, uma vaga por apartamento, medição individual de água e energia e lazer no rooftop com piscina, deck e área gourmet.",
   "am": [
-   "Pronto para morar",
-   "Suíte",
-   "Perto da UFPE"
+   "Elevador até o rooftop",
+   "Piscina com deck no rooftop",
+   "Área gourmet coberta",
+   "Teto jardim",
+   "1 vaga por apartamento",
+   "Portões automáticos",
+   "Central de gás",
+   "Água e energia individualizadas"
   ],
   "c": [
    [
-    "Faixa de valores",
-    "R$ 220 a 348 mil (tabela nov/26)"
+    "Valores",
+    "2 quartos a partir de R$ 275 mil; 3 quartos a partir de R$ 336 mil (tabela nov/26, corrigida pelo INCC)"
+   ],
+   [
+    "Pagamento",
+    "Adesão + 5 parcelas e o restante financiado (Minha Casa Minha Vida)"
    ]
   ],
   "ph": false,
