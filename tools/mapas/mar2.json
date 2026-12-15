@@ -1,0 +1,22 @@
+{"img":"sat_mar15.jpg","crop":[72,420,3072,4170],
+"title":"Maragogi, o Caribe brasileiro","sub":"Praia por praia, onde fica cada empreendimento","legy":168,
+"beaches":[
+ {"n":"Peroba","p":[2667,784]},
+ {"n":"Ponta de Mangue","p":[2416,1028]},
+ {"n":"Xaréu","p":[2266,1298]},
+ {"n":"Antunes","p":[2187,1600],"note":"a praia mais famosa"},
+ {"n":"Barra Grande","p":[2000,2080],"note":"Caminho de Moisés"},
+ {"n":"Burgalhau","p":[1787,2347]},
+ {"n":"Centro de Maragogi","p":[1093,2987],"note":"piscinas naturais de Galés"},
+ {"n":"Camacho","p":[667,3867],"note":"litoral sul, mais tranquilo"}
+],
+"cards":[
+ {"to":"Peroba","xy":[300,250],"names":[["Green Sea Oceanique","Albuquerque Group"]]},
+ {"to":"Antunes","xy":[300,430],"names":[["Lotes Maré e Mirante","Anthai · Axis"]]},
+ {"to":"Burgalhau","xy":[250,640],"names":[["Burgalhau","FAMA"]]},
+ {"to":"Centro de Maragogi","xy":[40,790],"names":[["Quinta das Mangueiras","HSM · Wyndham"]]},
+ {"to":"Camacho","xy":[40,1090],"names":[["NAYA","MMT · Axis"]]}
+],
+"texts":[{"xy":[1040,1000],"t":"Oceano Atlântico","s":22,"w":"m","a":"ra","c":[200,225,235]}],
+"foot1":"Fernando Farias · Consultor imobiliário Hub Nogueira",
+"foot2":"Imagem de satélite. Localização aproximada, por praia."}
