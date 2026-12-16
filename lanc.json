@@ -174,12 +174,12 @@
   "nm": "NAYA",
   "co": "MMT Incorporações · Axis",
   "loc": "Praia do Camacho · Maragogi/AL",
-  "pn": 287000,
+  "pn": 297000,
   "qs": [
    0,
    1
   ],
-  "pt": "a partir de R$ 287 mil",
+  "pt": "a partir de R$ 297 mil",
   "am": [
    "Rooftop com 2 piscinas",
    "Beach club pé na areia",
@@ -224,13 +224,13 @@
   ],
   "cv": "cover/L-NAYA.jpg?v=3",
   "pk": "p/L-NAYA.jpg?v=3",
-  "parc": "R$ 1.323",
+  "parc": "R$ 1.369",
   "sim": {
    "tipo": "obra",
    "opcoes": [
     {
      "n": "Studio (18 a 22 m²)",
-     "v": 287000
+     "v": 297000
     },
     {
      "n": "1 quarto (24 a 26 m²)",
