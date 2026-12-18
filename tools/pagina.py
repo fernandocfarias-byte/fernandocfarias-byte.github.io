@@ -164,18 +164,22 @@ def pronto(slug, cliente, codes):
         if x.get('ip'): vals.append(f'<div><b>{brl(x["ip"])}</b>IPTU/mês</div>')
         if x.get('ano'): vals.append(f'<div><b>{x["ano"]}</b>ano</div>')
         gal = ''.join(f'<img src="{f}" alt="{E(tit)} – foto {k + 1}" loading="lazy">' for k, f in enumerate(fotos))
-        blocos.append(f'''<article class="op"><div class="cap"><p class="n">Opção {i} de {len(codes)}</p><h3>{E(tit)}</h3><p class="sp">{E(local)} · {E(" · ".join(sp))}</p></div>
+        blocos.append(f'''<article class="op"><div class="cap">{f'<p class="n">Opção {i} de {len(codes)}</p>' if len(codes) > 1 else ''}<h3>{E(tit)}</h3><p class="sp">{E(local)} · {E(" · ".join(sp))}</p></div>
 <div class="gal">{gal}</div><div class="vals">{"".join(vals)}</div><p class="lead">{E(limpa_desc(x.get("d")))}</p></article>''')
     bset = ' e '.join(dict.fromkeys(bairros)) if len(set(bairros)) <= 2 else ', '.join(dict.fromkeys(bairros))
     nome1 = cliente.split()[0] if cliente else ''
-    title = f'Opções em {bset} | Fernando Farias'
+    title = (f'Opções em {bset}' if len(codes) > 1 else f'Apartamento em {bset}') + ' | Fernando Farias'
     desc = (f'{len(codes)} imóveis selecionados' if len(codes)>1 else 'Imóvel selecionado') + f' para você em {bset}, com fotos e valores.'
     url = f'https://fernandocfarias-byte.github.io/o/{slug}/'
     h = HEAD.format(title=E(title), desc=E(desc), ogt=E(f'Opções em {bset}' + (f' para {nome1}' if nome1 else '')), ogi=url + (og or ''), css=CSS)
-    top = f'''<header class="top"><div class="wrap"><small style="color:#cfe0dc">Imóveis prontos para morar</small><h1>{E((nome1 + ", separei estas opções") if nome1 else "Opções selecionadas")}</h1>
-<p>{len(codes)} imóveis em {E(bset)} no perfil que você procura. Toque nas fotos para ampliar.</p></div></header><main class="wrap">'''
-    msg = f'Oi, Fernando! Vi as opções em {bset}' + (f' (sou {nome1})' if nome1 else '') + ' e quero saber mais.'
-    foot = ff(h='Gostou de alguma?', p='Me diz qual te interessou que eu passo os detalhes e já organizo a visita.', wa=E(wa(msg)))
+    top = f'''<header class="top"><div class="wrap"><small style="color:#cfe0dc">Imóveis prontos para morar</small><h1>{E(((nome1 + ", separei estas opções") if nome1 else "Opções selecionadas") if len(codes) > 1 else ((nome1 + ", aqui estão todos os detalhes do imóvel") if nome1 else "Detalhes do imóvel"))}</h1>
+<p>{(f"{len(codes)} imóveis em {E(bset)} no perfil que você procura." if len(codes) > 1 else f"Fotos, valores e características do apartamento em {E(bset)}.")} Toque nas fotos para ampliar.</p></div></header><main class="wrap">'''
+    if len(codes) > 1:
+        msg = f'Oi, Fernando! Vi as opções em {bset}' + (f' (sou {nome1})' if nome1 else '') + ' e quero saber mais.'
+        foot = ff(h='Gostou de alguma?', p='Me diz qual te interessou que eu passo os detalhes e já organizo a visita.', wa=E(wa(msg)))
+    else:
+        msg = f'Oi, Fernando! Vi o apartamento em {bset}' + (f' (sou {nome1})' if nome1 else '') + ' e quero combinar a visita.'
+        foot = ff(h='Vamos conhecer pessoalmente?', p='Me chama que eu organizo a visita no melhor horário para você e tiro qualquer dúvida.', wa=E(wa(msg)))
     ops = [dict(n=f"Opção {i}", v=by[(c.upper().replace('S','V',1) if c.upper().startswith('S') else (c.upper() if c.upper().startswith('V') else 'V'+c.upper()))]['v']) for i, c in enumerate(codes, 1)]
     simcfg = json.dumps(dict(tipo='fin', opcoes=ops, taxa=11.19, eMin=20, nota='Estimativa de financiamento bancário com taxa de 11,19% a.a. + TR (referência Caixa SBPE 2026), sem seguros e tarifas. Imóvel usado: entrada mínima de 20%, que pode incluir o FGTS. A taxa final depende da análise de crédito.'), ensure_ascii=False)
     sim = f'<section class="op" id="simulador"><div class="cap"><h3>Simule o financiamento</h3><p class="sp">Escolha o imóvel, a entrada e o prazo.</p></div><div class="simx" style="padding:0 18px 20px" data-cfg=\'{simcfg}\'></div></section><script src="../../assets/sim.js"></script>'
