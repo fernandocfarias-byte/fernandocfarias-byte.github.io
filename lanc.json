@@ -174,12 +174,12 @@
   "nm": "NAYA",
   "co": "MMT Incorporações · Axis",
   "loc": "Praia do Camacho · Maragogi/AL",
-  "pn": 297000,
+  "pn": 287000,
   "qs": [
    0,
    1
   ],
-  "pt": "a partir de R$ 297 mil",
+  "pt": "a partir de R$ 287 mil",
   "am": [
    "Rooftop com 2 piscinas",
    "Beach club pé na areia",
@@ -219,7 +219,7 @@
    ],
    [
     "Tabela",
-    "válida de 10 a 31/12/2026; disponibilidade atualizada em 13/12: 190 unidades (107 studios, 72 de 1 quarto e só 11 frente-mar)"
+    "atualizada em 18/12/2026 (válida até 31/12); 1 studio de 18,25 m² a R$ 287 mil, os demais a partir de R$ 299 mil"
    ]
   ],
   "cv": "cover/L-NAYA.jpg?v=3",
@@ -389,10 +389,10 @@
   "co": "DUE (parceira)",
   "loc": "Praia dos Carneiros · Tamandaré/PE",
   "st": "Lançamento",
-  "pt": "a partir de R$ 437 mil",
-  "pn": 437000,
+  "pt": "a partir de R$ 435 mil",
+  "pn": 435000,
   "f": [
-   "Studios de 24 m²",
+   "Studios de 24 e 35 m²",
    "Praia dos Carneiros",
    "Entrega 2º sem/2030"
   ],
@@ -419,6 +419,10 @@
    [
     "Entrega",
     "2º semestre de 2030"
+   ],
+   [
+    "Tabela",
+    "dezembro/2026: studio 24,48 m² R$ 435 mil; 34,81 m² a partir de R$ 509 mil"
    ]
   ],
   "n": 5,
@@ -670,8 +674,8 @@
   ],
   "c": [
    [
-    "Condição especial (nov/26)",
-    "studio 43 m² por R$ 648 mil"
+    "Condições Especiais (dez/26)",
+    "studio 43,22 m² de R$ 723 mil por R$ 648 mil; 46,12 m² de R$ 722 mil por R$ 683 mil (até 31/12)"
    ]
   ],
   "n": 20,
@@ -706,8 +710,8 @@
    2
   ],
   "st": "Lançamento",
-  "pt": "a partir de R$ 345 mil",
-  "pn": 345000,
+  "pt": "a partir de R$ 357 mil",
+  "pn": 357000,
   "f": [
    "Studio e 2 quartos",
    "24,96 a 79,12 m²",
@@ -723,8 +727,8 @@
   ],
   "c": [
    [
-    "Condição especial (dez/26)",
-    "studio garden 24,96 m²: de R$ 370 mil por R$ 345 mil"
+    "Condições Especiais (dez/26)",
+    "studio 24,96 m² de R$ 376 mil por R$ 357 mil (até 31/12)"
    ],
    [
     "Tabela",
@@ -769,6 +773,10 @@
    "Térreo com piscina privativa"
   ],
   "c": [
+   [
+    "Condições Especiais (dez/26)",
+    "59,67 m² de R$ 1,083 mi por R$ 1,034 mi; 80 m² de R$ 1,395 mi por R$ 1,19 mi (até 31/12)"
+   ],
    [
     "Condição especial (nov/26)",
     "2 quartos 59,67 m² por R$ 1,034 mi"
@@ -817,6 +825,10 @@
   ],
   "c": [
    [
+    "Condições Especiais (dez/26)",
+    "101,83 m² de R$ 1,61 mi por R$ 1,521 mi; 110,29 m² de R$ 1,902 mi por R$ 1,797 mi (até 31/12)"
+   ],
+   [
     "Entrega",
     "previsão 2028"
    ],
@@ -847,8 +859,8 @@
    3
   ],
   "st": "Lançamento",
-  "pt": "a partir de R$ 495 mil",
-  "pn": 495000,
+  "pt": "a partir de R$ 479 mil",
+  "pn": 479000,
   "f": [
    "Studio, 2 e 3 quartos",
    "25,20 a 99,61 m²",
@@ -863,6 +875,10 @@
    "Passeio boulevard"
   ],
   "c": [
+   [
+    "Condições Especiais (dez/26)",
+    "studio 38,58 m² de R$ 534 mil por R$ 479 mil; studio rooftop 51,28 m² de R$ 890 mil por R$ 517 mil (até 31/12)"
+   ],
    [
     "Condição especial (dez/26)",
     "studio rooftop com piscina 51,28 m²: de R$ 890 mil por R$ 495 mil"
@@ -956,6 +972,10 @@
   ],
   "c": [
    [
+    "Condições Especiais (dez/26)",
+    "78,96 m² de R$ 1,899 mi por R$ 1,39 mi; 175,29 m² de R$ 4,377 mi por R$ 3,2 mi (até 31/12)"
+   ],
+   [
     "Condição especial (nov/26)",
     "4 quartos 175,29 m² por R$ 3,262 mi"
    ]
@@ -996,6 +1016,10 @@
    "Serviços de resort"
   ],
   "c": [
+   [
+    "Condições Especiais (dez/26)",
+    "105,71 m² de R$ 2,617 mi por R$ 1,696 mi (até 31/12)"
+   ],
    [
     "Condição especial (nov/26)",
     "105,71 m² por R$ 1,696 mi"
@@ -1040,6 +1064,10 @@
    "Serviços de resort"
   ],
   "c": [
+   [
+    "Condições Especiais (dez/26)",
+    "106,84 m² de R$ 2,462 mi por R$ 1,696 mi; 74,73 m² de R$ 2,424 mi por R$ 1,807 mi (até 31/12)"
+   ],
    [
     "Condição especial (nov/26)",
     "106,84 m² por R$ 1,696 mi"
@@ -2026,6 +2054,10 @@
   "am": [],
   "c": [
    [
+    "Sábado 19/12",
+    "decorado aberto das 9h às 18h (Av. Barreto de Menezes, 519, Piedade), com aprovação na hora"
+   ],
+   [
     "Dezembro",
     "R$ 5 mil de desconto para o cliente até 31/12"
    ],
@@ -2480,6 +2512,10 @@
   "am": [],
   "c": [
    [
+    "Condição de dezembro",
+    "desconto de até 15%; decorado aberto para visitação"
+   ],
+   [
     "Tabela",
     "atualizada com Fernando"
    ],
@@ -2854,6 +2890,10 @@
   "am": [],
   "c": [
    [
+    "Natal Premiado",
+    "até 18% de desconto até o 5º andar e até 10% acima do 10º andar; chaves no início de 2027"
+   ],
+   [
     "Tabela",
     "dezembro/2026 (venda fechada)"
    ],
@@ -3011,8 +3051,8 @@
   "am": [],
   "c": [
    [
-    "Mood Day",
-    "sábado 12/12, a partir das 9h, na obra (Rua Pedro Afonso, 85)"
+    "Entrega",
+    "1º trimestre de 2027"
    ],
    [
     "Tabela",
@@ -3337,6 +3377,10 @@
   "d": "Residencial em Boa Viagem.\n\nApartamentos de 86,41 a 108,50 m², 3 quartos (2 suítes) e sala para 2 ambientes.\n\nPeça a tabela completa e as unidades disponíveis pelo WhatsApp.",
   "am": [],
   "c": [
+   [
+    "Natal Premiado",
+    "última unidade com até 14% de desconto"
+   ],
    [
     "Tabela",
     "atualizada com Fernando"
@@ -4061,16 +4105,16 @@
   "am": [],
   "c": [
    [
+    "Preço de oportunidade (dez/26)",
+    "de R$ 1,49 mi por R$ 1,3 mi; todas as unidades com R$ 130 a 190 mil de desconto, à vista ou financiado"
+   ],
+   [
     "Entrada",
     "sinal, contrato e parcelas em 30 e 60 dias"
    ],
    [
     "Saldo",
     "financiamento ou recursos próprios"
-   ],
-   [
-    "Tabela",
-    "dezembro/2026, preço promocional: 5 unidades de 139,32 m²"
    ],
    [
     "Disponibilidade",
@@ -4165,6 +4209,10 @@
    [
     "Disponibilidade",
     "sujeita a alteração"
+   ],
+   [
+    "Negociação",
+    "até 5% de desconto conforme a forma de pagamento"
    ]
   ],
   "n": 8,
@@ -6063,8 +6111,8 @@
   "co": "VL Construtora",
   "loc": "Nossa Senhora do Ó · Paulista/PE",
   "st": "Lançamento",
-  "pt": "a partir de R$ 284 mil",
-  "pn": 284000,
+  "pt": "a partir de R$ 255 mil",
+  "pn": 255000,
   "f": [
    "2 quartos, 48 m²",
    "Minha Casa Minha Vida"
@@ -6072,6 +6120,10 @@
   "d": "Na Av. Dr. Cláudio José Gueiros Leite, em Nossa Senhora do Ó, Paulista.\n\nApartamentos de 2 quartos com 48 m².\n\nPeça a tabela completa e as unidades disponíveis pelo WhatsApp.",
   "am": [],
   "c": [
+   [
+    "Desconto faixas 1 e 2",
+    "de R$ 284.133 por R$ 255.000"
+   ],
    [
     "Dezembro",
     "1ª parcela do cliente só em janeiro"
@@ -8037,6 +8089,10 @@
   ],
   "d": "Na Av. Dr. José Rufino, 2939, no Barro, Recife.\n\nCondomínio de 4 torres com 13 pavimentos, 6 apartamentos por andar e 2 elevadores por torre. Apartamentos de 2 quartos com 36,55 m² ou 46,08 m² (2 quartos com suíte e varanda). Lazer com piscina, academia, espaço gourmet, salão de festas, área de jogos, playground e espaço baby, praças, pet place e bicicletário. 150 vagas rotativas e 25 vagas para moto.\n\nA 600 m da Estação Barro do metrô, a 750 m do Colégio Imaculada Conceição, a 900 m do novo parque do Barro e a 1,3 km do Mix Mateus. Financiamento pela Caixa (plano associativo), com Morar Bem nas unidades de 36,55 m².",
   "c": [
+   [
+    "Condição de dezembro",
+    "até R$ 15 mil de desconto nas unidades de 46 m²; últimas unidades de 36,55 m² no Morar Bem"
+   ],
    [
     "Dezembro",
     "até R$ 15 mil de desconto nas unidades de 46,08 m²"
