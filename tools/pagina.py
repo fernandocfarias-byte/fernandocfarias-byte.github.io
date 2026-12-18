@@ -84,6 +84,7 @@ HEAD = """<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta na
 
 FOOT = """<section class="cta"><div class="wrap"><h2>{h}</h2><p>{p}</p>
 <a class="btn" href="{wa}">Falar com o Fernando no WhatsApp</a>
+<a class="ig" href="https://www.instagram.com/fernandocfarias.imoveis/" style="display:inline-block;margin:18px 0 6px;color:#F3EDE2;text-decoration:none;border:1px solid rgba(243,237,226,.45);border-radius:999px;padding:10px 20px;font-weight:600">Siga no Instagram: @fernandocfarias.imoveis</a>
 <p class="assin">Fernando Farias · Consultor imobiliário · Hub Nogueira · CRECI-PE 17135-J</p></div></section>
 <a class="flut" href="{wa}" aria-label="Falar no WhatsApp">WhatsApp</a>
 <div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""></div>
@@ -94,7 +95,8 @@ FOOT = """<section class="cta"><div class="wrap"><h2>{h}</h2><p>{p}</p>
 def cta_lanc(nm):
     import urllib.parse as u
     w=lambda m:'https://wa.me/'+WA+'?text='+u.quote(m)
-    return '<section class="cta"><div class="wrap"><h2>Para saber mais, vamos conversar</h2>\n<p>Te apresento o __NM__ em detalhes, com tabela, plantas e uma simulação no valor que cabe no seu planejamento.</p>\n<div class="dois">\n<div><h3>Está em Recife ou região?</h3><p>Venha para uma reunião presencial com a gente na Hub Nogueira, no Center II, em Boa Viagem.</p><a class="btn" href="https://wa.me/5581979134232?text=Oi%2C%20Fernando%21%20Vi%20a%20p%C3%A1gina%20do%20__NMQ__%20e%20quero%20agendar%20uma%20reuni%C3%A3o%20na%20Hub%20Nogueira.">Agendar reunião na Hub</a></div>\n<div><h3>Está em outra cidade?</h3><p>Marcamos uma videochamada rápida para você conhecer o produto sem sair de casa.</p><a class="btn" href="https://wa.me/5581979134232?text=Oi%2C%20Fernando%21%20Vi%20a%20p%C3%A1gina%20do%20__NMQ__%20e%20quero%20agendar%20uma%20videochamada.">Agendar videochamada</a></div>\n</div>\n<p class="assin">Fernando Farias · Consultor imobiliário · Hub Nogueira · CRECI-PE 17135-J</p></div></section>'.replace('__NMQ__', u.quote(nm)).replace('__NM__', E(nm))
+    return '<section class="cta"><div class="wrap"><h2>Para saber mais, vamos conversar</h2>\n<p>Te apresento o __NM__ em detalhes, com tabela, plantas e uma simulação no valor que cabe no seu planejamento.</p>\n<div class="dois">\n<div><h3>Está em Recife ou região?</h3><p>Venha para uma reunião presencial com a gente na Hub Nogueira, no Center II, em Boa Viagem.</p><a class="btn" href="https://wa.me/5581979134232?text=Oi%2C%20Fernando%21%20Vi%20a%20p%C3%A1gina%20do%20__NMQ__%20e%20quero%20agendar%20uma%20reuni%C3%A3o%20na%20Hub%20Nogueira.">Agendar reunião na Hub</a></div>\n<div><h3>Está em outra cidade?</h3><p>Marcamos uma videochamada rápida para você conhecer o produto sem sair de casa.</p><a class="btn" href="https://wa.me/5581979134232?text=Oi%2C%20Fernando%21%20Vi%20a%20p%C3%A1gina%20do%20__NMQ__%20e%20quero%20agendar%20uma%20videochamada.">Agendar videochamada</a></div>\n</div>\n<a class="ig" href="https://www.instagram.com/fernandocfarias.imoveis/" style="display:inline-block;margin:18px 0 6px;color:#F3EDE2;text-decoration:none;border:1px solid rgba(243,237,226,.45);border-radius:999px;padding:10px 20px;font-weight:600">Siga no Instagram: @fernandocfarias.imoveis</a>
+<p class="assin">Fernando Farias · Consultor imobiliário · Hub Nogueira · CRECI-PE 17135-J</p></div></section>'.replace('__NMQ__', u.quote(nm)).replace('__NM__', E(nm))
 
 
 def ff(h,p,wa):
