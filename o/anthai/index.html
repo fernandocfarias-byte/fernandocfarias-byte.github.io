@@ -56,7 +56,9 @@ h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:18px;color:var(--mar)}
 /* lotes */
 .zonas{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
 @media(max-width:700px){.zonas{grid-template-columns:1fr}}
-.zona{background:var(--branco);border-radius:8px;padding:28px;border:1px solid var(--areia2)}
+.zona{background:var(--branco);border-radius:8px;padding:0 0 26px;border:1px solid var(--areia2);overflow:hidden}
+.zona img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:20px}
+.zona h3,.zona p,.zona .valor{padding:0 26px}
 .zona h3{font-size:28px;color:var(--mar);margin-bottom:6px}
 .zona .valor{margin-top:14px;font-weight:700;color:var(--mar2)}
 .foto3d{margin-top:30px;border-radius:8px;overflow:hidden}
@@ -135,11 +137,11 @@ footer a{color:inherit}
     <div class="kicker">Os lotes</div>
     <h2>Perto da praia ou com vista para o mar</h2>
     <div class="zonas">
-      <div class="zona"><h3>Maré</h3><p>Quadras 3 a 15, na parte baixa, perto da entrada e do túnel para a praia.</p><div class="valor">A partir de R$ 359.900 em 60 meses</div></div>
-      <div class="zona"><h3>Mirante</h3><p>Quadras 16 a 27, na parte alta, com vista para o mar por cima dos coqueiros.</p><div class="valor">A partir de R$ 359.000 em 60 meses</div></div>
+      <div class="zona"><img src="img/mare.jpg" alt="Ilustração de lotes com casas na parte baixa do condomínio"><h3>Maré</h3><p>Quadras 3 a 15, na parte baixa, perto da entrada e do túnel para a praia.</p><div class="valor">A partir de R$ 359.900 em 60 meses</div></div>
+      <div class="zona"><img src="img/mirante.jpg" alt="Vista real do alto do terreno, com o mar por cima dos coqueiros"><h3>Mirante</h3><p>Quadras 16 a 27, na parte alta, com vista para o mar por cima dos coqueiros.</p><div class="valor">A partir de R$ 359.000 em 60 meses</div></div>
     </div>
-    <div class="foto3d"><img src="img/lotes3d.jpg" alt="Maquete 3D com os lotes numerados e a metragem de cada um"></div>
-    <p class="nota">Na maquete 3D cada lote aparece com número e metragem, e os vendidos ficam em vermelho. Na videochamada eu te mostro ao vivo quais estão livres.</p>
+    <div class="foto3d"><img src="img/lotes.jpg" alt="Ilustração do condomínio com as casas construídas nos lotes"></div>
+    <p class="nota">Imagens ilustrativas; a foto do Mirante é a vista real do alto do terreno. Na maquete 3D da incorporadora cada lote aparece com número e metragem, e os vendidos ficam em vermelho. Na videochamada eu te mostro ao vivo quais estão livres.</p>
 
     <table>
       <tr><th>Lote</th><th>60x</th><th>90x</th><th>120x</th></tr>
