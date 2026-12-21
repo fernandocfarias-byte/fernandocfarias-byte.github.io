@@ -87,10 +87,10 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--gris)}
 <tbody>
 <tr><td>Playa</td><td>Peroba</td><td>Camacho</td><td>Antunes</td></tr>
 <tr><td>Empresa</td><td>Albuquerque</td><td>Axis y MMT</td><td>DUE</td></tr>
-<tr><td>Desde</td><td><b>≈ USD 53.400</b><br><small>R$ 304.528</small></td><td><b>≈ USD 52.100</b><br><small>R$ 297 mil</small></td><td><b>≈ USD 48.300</b><br><small>R$ 275.400 al contado</small></td></tr>
+<tr><td>Desde</td><td><b>≈ USD 51.000</b><br><small>R$ 290.429, plan inversor</small></td><td><b>≈ USD 52.100</b><br><small>R$ 297 mil</small></td><td><b>≈ USD 48.300</b><br><small>R$ 275.400 al contado</small></td></tr>
 <tr><td>Tamaños</td><td>17 m² a 165 m²</td><td>18 m² a 36 m²</td><td>24,48 m²</td></tr>
 <tr><td>Entrega</td><td>nov/2030 y nov/2031</td><td>sep/2030</td><td>Sin fecha (proyecto no lanzado)</td></tr>
-<tr><td>Pago</td><td>Seña 10%, cuotas durante la obra, 50% a la entrega</td><td>Anticipo 15%, 48 cuotas mensuales + 8 semestrales durante la obra, 45% a la entrega</td><td>Contado o hasta 24 cuotas fijas, sin anticipo</td></tr>
+<tr><td>Pago</td><td>Inversor: seña 10% + 11 cuotas. En obra (desde R$ 406.515): seña 10%, cuotas y 50% a la entrega</td><td>Anticipo 15%, 48 cuotas mensuales + 8 semestrales durante la obra, 45% a la entrega</td><td>Contado o hasta 24 cuotas fijas, sin anticipo</td></tr>
 <tr><td>Expensas (estimadas)</td><td>R$ 45 a 50 por m²</td><td>Estudio R$ 400–450 · 1 dorm. R$ 500–650</td><td>A confirmar</td></tr>
 </tbody></table></div>
 </section>
@@ -109,7 +109,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--gris)}
 <div class="thumbs" data-thumbs="gs"></div>
 
 <div class="kv">
-<div><small>Desde</small><b>≈ USD 53.400</b><small>R$ 304.528</small></div>
+<div><small>Desde</small><b>≈ USD 51.000</b><small>R$ 290.429, plan inversor</small></div>
 <div><small>Entrega Torre Atlântico</small><b>nov/2030</b></div>
 <div><small>Entrega Torre Índico</small><b>nov/2031</b></div>
 <div><small>Expensas estimadas</small><b>R$ 45–50/m²</b></div>
@@ -136,11 +136,11 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--gris)}
 <h3>Simulá tu pago</h3>
 <div class="sim" id="sim-gs">
 <label for="gs-precio">Valor de la unidad: <span id="gs-precio-v"></span></label>
-<input type="range" id="gs-precio" min="304528" max="1200000" step="1000" value="304528">
+<input type="range" id="gs-precio" min="406515" max="1200000" step="1" value="406515">
 <label style="margin-top:14px">Tabla</label>
 <div class="seg" role="group" aria-label="Tabla">
-<button type="button" data-t="inc" aria-pressed="true">Incorporación (seña facilitada)</button>
-<button type="button" data-t="inv" aria-pressed="false">Inversor (5% de descuento)</button>
+<button type="button" data-t="inc" aria-pressed="true">Incorporación (cuotas durante la obra)</button>
+<button type="button" data-t="inv" aria-pressed="false">Inversor (pago corto, menor precio)</button>
 </div>
 <div class="rows" id="gs-rows"></div>
 <p class="note" id="gs-nota"></p>
@@ -217,11 +217,11 @@ function show(i){gi=(i+G.length)%G.length;gal.querySelector('img').src=G[gi][0];
 gal.querySelector('.prev').onclick=()=>show(gi-1);gal.querySelector('.next').onclick=()=>show(gi+1);show(0);
 // GS simulator
 let tabla='inc';const pr=document.getElementById('gs-precio');
-document.querySelectorAll('#sim-gs .seg button').forEach(b=>b.onclick=()=>{tabla=b.dataset.t;document.querySelectorAll('#sim-gs .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));gs()});
+document.querySelectorAll('#sim-gs .seg button').forEach(b=>b.onclick=()=>{tabla=b.dataset.t;document.querySelectorAll('#sim-gs .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));pr.min=tabla==='inc'?406515:290429;pr.value=pr.min;gs()});
 function row(a,v,s){return `<div><span>${a}${s?'<br><small>'+s+'</small>':''}</span><span>${usd(v)}<br><small>${brl(v)}</small></span></div>`}
 function gs(){const p=+pr.value;document.getElementById('gs-precio-v').textContent=usd(p)+' ('+brl(p)+')';const r=document.getElementById('gs-rows');
-if(tabla==='inc'){r.innerHTML=row('Seña al firmar (5%)',p*.05)+row('A 30 días (2,5%)',p*.025)+row('A 60 días (2,5%)',p*.025)+row('Cuotas mensuales (20%)',p*.2,'total, repartido durante la obra')+row('Cuotas intercaladas (20%)',p*.2,'total, repartido durante la obra')+row('A la entrega (50%)',p*.5);document.getElementById('gs-nota').textContent='Para compradores del exterior no hace falta financiamiento bancario: el 50% se paga a la entrega. La cantidad de cuotas depende del mes de firma; te la confirmo en la videollamada.';}
-else{const d=p*.95;r.innerHTML=row('Valor con 5% de descuento',d)+row('Ahorro',p-d);document.getElementById('gs-nota').textContent='En la tabla inversor el flujo sigue la tabla de la constructora (cada tabla tiene su cantidad de meses). Te armo el detalle con la unidad elegida.';}}
+if(tabla==='inc'){r.innerHTML=row('Seña al firmar (10%)',p*.1)+row('2 pagos iniciales, a 30 y 60 días',p*.025,'cada uno')+row('58 cuotas mensuales',p*.175/58,'cada una')+row('9 cuotas semestrales',p*.175/9,'cada una')+row('A la entrega (50%)',p*.5);document.getElementById('gs-nota').textContent='Ejemplo con la Torre Índico, tabla de dic/2026 (en la Torre Atlântico son 46 mensuales y 8 semestrales). Valores aproximados. Para compradores del exterior no hace falta financiamiento bancario: el 50% se paga a la entrega.';}
+else{r.innerHTML=row('Seña (10%)',p*.1)+row('Saldo en 11 cuotas mensuales',p*.9,'total, desde ene/2027');document.getElementById('gs-nota').textContent='Ejemplo con la Torre Índico, tabla inversor de dic/2026. En la Torre Atlântico: seña del 20% + 4 cuotas mensuales, estudios desde R$ 319.059. Te armo el detalle con la unidad elegida.';}}
 pr.oninput=gs;gs();
 // DUE
 const DUE={0:[1,275400,275400],6:[6,47522,285132],12:[12,24471,293652],24:[24,12966,311184]};

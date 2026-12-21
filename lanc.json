@@ -118,7 +118,7 @@
   "nm": "Green Sea Oceanique",
   "co": "Albuquerque Group",
   "loc": "Peroba · Maragogi/AL",
-  "pn": null,
+  "pn": 290429,
   "n": 13,
   "lc": "Maragogi",
   "reg": "Alagoas",
@@ -135,7 +135,7 @@
   "cv": "cover/L-OCEANIQUE.jpg",
   "pk": "p/L-OCEANIQUE.jpg",
   "st": "Pré-lançamento",
-  "pt": "Valores sob consulta",
+  "pt": "a partir de R$ 290 mil",
   "am": [
    "Frente-mar",
    "Praia artificial",
@@ -148,15 +148,35 @@
    "5 complexos de piscinas e praia artificial",
    "Do studio à cobertura Sky Pool de 3 suítes"
   ],
-  "d": "Complexo de flats frente-mar em Peroba, Maragogi (AL), na Rodovia AL-101 Norte, a 17 km do aeroporto Enseada dos Corais. São 13,8 hectares com 1.515 flats em seis torres (Atlântico Norte e Sul, Pacífico, Índico Norte e Sul e Ártico), mais o Oceanique Mall, com 23 lojas, e o Green Sea Experience, ligados às torres por um túnel sob a rodovia.\n\nLazer de resort: 5 complexos de piscinas (com correnteza, bar molhado e cascata), praia artificial, beach club, rooftop, spa, sauna, academia com vista para o mar, Parque dos Coqueirais e Parque dos Manguezais com pontes de madeira, quadras, concha acústica e circulação interna com carrinhos de golfe.\n\nTipologias: studio, studio garden, 1 quarto, 2 quartos garden e coberturas Sky Pool com 3 suítes.\n\nPré-lançamento. Peça valores e condições pelo WhatsApp.",
+  "d": "Complexo de flats frente-mar em Peroba, Maragogi (AL), na Rodovia AL-101 Norte, a 17 km do aeroporto Enseada dos Corais. São 13,8 hectares com 1.515 flats em seis torres (Atlântico Norte e Sul, Pacífico, Índico Norte e Sul e Ártico), mais o Oceanique Mall, com 23 lojas, e o Green Sea Experience, ligados às torres por um túnel sob a rodovia.\n\nLazer de resort: 5 complexos de piscinas (com correnteza, bar molhado e cascata), praia artificial, beach club, rooftop, spa, sauna, academia com vista para o mar, Parque dos Coqueirais e Parque dos Manguezais com pontes de madeira, quadras, concha acústica e circulação interna com carrinhos de golfe.\n\nTipologias: studio, studio garden, 1 quarto, 2 quartos garden e coberturas Sky Pool com 3 suítes.\n\nPré-lançamento. Tabelas de dezembro/2026: studios a partir de R$ 290 mil no plano investidor (pagamento curto) e a partir de R$ 407 mil no plano parcelado durante a obra. Entrega prevista: Torre Atlântico em nov/2030, Torre Índico em nov/2031.",
   "c": [
    [
-    "Material",
-    "pré-book v5 (out/2026)"
+    "Plano investidor (menor valor)",
+    "Torre Índico: sinal de 10% + 11 mensais a partir de jan/2027. Torre Atlântico: sinal de 20% + 4 mensais"
    ],
    [
-    "Valores",
-    "sob consulta"
+    "Plano incorporação (parcelado na obra)",
+    "Torre Índico: sinal de 10%, 2 parcelas iniciais (30 e 60 dias), 58 mensais, 9 semestrais e 50% nas chaves. Torre Atlântico: mesmo formato, com 46 mensais e 8 semestrais"
+   ],
+   [
+    "Valores no plano investidor",
+    "studio a partir de R$ 290 mil; studio garden a partir de R$ 374 mil; 1 quarto a partir de R$ 521 mil; 2 quartos a partir de R$ 762 mil"
+   ],
+   [
+    "Valores no plano incorporação",
+    "studio a partir de R$ 407 mil (Índico) e R$ 449 mil (Atlântico); 1 quarto a partir de R$ 739 mil"
+   ],
+   [
+    "Entrega prevista",
+    "Atlântico nov/2030; Índico nov/2031; Ártico nov/2032"
+   ],
+   [
+    "Condomínio estimado",
+    "R$ 45 a 50 por m²"
+   ],
+   [
+    "Tabela",
+    "dezembro/2026"
    ]
   ],
   "vd": "v/green-sea-oceanique.mp4"
