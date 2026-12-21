@@ -88,6 +88,7 @@ footer{padding:34px 0 110px;color:var(--muted);font-size:.9rem}
 .sticky{position:fixed;left:14px;right:14px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:20;display:none}
 .sticky a{display:flex;justify-content:center;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;padding:16px;border-radius:999px;box-shadow:0 14px 35px rgba(0,0,0,.28)}
 @media(max-width:820px){.compare,.steps{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.gallery,.split,.project{grid-template-columns:1fr}.project .ph{min-height:250px}section{padding:52px 0}.sticky{display:block}.hero{min-height:88svh}}
+@media (max-width:640px){.table thead,.table tr:has(th){display:none}.table,.table tbody,.table tr,.table td{display:block;width:100%}.table tr{border-bottom:1px solid var(--line);padding:10px 0}.table td{border:0;padding:4px 0}.table td:first-child{font-weight:700;padding-bottom:6px}.table td[data-label]{display:flex;justify-content:space-between;gap:12px;text-align:right}.table td[data-label]::before{content:attr(data-label);color:var(--muted);text-align:left;font-weight:400}.table td small{display:block}}
 </style>
 </head>
 <body>
@@ -224,10 +225,10 @@ footer{padding:34px 0 110px;color:var(--muted);font-size:.9rem}
 <p>Lanzado el 10/12, sobre la arena, con proyecto de Sóter Arquitectos y a 7 minutos del nuevo aeropuerto: 327 unidades en 2 torres, studios desde 18 m², 1 dormitorio con balcón de 24,5 m² y unidades frente al mar de 30 a 36 m². Rooftop que une las torres con 2 piscinas, beach club exclusivo, gimnasio, spa y espacio gourmet. Se puede comprar amoblado por FINGER; en las primeras 50 unidades vendidas, los muebles son gratis.</p>
 <p><b>Entrega prevista:</b> septiembre de 2030</p>
 <table class="table"><tr><th></th><th>Studio</th><th>1 dormitorio</th><th>Frente al mar</th></tr>
-<tr><td>Desde</td><td>R$ 297.000<br>≈ USD 52.110</td><td>R$ 417.000<br>≈ USD 73.160</td><td>R$ 645.000<br>≈ USD 113.150</td></tr>
-<tr><td>Anticipo 15%</td><td>USD 7.820</td><td>USD 10.970</td><td>USD 16.970</td></tr>
-<tr><td>48 cuotas</td><td>USD 240/mes</td><td>USD 340/mes</td><td>USD 520/mes</td></tr>
-<tr><td>8 semestrales</td><td>USD 1.160</td><td>USD 1.630</td><td>USD 2.530</td></tr><tr><td>En la entrega (45%)</td><td>USD 23.450</td><td>USD 32.920</td><td>USD 50.920</td></tr></table>
+<tr><td>Desde</td><td data-label="Studio">R$ 297.000<br>≈ USD 52.110</td><td data-label="1 dormitorio">R$ 417.000<br>≈ USD 73.160</td><td data-label="Frente al mar">R$ 645.000<br>≈ USD 113.150</td></tr>
+<tr><td>Anticipo 15%</td><td data-label="Studio">USD 7.820</td><td data-label="1 dormitorio">USD 10.970</td><td data-label="Frente al mar">USD 16.970</td></tr>
+<tr><td>48 cuotas</td><td data-label="Studio">USD 240/mes</td><td data-label="1 dormitorio">USD 340/mes</td><td data-label="Frente al mar">USD 520/mes</td></tr>
+<tr><td>8 semestrales</td><td data-label="Studio">USD 1.160</td><td data-label="1 dormitorio">USD 1.630</td><td data-label="Frente al mar">USD 2.530</td></tr><tr><td>En la entrega (45%)</td><td data-label="Studio">USD 23.450</td><td data-label="1 dormitorio">USD 32.920</td><td data-label="Frente al mar">USD 50.920</td></tr></table>
 <p class="note">Tabla válida del 10 al 31/12/2026, directo con la desarrolladora, ajuste por INCC hasta la entrega. Expensas estimadas: studio R$ 400–450; 1 dormitorio R$ 500–650.</p>
 <a class="btn wa" href="https://wa.me/5581979134232?text=Hola%20Fernando%2C%20quiero%20saber%20m%C3%A1s%20del%20NAYA">Quiero más detalles del NAYA</a>
 </div></article>
@@ -237,9 +238,9 @@ footer{padding:34px 0 110px;color:var(--muted);font-size:.9rem}
 <p>Home resort frente al mar: 1.515 flats en 14 hectáreas, entregados amoblados y decorados, con administración hotelera para el alquiler turístico cuando no estás. Más de 5.400 m² frente al mar: beach club, playa artificial, piscina con corriente y sky pool. Estudios de 17 a 24 m² hasta 3 suites de 161 a 165 m².</p>
 <p><b>Entrega prevista:</b> Torre Atlântico nov/2030 · Torre Índico nov/2031</p>
 <table class="table"><tr><th>Plan</th><th>Desde</th><th>Cómo arranca</th></tr>
-<tr><td>Inversor, Torre Índico</td><td>R$ 290.429<br>≈ USD 50.952</td><td>Seña 10% + 11 cuotas desde ene/2027</td></tr>
-<tr><td>Inversor, Torre Atlântico</td><td>R$ 319.059<br>≈ USD 55.975</td><td>Seña 20% + 4 cuotas</td></tr>
-<tr><td>En cuotas, Torre Índico</td><td>R$ 406.515<br>≈ USD 71.318</td><td>Seña 10%, 58 cuotas de ≈ USD 215, 50% a la entrega</td></tr></table>
+<tr><td>Inversor, Torre Índico</td><td data-label="Desde">R$ 290.429<br>≈ USD 50.952</td><td data-label="Cómo arranca">Seña 10% + 11 cuotas desde ene/2027</td></tr>
+<tr><td>Inversor, Torre Atlântico</td><td data-label="Desde">R$ 319.059<br>≈ USD 55.975</td><td data-label="Cómo arranca">Seña 20% + 4 cuotas</td></tr>
+<tr><td>En cuotas, Torre Índico</td><td data-label="Desde">R$ 406.515<br>≈ USD 71.318</td><td data-label="Cómo arranca">Seña 10%, 58 cuotas de ≈ USD 215, 50% a la entrega</td></tr></table>
 <p class="note">Tablas de dic/2026. La simulación con la unidad elegida te la armo en la videollamada.</p>
 <a class="btn wa" href="https://wa.me/5581979134232?text=Hola%20Fernando%2C%20quiero%20saber%20m%C3%A1s%20del%20Green%20Sea%20Oceanique">Quiero más detalles del Green Sea</a>
 </div></article>
@@ -272,9 +273,9 @@ footer{padding:34px 0 110px;color:var(--muted);font-size:.9rem}
 <p>Estudios de 24,48 m² vecinos de la Anttunina Pousada &amp; Spa. Pago directo con DUE, sin anticipo, en cuotas fijas y sin ajuste; la primera vence 30 días después de la firma.</p>
 <p><b>Importante, sin letra chica:</b> el proyecto todavía no fue lanzado y no tiene fecha de entrega. En esta etapa el ingreso es por un contrato de mutuo con DUE, que es una inversión financiera, no la compra de una unidad terminada. Te explico los detalles y los riesgos en la videollamada antes de que decidas.</p>
 <table class="table"><tr><th>Forma</th><th>Cuota</th><th>Total</th></tr>
-<tr><td>Al contado</td><td>—</td><td>R$ 275.400 ≈ USD 48.316</td></tr>
-<tr><td>12 meses</td><td>12 × ≈ USD 4.293</td><td>≈ USD 51.518</td></tr>
-<tr><td>24 meses</td><td>24 × ≈ USD 2.275</td><td>≈ USD 54.594</td></tr></table>
+<tr><td>Al contado</td><td data-label="Cuota">—</td><td data-label="Total">R$ 275.400 ≈ USD 48.316</td></tr>
+<tr><td>12 meses</td><td data-label="Cuota">12 × ≈ USD 4.293</td><td data-label="Total">≈ USD 51.518</td></tr>
+<tr><td>24 meses</td><td data-label="Cuota">24 × ≈ USD 2.275</td><td data-label="Total">≈ USD 54.594</td></tr></table>
 <a class="btn wa" href="https://wa.me/5581979134232?text=Hola%20Fernando%2C%20quiero%20saber%20m%C3%A1s%20de%20los%20estudios%20en%20Antunes">Quiero más detalles de Antunes</a>
 </div></article>
 
