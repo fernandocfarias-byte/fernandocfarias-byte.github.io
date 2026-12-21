@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthai · Praia de Antunes, Maragogi | Fernando Farias</title>
+<meta name="description" content="Condomínio de lotes na Praia de Antunes, Maragogi. Beach Club, túnel até a praia e lotes a partir de R$ 359 mil.">
+<meta property="og:title" content="Anthai · seu lote na Praia de Antunes">
+<meta property="og:description" content="Condomínio com Beach Club e acesso à praia por túnel. Lotes a partir de R$ 359 mil, direto com a incorporadora.">
+<meta property="og:image" content="https://fernandocfarias-byte.github.io/o/anthai/img/vista.jpg?v=1">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--mar:#0f3d38;--mar2:#164f48;--areia:#f3ece0;--areia2:#e6dbc8;--tinta:#1d2b29;--sol:#c8a46a;--branco:#fffdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--tinta);background:var(--areia);line-height:1.6;font-size:17px}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.15}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+/* hero */
+.hero{position:relative;min-height:92vh;color:var(--branco);display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,35,32,.15) 30%,rgba(10,35,32,.85))}
+.hero .wrap{position:relative;z-index:1;padding-bottom:9vh}
+.marca{font-family:Marcellus,serif;letter-spacing:.35em;font-size:15px;opacity:.9}
+.hero h1{font-size:clamp(40px,7vw,78px);margin:14px 0 16px;max-width:13ch}
+.hero p{font-size:19px;max-width:34ch;opacity:.92}
+.preco{display:inline-flex;gap:10px;align-items:baseline;margin-top:26px;background:rgba(255,253,248,.14);backdrop-filter:blur(6px);border:1px solid rgba(255,253,248,.35);border-radius:40px;padding:10px 22px}
+.preco b{font-size:24px;font-weight:700}
+/* sections */
+section{padding:84px 0}
+.kicker{color:var(--mar2);font-weight:700;font-size:14px;margin-bottom:10px}
+h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:18px;color:var(--mar)}
+.lead{max-width:60ch;font-size:18px}
+.fatos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--areia2);margin-top:40px;border:1px solid var(--areia2)}
+.fatos div{background:var(--branco);padding:24px}
+.fatos b{display:block;font-family:Marcellus,serif;font-size:30px;color:var(--mar);font-weight:400}
+/* galeria */
+.galeria{display:grid;grid-template-columns:2fr 1fr;grid-auto-rows:260px;gap:10px;margin-top:34px}
+.galeria figure{position:relative;overflow:hidden;border-radius:6px}
+.galeria img{width:100%;height:100%;object-fit:cover}
+.galeria figcaption{position:absolute;left:14px;bottom:12px;color:#fff;font-size:14px;font-weight:500;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.galeria .alto{grid-row:span 2}
+@media(max-width:700px){.galeria{grid-template-columns:1fr;grid-auto-rows:220px}.galeria .alto{grid-row:span 1}}
+/* mapa */
+.escuro{background:var(--mar);color:var(--areia)}
+.escuro h2{color:var(--branco)}
+.escuro .kicker{color:var(--sol)}
+.mapa img{width:100%;min-height:280px;object-fit:cover}
+.mapa{margin-top:34px;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.15)}
+.pontos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:30px}
+.pontos div{border-top:1px solid rgba(243,236,224,.3);padding-top:14px}
+.pontos b{color:var(--branco);display:block;margin-bottom:4px}
+/* lotes */
+.zonas{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+@media(max-width:700px){.zonas{grid-template-columns:1fr}}
+.zona{background:var(--branco);border-radius:8px;padding:28px;border:1px solid var(--areia2)}
+.zona h3{font-size:28px;color:var(--mar);margin-bottom:6px}
+.zona .valor{margin-top:14px;font-weight:700;color:var(--mar2)}
+.foto3d{margin-top:30px;border-radius:8px;overflow:hidden}
+.nota{font-size:14px;opacity:.75;margin-top:10px}
+/* tabela */
+table{width:100%;border-collapse:collapse;margin-top:26px;background:var(--branco);border-radius:8px;overflow:hidden}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--areia2)}
+@media(max-width:700px){th,td{padding:12px 8px;font-size:15px}}
+th{background:var(--mar);color:var(--areia);font-weight:500;font-size:15px}
+td small{display:block;opacity:.7}
+.parcela{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin-top:30px;background:var(--branco);border:1px solid var(--areia2);border-radius:8px;padding:28px}
+.parcela .grande{font-family:Marcellus,serif;font-size:54px;color:var(--mar);line-height:1}
+.parcela ul{list-style:none;font-size:15px}
+.parcela li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--areia2);padding:6px 0}
+@media(max-width:700px){.parcela{grid-template-columns:1fr}}
+/* cta */
+.cta{text-align:center}
+.cta p{max-width:46ch;margin:0 auto}
+.btn{display:inline-block;margin-top:28px;background:#1f8f5f;color:#fff;text-decoration:none;font-weight:700;padding:16px 30px;border-radius:40px;font-size:17px}
+.btn:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+footer{padding:30px 0 40px;font-size:14px;text-align:center;opacity:.8}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="img/vista.jpg" alt="Vista aérea do condomínio Anthai entre os morros e coqueiros da Praia de Antunes">
+  <div class="wrap">
+    <div class="marca">ANTHAI · PRAIA DE ANTUNES</div>
+    <h1>Seu lote no litoral de Maragogi</h1>
+    <p>Condomínio com Beach Club, área verde e acesso à praia por um túnel exclusivo.</p>
+    <div class="preco"><span>Lotes a partir de</span><b>R$ 359 mil</b></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">O condomínio</div>
+    <h2>Para construir a sua casa de praia do seu jeito</h2>
+    <p class="lead">O Anthai é o primeiro lançamento da parceria do Grupo CVM com o cantor e empresário Gusttavo Lima, com a Axis na comercialização. São cerca de 40 hectares na Praia de Antunes, uma das praias mais bonitas de Alagoas, com mais de 123 mil m² de área verde.</p>
+    <div class="fatos">
+      <div><b>495</b>lotes residenciais</div>
+      <div><b>40 ha</b>de condomínio</div>
+      <div><b>Túnel</b>privativo até a praia</div>
+      <div><b>60 a 120</b>meses para pagar</div>
+    </div>
+    <div class="galeria">
+      <figure class="alto"><img src="img/piscina.jpg" alt="Piscina do Beach Club"><figcaption>Beach Club</figcaption></figure>
+      <figure><img src="img/portaria.jpg" alt="Portaria do condomínio"><figcaption>Portaria</figcaption></figure>
+      <figure><img src="img/praia.jpg" alt="Acesso à praia"><figcaption>Acesso à praia</figcaption></figure>
+      <figure><img src="img/praca.jpg" alt="Praça com café e carrinho elétrico"><figcaption>Praça e carrinhos elétricos</figcaption></figure>
+      <figure><img src="img/spa.jpg" alt="Área de piscinas com cabanas"><figcaption>Piscinas com cabanas</figcaption></figure>
+    </div>
+    <p class="nota">Imagens ilustrativas da incorporadora.</p>
+  </div>
+</section>
+
+<section class="escuro">
+  <div class="wrap">
+    <div class="kicker">Onde fica</div>
+    <h2>Da porta de casa até a areia, sem atravessar a pista</h2>
+    <p class="lead">O condomínio fica do lado de dentro da AL-101. Um túnel passa por baixo da rodovia e leva ao Boulevard Anthai, que chega direto na praia.</p>
+    <div class="mapa"><img src="img/mapa3d.jpg" alt="Maquete 3D vista de cima: quadras do condomínio, AL-101, túnel e boulevard até o mar"></div>
+    <div class="pontos">
+      <div><b>Túnel sob a AL-101</b>Passagem exclusiva dos moradores até o lado da praia.</div>
+      <div><b>Boulevard Anthai</b>Caminho do túnel até a areia da Praia de Antunes.</div>
+      <div><b>Beach Club</b>No centro do condomínio, perto das portarias.</div>
+    </div>
+    <p class="nota">Maquete 3D da incorporadora sobre o terreno real. Entorno aproximado.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Os lotes</div>
+    <h2>Perto da praia ou com vista para o mar</h2>
+    <div class="zonas">
+      <div class="zona"><h3>Maré</h3><p>Quadras 3 a 15, na parte baixa, perto da entrada e do túnel para a praia.</p><div class="valor">A partir de R$ 359.900 em 60 meses</div></div>
+      <div class="zona"><h3>Mirante</h3><p>Quadras 16 a 27, na parte alta, com vista para o mar por cima dos coqueiros.</p><div class="valor">A partir de R$ 359.000 em 60 meses</div></div>
+    </div>
+    <div class="foto3d"><img src="img/lotes3d.jpg" alt="Maquete 3D com os lotes numerados e a metragem de cada um"></div>
+    <p class="nota">Na maquete 3D cada lote aparece com número e metragem, e os vendidos ficam em vermelho. Na videochamada eu te mostro ao vivo quais estão livres.</p>
+
+    <table>
+      <tr><th>Lote</th><th>60x</th><th>90x</th><th>120x</th></tr>
+      <tr><td>Maré<small>quadras 3 a 15</small></td><td>R$ 359,9 mil</td><td>R$ 395 mil</td><td>R$ 435 mil</td></tr>
+      <tr><td>Mirante<small>quadras 16 a 27</small></td><td>R$ 359 mil</td><td>R$ 390 mil</td><td>R$ 435 mil</td></tr>
+    </table>
+    <p class="nota">Valores iniciais, tabela de dezembro/2026. Cada lote tem o seu valor.</p>
+
+    <div class="parcela">
+      <div><div class="kicker">Exemplo: lote Maré em 60 meses</div><div class="grande">R$ 3.419</div>por mês</div>
+      <ul>
+        <li><span>Sinal (Pix, 1%)</span><span>R$ 3.599</span></li>
+        <li><span>Contrato (9%)</span><span>R$ 32.391</span></li>
+        <li><span>30 e 60 dias (2% cada)</span><span>2 × R$ 7.198</span></li>
+        <li><span>60 mensais</span><span>R$ 3.419,05</span></li>
+        <li><span>10 intercaladas</span><span>R$ 6.838,10</span></li>
+        <li><span>Início da obra (10%)</span><span>R$ 35.990</span></li>
+      </ul>
+    </div>
+    <p class="nota">Pagamento direto com a incorporadora. No plano de 120 meses, a mensal começa em R$ 2.066. Correção pelo INCC até a entrega e IGPM + 0,78% depois. Valores sujeitos a alteração e à disponibilidade.</p>
+  </div>
+</section>
+
+<section class="escuro cta">
+  <div class="wrap">
+    <h2>Quer escolher o seu lote?</h2>
+    <p>Numa videochamada rápida eu abro a maquete 3D, mostro os lotes livres e o caminho até a praia.</p>
+    <a class="btn" href="https://wa.me/5581979134232?text=Ol%C3%A1%20Fernando%2C%20vi%20a%20p%C3%A1gina%20do%20Anthai%20e%20quero%20ver%20os%20lotes%20livres">Marcar a videochamada</a>
+  </div>
+</section>
+
+<footer>
+  Fernando Cavalcanti Farias · Consultor imobiliário · Hub Nogueira<br>
+  <a href="https://www.instagram.com/fernandocfarias.imoveis/">@fernandocfarias.imoveis</a>
+</footer>
+</body>
+</html>
