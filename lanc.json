@@ -5031,22 +5031,34 @@
   "nm": "Vivant Residence",
   "co": "Rio Ave",
   "loc": "Recife/PE",
-  "st": "Consulte disponibilidade",
-  "pt": "Valores sob consulta",
+  "st": "Pronto para morar",
+  "pt": "a partir de R$ 847.910",
   "pn": null,
   "f": [
    "Rio Ave"
   ],
-  "d": "Vivant Residence, da Rio Ave.\n\nPeça a tabela completa e as unidades disponíveis pelo WhatsApp.",
+  "d": "Vivant Residence, da Rio Ave. Empreendimento entregue, pronto para morar.\n\nUnidades disponíveis (tabela de dezembro/2026): de 45 m² a 86 m² de área total, com valores de R$ 847.910 a R$ 1.624.253.\n\nPeça a planta e a unidade que mais combina com você pelo WhatsApp.",
   "am": [],
   "c": [
    [
-    "Tabela",
-    "atualizada com Fernando"
+    "Sinal",
+    "15% na assinatura"
+   ],
+   [
+    "Segundo sinal",
+    "15% em 30 dias"
+   ],
+   [
+    "Chaves",
+    "70% em 60 dias"
+   ],
+   [
+    "Situação",
+    "Empreendimento entregue, pronto para uso"
    ],
    [
     "Disponibilidade",
-    "sujeita a alteração"
+    "sujeita a alteração pela construtora"
    ]
   ],
   "n": 8,
@@ -5058,7 +5070,8 @@
    "Apartamento na cidade"
   ],
   "qs": [],
-  "ph": false
+  "ph": false,
+  "preco_dest": true
  },
  {
   "k": "L-HOA",
