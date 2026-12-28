@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Transcrever</title><meta name="robots" content="noindex"></head>
+<body style="font-family:sans-serif;padding:16px">
+<h1>Transcrever áudio</h1>
+<div id="st">aguardando áudio…</div>
+<pre id="out" style="white-space:pre-wrap"></pre>
+<script type="module">
+import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.3.3';
+env.allowLocalModels = false;
+const st = document.getElementById('st'), out = document.getElementById('out');
+let asrP = null;
+const getAsr = () => asrP ||= pipeline('automatic-speech-recognition', 'onnx-community/whisper-small', { dtype: 'q8', progress_callback: p => { if (p.status === 'progress') st.textContent = 'baixando modelo ' + (p.file||'') + ' ' + Math.round(p.progress||0) + '%'; } });
+window._asrReady = false;
+getAsr().then(() => { window._asrReady = true; st.textContent = 'modelo pronto'; }).catch(e => st.textContent = 'erro modelo ' + e);
+async function run(buf, nome) {
+  st.textContent = 'decodificando ' + nome;
+  const ctx = new OfflineAudioContext(1, 16000 * 600, 16000);
+  const ab = await new AudioContext({ sampleRate: 16000 }).decodeAudioData(buf);
+  const pcm = ab.getChannelData(0);
+  st.textContent = 'transcrevendo ' + nome;
+  const asr = await getAsr();
+  const r = await asr(pcm, { language: 'portuguese', task: 'transcribe', chunk_length_s: 30, stride_length_s: 5 });
+  out.textContent += '[' + nome + '] ' + r.text.trim() + '\n';
+  st.textContent = 'pronto ' + nome;
+}
+window.addEventListener('message', async e => {
+  try { const d = e.data; if (!d || !d.audio) return; await run(await d.audio.arrayBuffer(), d.nome || 'audio'); }
+  catch (err) { st.textContent = 'erro ' + err; }
+});
+if (window.opener) window.opener.postMessage({ transcritorPronto: true }, '*');
+</script>
+</body></html>
