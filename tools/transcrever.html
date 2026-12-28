@@ -12,7 +12,7 @@ let asrP = null;
 const getAsr = () => asrP ||= pipeline('automatic-speech-recognition', 'onnx-community/whisper-small', { dtype: 'q8', progress_callback: p => { if (p.status === 'progress') st.textContent = 'baixando modelo ' + (p.file||'') + ' ' + Math.round(p.progress||0) + '%'; } });
 window._asrReady = false;
 getAsr().then(() => { window._asrReady = true; st.textContent = 'modelo pronto'; }).catch(e => st.textContent = 'erro modelo ' + e);
-async function run(buf, nome) {
+async function run(buf, nome, src) {
   st.textContent = 'decodificando ' + nome;
   const ctx = new OfflineAudioContext(1, 16000 * 600, 16000);
   const ab = await new AudioContext({ sampleRate: 16000 }).decodeAudioData(buf);
@@ -21,10 +21,11 @@ async function run(buf, nome) {
   const asr = await getAsr();
   const r = await asr(pcm, { language: 'portuguese', task: 'transcribe', chunk_length_s: 30, stride_length_s: 5 });
   out.textContent += '[' + nome + '] ' + r.text.trim() + '\n';
+  try { (src||window.opener).postMessage({transcricao: r.text.trim(), nome}, '*'); } catch(e) {}
   st.textContent = 'pronto ' + nome;
 }
 window.addEventListener('message', async e => {
-  try { const d = e.data; if (!d || !d.audio) return; await run(await d.audio.arrayBuffer(), d.nome || 'audio'); }
+  try { const d = e.data; if (!d || !d.audio) return; await run(await d.audio.arrayBuffer(), d.nome || 'audio', e.source); }
   catch (err) { st.textContent = 'erro ' + err; }
 });
 if (window.opener) window.opener.postMessage({ transcritorPronto: true }, '*');
