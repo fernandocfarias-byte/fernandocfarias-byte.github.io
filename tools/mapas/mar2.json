@@ -6,14 +6,14 @@
  {"n":"Xaréu","p":[2266,1298]},
  {"n":"Antunes","p":[2187,1600],"note":"a praia mais famosa"},
  {"n":"Barra Grande","p":[2000,2080],"note":"Caminho de Moisés"},
- {"n":"Burgalhau","p":[1787,2347]},
+ {"n":"Sense Beach Hall","p":[1787,2347]},
  {"n":"Centro de Maragogi","p":[1093,2987],"note":"piscinas naturais de Galés"},
  {"n":"Camacho","p":[667,3867],"note":"litoral sul, mais tranquilo"}
 ],
 "cards":[
  {"to":"Peroba","xy":[300,250],"names":[["Green Sea Oceanique","Albuquerque Group"]]},
  {"to":"Antunes","xy":[300,430],"names":[["Lotes Maré e Mirante","Anthai · Axis"]]},
- {"to":"Burgalhau","xy":[250,640],"names":[["Burgalhau","FAMA"]]},
+ {"to":"Sense Beach Hall","xy":[250,640],"names":[["Sense Beach Hall","FAMA"]]},
  {"to":"Centro de Maragogi","xy":[40,790],"names":[["Quinta das Mangueiras","HSM · Wyndham"]]},
  {"to":"Camacho","xy":[40,1090],"names":[["NAYA","MMT · Axis"]]}
 ],
